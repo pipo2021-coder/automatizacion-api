@@ -1,0 +1,263 @@
+{
+  "slug": "la-voz-de-charcas",
+  "titulo": "La Voz de Charcas",
+  "descripcion": "Estructura de El Día (referencia del usuario, 2026-08-02) con la identidad oficial de Grafica final: carmesí #A31136, Source Sans 3 Black, logo micrófono blanco sobre masthead degradado granate y el lenguaje de CITA que el kit define como firma de la marca. Masthead con teaser recortado, cintillo de sección, titular gigante bicolor por línea, bajada a todo el ancho, split de 2 fotos con cita + 3 viñetas espejadas, franja de 3 breves. Aprobado por el usuario el 2026-08-02.",
+  "fuente_mockup": "docs/mockups/portadas/la-voz-de-charcas.html",
+  "total_slots": 9,
+  "zonas": {
+    "titular": "titular 52px bicolor POR LÍNEA (l1 tinta, l2 carmesí) + bajada a todo el ancho"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "titular",
+      "foto": false,
+      "cintillo": [
+        22,
+        34
+      ],
+      "titulo_l1": [
+        20,
+        30
+      ],
+      "titulo_l2": [
+        18,
+        26
+      ],
+      "bajada": [
+        345,
+        410
+      ],
+      "regla": "cintillo: tema del día en 2 tramos separados por punto medio ('Capitalía · El debate vuelve') | titulo_l1: primera mitad del titular, va en tinta negra — sujeto + verbo | titulo_l2: segunda mitad del titular, va en CARMESÍ — el remate/consecuencia; las 2 líneas juntas deben leerse como una sola frase | bajada: bajada de contexto a todo el ancho: qué pasó, en qué se apoya, y qué dice la otra parte — 3 oraciones, 1-2 negritas",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "split_izq",
+      "foto": true,
+      "chip": [
+        4,
+        12
+      ],
+      "quien": [
+        10,
+        20
+      ],
+      "rol": [
+        20,
+        32
+      ],
+      "cita": [
+        105,
+        135
+      ],
+      "vineta1": [
+        62,
+        80
+      ],
+      "vineta2": [
+        58,
+        74
+      ],
+      "vineta3": [
+        55,
+        70
+      ],
+      "credito": [
+        18,
+        26
+      ],
+      "regla": "chip: lugar o bando en píldora rosa (Sucre, La Paz, Cívicos...) | quien: nombre del actor principal de este lado | rol: cargo o institución que representa | cita: la declaración textual más fuerte de este actor — va entre comillas angulares, es la firma de la marca | vineta1: dato/consecuencia 1 de este lado, titular corto con barra de color | vineta2: dato/consecuencia 2 | vineta3: dato/consecuencia 3 | credito: crédito fotográfico",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "split_der",
+      "foto": true,
+      "chip": [
+        4,
+        12
+      ],
+      "quien": [
+        10,
+        20
+      ],
+      "rol": [
+        20,
+        36
+      ],
+      "cita": [
+        110,
+        140
+      ],
+      "vineta1": [
+        50,
+        66
+      ],
+      "vineta2": [
+        58,
+        74
+      ],
+      "vineta3": [
+        50,
+        66
+      ],
+      "credito": [
+        12,
+        24
+      ],
+      "regla": "chip: lugar o bando contrario | quien: nombre del actor que contrapesa al del panel izquierdo | rol: cargo o institución | cita: la declaración que responde a la del panel izquierdo — tiene que dialogar con ella, no ser un tema aparte | vineta1: dato/argumento 1 de este lado | vineta2: dato/argumento 2 | vineta3: dato/argumento 3 | credito: crédito fotográfico",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "teaser_masthead",
+      "foto": true,
+      "chip": [
+        7,
+        13
+      ],
+      "titulo": [
+        68,
+        84
+      ],
+      "regla": "chip: sección del teaser en versalitas carmesí | titulo: la nota cultural/patrimonial del día — el teaser de la cabecera es la marca del medio (académico y cultural)",
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "breve_1",
+      "foto": true,
+      "chip": [
+        8,
+        14
+      ],
+      "titulo": [
+        56,
+        70
+      ],
+      "desc": [
+        55,
+        70
+      ],
+      "regla": "chip: sección | titulo: titular de la franja inferior | desc: sumario de una línea con el dato concreto",
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "breve_2",
+      "foto": true,
+      "chip": [
+        8,
+        14
+      ],
+      "titulo": [
+        56,
+        70
+      ],
+      "desc": [
+        55,
+        70
+      ],
+      "regla": "chip: sección | titulo: titular de la franja inferior | desc: sumario de una línea",
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "breve_3",
+      "foto": true,
+      "chip": [
+        8,
+        14
+      ],
+      "titulo": [
+        56,
+        70
+      ],
+      "desc": [
+        55,
+        70
+      ],
+      "regla": "chip: sección | titulo: titular de la franja inferior | desc: sumario de una línea",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "sumario_1",
+      "foto": false,
+      "titulo": [
+        45,
+        62
+      ],
+      "regla": "titulo: reserva para el sumario de cabecera si una edición no tiene teaser con foto (el template actual no lo pinta — slot de reserva declarado para no renumerar si se agrega)",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "sumario_2",
+      "foto": false,
+      "titulo": [
+        45,
+        62
+      ],
+      "regla": "titulo: reserva, ídem posición 8",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.vozdecharcas.com (de prod)",
+    "sin_whatsapp_impreso": "mismo criterio que el resto de la red",
+    "sin_numeros_de_pagina": true,
+    "paleta": {
+      "carmesi": "#A31136",
+      "granate": "#6E0B26",
+      "granate_oscuro": "#3A0514",
+      "acento_rosa": "#F2A0B5",
+      "blanco": "#FFFFFF"
+    },
+    "tipografia": "Source Sans 3 (display 700/900) + Inter (texto), vía Google Fonts",
+    "logo": "assets/charcas-logo.png (LOGO.png oficial — blanco, exige masthead degradado)",
+    "firma_marca": "lenguaje de CITA: comillas angulares rosa en las declaraciones, comilla tipográfica en el zócalo",
+    "estructura_referencia": "portada de El Día enviada por el usuario (2026-08-02)",
+    "no_generable_de_la_referencia": "quedaron fuera los recortes de personas con fondo transparente (el pipeline recibe og:image rectangular, no hay segmentación IA) y las barras 3D con porcentajes (sin datos estructurados — misma decisión que 'sin infografías' de cocha-trending)",
+    "bicolor_por_linea": "el bicolor SÍ se reproduce en runtime porque es por línea: el redactor entrega titulo_l1 y titulo_l2 separados (a diferencia de Sucre Click, bicolor por palabra, no generable)",
+    "split_debe_dialogar": "los paneles 2 y 3 son un cara a cara: si el día no tiene dos actores claros, elegir dos ángulos de la misma nota (quien reclama / quien decide), nunca dos temas sin relación",
+    "footer_contenido": "split con flex:1 y overflow hidden; breves y zócalo con flex-shrink 0 — cierra exacta en 1123px",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado (2026-08-02) ±7%",
+    "ajustador_ia": "reescribe cada texto al presupuesto [min,max] de su slot; fallback con párrafos del cuerpo"
+  },
+  "asignacion_automatica": "pos 1 = el conflicto del día; pos 2 y 3 = los DOS lados de ese mismo conflicto con cita y 3 datos cada uno; pos 4 = cultural/patrimonial al teaser; pos 5-7 = ranking a los breves; pos 8-9 = reserva",
+  "editor_ia": {
+    "identidad": "La voz de la capital constitucional: política, patrimonio y universidad con mirada histórica. Académico y cultural, 35-75, conservador.",
+    "tono": "Formal, reflexivo, firme e institucional — sobrio y argumentado, con densidad de datos; las declaraciones textuales mandan; nunca sensacionalista ni jergoso",
+    "criterios_slots": {
+      "1": "el conflicto institucional del día — capitalía, judicial, universidad y patrimonio son los temas de la casa",
+      "2": "el actor que reclama/denuncia, con su cita más fuerte",
+      "3": "el actor que responde/decide — su cita debe dialogar con la del izquierdo",
+      "4": "la nota cultural o patrimonial va al teaser de cabecera"
+    },
+    "categorias_prioritarias": [
+      "política",
+      "justicia",
+      "economía",
+      "ciudad",
+      "policial",
+      "educación",
+      "salud",
+      "cultura",
+      "historia",
+      "turismo",
+      "deportes"
+    ],
+    "modulo_propio": "Capitalía, análisis, agenda institucional y efeméride."
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "slug": "amazonas-news",
+  "titulo": "Amazonía News",
+  "descripcion": "Tratamiento editorial puro sobre papel verdoso #F7FAF3, según la identidad oficial de Grafica final, que define a este medio como el ÚNICO 100% tipográfico del roster: la portada no lleva ni un bloque de color decorativo, todo el peso lo cargan la tipografía Alegreya Black en verde selva oscuro #073D08 y los filetes. Firma del kit: 'banda clara editorial' (filete verde vivo #0BA81D de 5px + regla fina verde oscuro al 50%) más la marca de agua del wordmark al 5% cruzando la página. Chip montado sobre el borde de la foto (straddle). Estructura: sumario de 3 arriba, hero a sangre, cuerpo a 5 párrafos en 2 columnas justificadas con capitular, riel de 3 notas firmadas y franja EN EL TERRITORIO de 4 con foto. Aprobado por el usuario el 2026-08-02 (v2, espacios rellenos).",
+  "fuente_mockup": "docs/mockups/portadas/amazonas-news.html",
+  "total_slots": 11,
+  "zonas": {
+    "apertura": "titular Alegreya Black 43px verde selva oscuro + subtítulo serif liviano en #2D552E",
+    "hero": "foto a sangre con scrim verde oscuro, chip montado en la esquina superior izquierda (straddle sobre el borde), crédito, y titular + bajada de OTRA nota superpuestos abajo"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "apertura",
+      "foto": false,
+      "titulo": [
+        58,
+        74
+      ],
+      "subtitulo": [
+        130,
+        158
+      ],
+      "cuerpo": {
+        "cantidad": 5,
+        "chars": [
+          296,
+          564
+        ]
+      },
+      "regla": "titulo: la nota de mayor peso territorial — bosque, pueblos indígenas, castaña y frontera son los ejes de la casa | subtitulo: subtítulo serif liviano con los 2 efectos concretos del hecho, en una oración sin punto final | cuerpo: 5 párrafos de la MISMA nota: (1) qué se firmó y sus magnitudes, (2) el dinero y a quién alcanza, (3) el punto más discutido de la negociación, (4) lo que queda pendiente, (5) el reclamo de las organizaciones. OJO: este template consume mucho más texto que Guadalquivir (5 párrafos vs 3) porque la columna corre sin foto intermedia — con menos, las columnas dejan un hueco blanco visible sobre la franja territorial. El 1ro arranca con capitular, así que debe empezar con palabra fuerte",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "hero",
+      "foto": true,
+      "chip": [
+        6,
+        13
+      ],
+      "credito": [
+        16,
+        22
+      ],
+      "titulo": [
+        50,
+        62
+      ],
+      "bajada": [
+        210,
+        251
+      ],
+      "regla": "chip: lugar o territorio en caja verde selva montada sobre el borde (Tahuamanu, Manuripi, Cobija...) | credito: crédito fotográfico | titulo: titular del hero: el ángulo humano/territorial de la nota principal, no una nota distinta | bajada: bajada con el dato de personas/comunidades alcanzadas — 1 negrita en verde claro",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "riel_1",
+      "foto": false,
+      "titulo": [
+        44,
+        54
+      ],
+      "firma": [
+        18,
+        25
+      ],
+      "texto": [
+        240,
+        290
+      ],
+      "destacado": [
+        65,
+        82
+      ],
+      "regla": "titulo: la pieza de análisis del riel — firmada | firma: sección + autor ('Análisis · Rocío Áñez') | texto: 2 oraciones con el argumento central y su condición de futuro | destacado: cita entre comillas angulares para la caja verde — la frase que resume la tesis",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "riel_2",
+      "foto": false,
+      "titulo": [
+        45,
+        58
+      ],
+      "firma": [
+        6,
+        14
+      ],
+      "texto": [
+        229,
+        273
+      ],
+      "regla": "titulo: nota económica/productiva amazónica (asaí, castaña, madera legal) | firma: sección sola | texto: 2 oraciones con volúmenes y proyección",
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "riel_3",
+      "foto": false,
+      "titulo": [
+        48,
+        60
+      ],
+      "firma": [
+        20,
+        27
+      ],
+      "texto": [
+        237,
+        281
+      ],
+      "regla": "titulo: nota de pueblos/comunidades — eje identitario del medio (indigenista y ambiental) | firma: sección + autor | texto: 2 oraciones: qué lograron y por qué es primera vez",
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "sumario_1",
+      "foto": false,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        42,
+        54
+      ],
+      "desc": [
+        58,
+        74
+      ],
+      "regla": "chip: etiqueta de sección en versalitas verdes | titulo: titular de cabecera, 2 líneas máximo | desc: una línea con el dato concreto",
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "sumario_2",
+      "foto": false,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        42,
+        54
+      ],
+      "desc": [
+        58,
+        74
+      ],
+      "regla": "chip: etiqueta | titulo: titular de cabecera | desc: una línea",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "sumario_3",
+      "foto": false,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        42,
+        54
+      ],
+      "desc": [
+        58,
+        74
+      ],
+      "regla": "chip: etiqueta | titulo: titular de cabecera | desc: una línea",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "territorio_1",
+      "foto": true,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        40,
+        52
+      ],
+      "desc": [
+        42,
+        55
+      ],
+      "regla": "chip: municipio o sección | titulo: titular de la franja territorial | desc: sumario de una línea",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    },
+    {
+      "posicion": 10,
+      "zona": "territorio_2",
+      "foto": true,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        40,
+        52
+      ],
+      "desc": [
+        42,
+        55
+      ],
+      "regla": "chip: municipio o sección | titulo: titular territorial | desc: sumario de una línea",
+      "categoria_documento": "deportes",
+      "papel_documento": "Deportes."
+    },
+    {
+      "posicion": 11,
+      "zona": "territorio_3",
+      "foto": true,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        40,
+        52
+      ],
+      "desc": [
+        42,
+        55
+      ],
+      "regla": "chip: municipio o sección | titulo: titular territorial | desc: sumario de una línea",
+      "categoria_documento": "cultura",
+      "papel_documento": "Cultura, turismo, identidad, medioambiente o agenda regional."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.amazonas-news.com (de prod)",
+    "nombre_del_medio": "OJO: la gráfica nueva de Grafica final renombró este medio a AMAZONÍA NEWS (su bitácora lo documenta junto a otros renombres: Quirquincho Digital, En Debate, Pulso Pandino, Altura Digital, Pulso del Valle, La Llajta Today), pero la colección `paginas` de producción sigue con 'Amazonas News' y la URL con amazonas-news.com. El slug del template mantiene 'amazonas-news' para no romper la relación con la página de prod; el LOGO.png que se imprime dice AMAZONÍA NEWS. Pendiente de decisión del usuario: actualizar el nombre en la base o dejarlo así",
+    "sin_whatsapp_impreso": "mismo criterio que el resto de la red",
+    "sin_numeros_de_pagina": true,
+    "paleta": {
+      "verde_logo": "#0BA81D",
+      "verde_selva": "#0E7A10",
+      "verde_selva_oscuro": "#073D08",
+      "papel": "#F7FAF3",
+      "subtitulo": "#2D552E",
+      "nota": "identidad oficial de Grafica final (SPEC RENDER). El papel lleva ~2% de tinte verde a propósito, para diferenciarlo del papel crema de LP Today"
+    },
+    "tipografia": "Alegreya (display 700/900 — fuente oficial del kit, Alegreya Black) + Inter (texto), vía Google Fonts. Comparte fuente con Guadalquivir Reporte, pero el tratamiento es opuesto: allá prensa seria con filetes finos, acá tipografía sobre papel de color",
+    "logo": "LOGO.png oficial de Grafica final/PANDO/AMAZONÍA NEWS/ — wordmark verde 100% tipográfico, sin isotipo (el medio no tiene). Se usa dos veces: masthead y marca de agua al 5%",
+    "firma_marca": "banda clara editorial (filete #0BA81D 5px + regla verde oscuro 1.5px al 50%) + marca de agua del wordmark al 5%. Es la firma completa del kit para un medio sin isotipo",
+    "chip_straddle": "el chip del hero va montado sobre el borde superior izquierdo de la foto, no flotando dentro — así lo define el spec del kit",
+    "cuerpo_largo_deliberado": "5 párrafos, no 3: verificado en render que con menos texto las 2 columnas dejan un hueco blanco visible sobre la franja territorial, porque acá la columna corre sin foto intermedia (a diferencia de Guadalquivir Reporte)",
+    "footer_contenido": "hero con flex:1 y overflow hidden; cuerpo, territorio y zócalo con flex-shrink 0 — cierra exacta en 1123px (verificado)",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado v2 (2026-08-02) ±7%",
+    "ajustador_ia": "reescribe cada texto al presupuesto [min,max] de su slot; fallback con párrafos del cuerpo"
+  },
+  "asignacion_automatica": "pos 1 = la de mayor peso territorial, con sus 5 párrafos; pos 2 = el ángulo humano de esa MISMA nota para el hero (no una nota distinta); pos 3 = análisis firmado; pos 4 = económica/productiva; pos 5 = pueblos/comunidades; pos 6-8 = las 3 de cabecera; pos 9-12 = franja territorial con foto; pos 13-14 = reserva",
+  "editor_ia": {
+    "identidad": "La voz del norte amazónico: bosque, pueblos indígenas, castaña y frontera contados desde el territorio. Cultural y territorial, 30-65, indigenista y ambiental.",
+    "tono": "Territorial, ambiental, soberano y explicativo — descriptivo y respetuoso con las comunidades; nombra actores y lugares con precisión; nunca exotiza la Amazonía ni la trata como paisaje vacío",
+    "criterios_slots": {
+      "1": "bosque, tierra, castaña y pueblos primero — la agenda ambiental y territorial es la casa",
+      "2": "el hero busca el ángulo HUMANO de la nota principal: cuántas familias, quiénes administran",
+      "5": "pueblos y comunidades es eje identitario: si hay una organización indígena o campesina protagonista, va",
+      "9": "la franja territorial recorre municipios distintos, no repite el del titular"
+    },
+    "categorias_prioritarias": [
+      "territorio",
+      "pueblos",
+      "bosque",
+      "medioambiente",
+      "economía",
+      "cacao",
+      "política",
+      "frontera/seguridad",
+      "sociedad",
+      "cultura",
+      "deportes"
+    ],
+    "modulo_propio": "En el territorio: ríos, bosque, cacao y comunidades."
+  }
+}

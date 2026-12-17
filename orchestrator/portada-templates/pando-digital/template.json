@@ -1,0 +1,271 @@
+{
+  "slug": "pando-digital",
+  "titulo": "Pando Digital",
+  "descripcion": "Portal tecnológico modular sobre la identidad oficial de Grafica final: teal #049091 con el claro #2CC5C6 para acentos sobre oscuro, Space Grotesk Black, y la firma 'disolución en píxeles en diagonal' del kit — la zona oscura petróleo no corta recto: su borde superior se desintegra en cuadrados de 3 tamaños (18/12/7px) que flotan hacia arriba-derecha, el mismo gesto de los píxeles dispersos del logo. El motivo se repite en la barra superior y el zócalo. Masthead BLANCO a propósito (el wordmark PANDO del logo es verde oscuro). Estructura modular: mosaico de 3 tarjetas en cabecera, apertura con 2 decks, hero con 3 datos clave, riel de 4 bloques (uno de contrapunto crítico) y zona oscura PANDO EN CORTO de 4. Aprobado por el usuario el 2026-08-02.",
+  "fuente_mockup": "docs/mockups/portadas/pando-digital.html",
+  "total_slots": 11,
+  "zonas": {
+    "apertura": "kicker en caja teal + titular Space Grotesk 40px con palabra clave en teal + 2 decks a 2 columnas",
+    "hero": "foto con scrim petróleo, chip teal, crédito, titular + bajada + fila de 3 datos clave en teal claro"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "apertura",
+      "foto": false,
+      "kicker": [
+        9,
+        16
+      ],
+      "titulo": [
+        72,
+        90
+      ],
+      "decks": {
+        "cantidad": 2,
+        "chars": [
+          293,
+          356
+        ]
+      },
+      "regla": "kicker: tema del día en 1-2 palabras para la caja teal | titulo: la nota de mayor impacto pandino — conectividad, tecnología, frontera y obra pública son los ejes de la casa | decks: 2 columnas de la MISMA nota: la 1ra el hecho técnico con sus números, la 2da el alcance territorial y qué servicios cambia; 1 negrita cada una",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "hero",
+      "foto": true,
+      "chip": [
+        14,
+        20
+      ],
+      "credito": [
+        16,
+        22
+      ],
+      "titulo": [
+        35,
+        46
+      ],
+      "bajada": [
+        254,
+        301
+      ],
+      "clave1_cifra": [
+        3,
+        9
+      ],
+      "clave1_texto": [
+        34,
+        44
+      ],
+      "clave2_cifra": [
+        3,
+        9
+      ],
+      "clave2_texto": [
+        33,
+        43
+      ],
+      "clave3_cifra": [
+        3,
+        9
+      ],
+      "clave3_texto": [
+        31,
+        39
+      ],
+      "regla": "chip: lugar en caja teal (parque industrial, Cobija, Bolpebra...) | credito: crédito fotográfico | titulo: titular corto del hero: el ángulo humano o simbólico de la MISMA nota principal | bajada: a quiénes alcanza y qué se reserva para lo público — 1 negrita en teal claro | clave1_cifra: dato clave 1 — cifra con unidad ('21 ms') | clave1_texto: qué mide la cifra 1, idealmente contra el valor anterior | clave2_cifra: dato clave 2 | clave2_texto: qué mide la cifra 2 | clave3_cifra: dato clave 3 — variación porcentual si existe | clave3_texto: qué mide la cifra 3",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "riel_debate",
+      "foto": false,
+      "chip": [
+        8,
+        9
+      ],
+      "titulo": [
+        40,
+        47
+      ],
+      "texto": [
+        173,
+        203
+      ],
+      "regla": "chip: etiqueta del contrapunto ('El debate', 'La otra cara') | titulo: EL CONTRAPUNTO CRÍTICO a la nota principal: la duda, el reclamo o lo que todavía no está garantizado. Existe para que la portada no quede como comunicado institucional | texto: 2 oraciones: qué se admite oficialmente y qué exigen los afectados",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "riel_foto",
+      "foto": true,
+      "chip": [
+        8,
+        9
+      ],
+      "titulo": [
+        40,
+        47
+      ],
+      "texto": [
+        66,
+        78
+      ],
+      "regla": "chip: sección | titulo: nota de educación/servicio con foto | texto: una oración con el detalle concreto y su plazo",
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "riel_cifra",
+      "foto": false,
+      "chip": [
+        8,
+        9
+      ],
+      "titulo": [
+        24,
+        28
+      ],
+      "texto": [
+        152,
+        179
+      ],
+      "regla": "chip: etiqueta 'La cifra' | titulo: la cifra escrita como titular corto ('96.000 usuarios pasan por el nodo') | texto: qué significa la cifra y contra qué se compara — la comparación tiene que ser tangible",
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "corto_1",
+      "foto": false,
+      "titulo": [
+        41,
+        48
+      ],
+      "regla": "titulo: breve de una línea con viñeta cuadrada",
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "corto_2",
+      "foto": false,
+      "titulo": [
+        41,
+        48
+      ],
+      "regla": "titulo: breve de una línea",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "corto_3",
+      "foto": false,
+      "titulo": [
+        41,
+        48
+      ],
+      "regla": "titulo: breve de una línea",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "corto_4",
+      "foto": false,
+      "titulo": [
+        41,
+        48
+      ],
+      "regla": "titulo: breve de una línea",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    },
+    {
+      "posicion": 10,
+      "zona": "corto_5",
+      "foto": false,
+      "titulo": [
+        41,
+        48
+      ],
+      "regla": "titulo: breve de una línea",
+      "categoria_documento": "deportes",
+      "papel_documento": "Deportes."
+    },
+    {
+      "posicion": 11,
+      "zona": "tile_1",
+      "foto": true,
+      "chip": [
+        9,
+        15
+      ],
+      "titulo": [
+        40,
+        52
+      ],
+      "desc": [
+        42,
+        55
+      ],
+      "regla": "chip: sección del mosaico de cabecera | titulo: titular corto del mosaico, 2 líneas máximo | desc: una línea con el dato",
+      "categoria_documento": "cultura",
+      "papel_documento": "Cultura, turismo, identidad, medioambiente o agenda regional."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.pandodigital.net (de prod)",
+    "sin_whatsapp_impreso": "mismo criterio que el resto de la red",
+    "sin_numeros_de_pagina": true,
+    "paleta": {
+      "teal": "#049091",
+      "teal_claro": "#2CC5C6",
+      "verde_oscuro": "#233429",
+      "petroleo": "#0B2B2C",
+      "petroleo_hondo": "#031011",
+      "nota": "identidad oficial de Grafica final (SPEC RENDER). El teal claro existe para trazos y textos finos sobre la zona oscura, donde el teal base no contrasta"
+    },
+    "tipografia": "Space Grotesk (display 700 — fuente oficial del kit, Space Grotesk Black) + Inter (texto), vía Google Fonts. Comparte fuente con Cocha Trending; la diferencia es el color y el lenguaje de píxeles",
+    "logo": "LOGO.png oficial de Grafica final/PANDO/PANDO DIGITAL/ (burbuja teal con play + píxeles dispersos + PANDO verde oscuro + DIGITAL teal)",
+    "masthead_blanco_deliberado": "el wordmark PANDO del logo oficial es verde oscuro #233429: sobre fondo oscuro se pierde, así que el masthead va en blanco. Mismo criterio aplicado en Tarija al Día. El spec del kit menciona una versión con PANDO recoloreado a blanco para los fondos de video, pero el LOGO.png recortado no la trae",
+    "firma_marca": "disolución en píxeles en diagonal: el borde superior de la zona oscura se desintegra en cuadrados de 3 tamaños (18/12/7px) hacia arriba-derecha, densos junto al borde y escasos arriba, con acentos teal. SVG inline del template, no es contenido asignable. El motivo se repite en la barra superior y el zócalo",
+    "contrapunto_obligatorio": "el slot 3 (riel_debate) NO es una nota más: es el contrapunto crítico a la nota principal. Sin él, una portada sobre obra pública queda como comunicado institucional. Si el día no tiene una crítica clara, usar la pregunta que la nota deja abierta",
+    "zona_oscura_sin_fotos": "los 4 minis de PANDO EN CORTO van sin foto a propósito — la zona oscura es puramente tipográfica para que los píxeles de la disolución se lean",
+    "palabra_en_teal": "la palabra clave en teal dentro del titular es decoración del mockup — en runtime el titular va plano",
+    "footer_contenido": "cuerpo con flex:1 y overflow hidden; zona oscura y zócalo con flex-shrink 0 — cierra exacta en 1123px (verificado)",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado (2026-08-02) ±7%",
+    "ajustador_ia": "reescribe cada texto al presupuesto [min,max] de su slot; fallback con párrafos del cuerpo"
+  },
+  "asignacion_automatica": "pos 1 = la de mayor impacto pandino (conectividad/tecnología/frontera/obra); pos 2 = el ángulo humano de esa MISMA nota para el hero; pos 3 = el CONTRAPUNTO crítico a la principal; pos 4 = educación/servicio con foto; pos 5 = la de la cifra más fuerte; pos 6-10 = breves al riel; pos 11-13 = mosaico de cabecera; pos 14-17 = zona oscura sin foto",
+  "editor_ia": {
+    "identidad": "Pando conectado: tecnología, frontera y servicios del norte contados para una audiencia joven que consume en el celular. Digital y multimedia, 18-40, juvenil y tecnológica.",
+    "tono": "Conciso, moderno, práctico y fronterizo — ágil y concreto, con cifras y comparaciones tangibles; explica lo técnico sin jerga; nunca celebra una obra sin decir qué falta",
+    "criterios_slots": {
+      "1": "conectividad, tecnología y obra pública primero — es la agenda que define al medio",
+      "3": "el contrapunto crítico es obligatorio: qué no está garantizado todavía",
+      "5": "la cifra se compara siempre contra el estado anterior, no se muestra sola"
+    },
+    "categorias_prioritarias": [
+      "Cobija",
+      "frontera",
+      "seguridad/policial",
+      "economía",
+      "servicios",
+      "política",
+      "sociedad",
+      "farándula/viral",
+      "deportes",
+      "cultura",
+      "medioambiente"
+    ],
+    "modulo_propio": "Pando en corto: alertas, servicios y frontera."
+  }
+}

@@ -1,0 +1,14 @@
+/dist
+/node_modules
+/coverage
+.env
+/samples
+/rendered
+
+# Línea gráfica subida vía admin (POST /paginas/:id/linea-grafica): datos de
+# runtime por página, no código. Radar Illimani y la fuente default quedan
+# versionados como referencia; el resto vive solo en disco del server
+# (requiere volumen persistente / backup en el deploy, no git).
+/assets/*/
+!/assets/RADAR ILLIMANI/
+!/assets/default/

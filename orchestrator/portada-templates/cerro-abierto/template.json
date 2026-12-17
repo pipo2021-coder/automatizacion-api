@@ -1,0 +1,289 @@
+{
+  "slug": "cerro-abierto",
+  "titulo": "Cerro Abierto",
+  "descripcion": "Portada de impacto con foto dominante sobre la estructura de Mundo Deportivo (referencia enviada por el usuario el 2026-08-02), traducida del lenguaje deportivo al de investigación: bloque de logo a la izquierda + banner con foto a la derecha, foto a sangre a toda la página con titular superpuesto bicolor y viñetas con flecha, y franja de 4 módulos con etiquetas de color al pie. La insignia del marcador se convierte en LA INSIGNIA DEL DATO: donde el diario deportivo pone el resultado del partido, acá va el hallazgo de la investigación. Identidad oficial de Grafica final: verdes de socavón #0D3723/#071F14/#54744B con trazo #8FAD7C, Alegreya Black en titulares. Aprobado por el usuario el 2026-08-02 (v3 — reemplaza un primer diseño con tarjeta de arco que no llegó a aprobarse).",
+  "fuente_mockup": "docs/mockups/portadas/cerro-abierto.html",
+  "total_slots": 10,
+  "zonas": {
+    "promo": "franja de la investigación entre filetes gruesos: titular de la serie (izq) + cifra de documentos revisados (der)",
+    "dominante": "foto a sangre a toda la página con scrim; insignia del dato arriba-izquierda, titular superpuesto bicolor arriba-derecha con 2 viñetas de flecha, crédito rotado en el canto izquierdo y fila de 3 datos clave al pie"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "dominante",
+      "foto": true,
+      "etiqueta": [
+        10,
+        16
+      ],
+      "titulo_l1": [
+        8,
+        13
+      ],
+      "titulo_l2": [
+        13,
+        19
+      ],
+      "vineta1": [
+        107,
+        132
+      ],
+      "vineta2": [
+        102,
+        125
+      ],
+      "credito": [
+        16,
+        22
+      ],
+      "clave1_cifra": [
+        3,
+        9
+      ],
+      "clave1_texto": [
+        40,
+        50
+      ],
+      "clave2_cifra": [
+        5,
+        11
+      ],
+      "clave2_texto": [
+        42,
+        52
+      ],
+      "clave3_cifra": [
+        2,
+        6
+      ],
+      "clave3_texto": [
+        45,
+        57
+      ],
+      "regla": "etiqueta: etiqueta de la serie sobre el titular ('El expediente') | titulo_l1: primer tramo del titular, va en BLANCO — verbo o sujeto corto | titulo_l2: segundo tramo, va en VERDE CLARO — el complemento que cierra la frase. Los 2 tramos leídos seguidos deben formar una frase de 2-4 palabras: el titular va a 52px sobre la foto, no entra más | vineta1: primera viñeta con flecha: el hallazgo con su cifra | vineta2: segunda viñeta: por qué nadie lo detectó o qué falló en el control | credito: crédito fotográfico (va rotado en el canto izquierdo) | clave1_cifra: dato clave 1 — el volumen de la revisión documental | clave1_texto: qué mide la cifra 1 | clave2_cifra: dato clave 2 — la magnitud del desfase | clave2_texto: qué mide la cifra 2 | clave3_cifra: dato clave 3 — el impacto en lo público, en porcentaje | clave3_texto: qué mide la cifra 3",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "insignia",
+      "foto": false,
+      "cabecera": [
+        8,
+        14
+      ],
+      "numero": [
+        1,
+        5
+      ],
+      "pie": [
+        22,
+        30
+      ],
+      "pie2": [
+        11,
+        17
+      ],
+      "regla": "cabecera: rótulo de la insignia ('El faltante', 'El desvío', 'Sin cobrar') | numero: LA CIFRA DEL HALLAZGO, sola y grande (25px): solo el número, sin unidad ni moneda. Es el equivalente al marcador del partido en la referencia | pie: la unidad y el concepto en 2 líneas cortas ('millones de Bs en regalías') | pie2: el segundo dato de contexto bajo el filete ('8 cooperativas')",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "promo",
+      "foto": false,
+      "texto": [
+        58,
+        72
+      ],
+      "cifra": [
+        3,
+        7
+      ],
+      "cifra_texto": [
+        34,
+        44
+      ],
+      "sello": [
+        12,
+        18
+      ],
+      "regla": "texto: titular de la serie completa para la franja superior, con la parte final en negrita | cifra: volumen de la revisión ('1.240') | cifra_texto: qué cuenta esa cifra | sello: número de entrega de la serie ('Tercera entrega')",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "banner",
+      "foto": true,
+      "etiqueta": [
+        4,
+        11
+      ],
+      "titulo": [
+        54,
+        68
+      ],
+      "pie": [
+        58,
+        74
+      ],
+      "regla": "etiqueta: sección del banner de cabecera | titulo: la segunda nota más fuerte del día — va alineada a la derecha sobre la foto del banner | pie: una línea de contexto bajo el titular del banner",
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "modulo_1",
+      "foto": false,
+      "etiqueta": [
+        8,
+        14
+      ],
+      "titulo": [
+        42,
+        52
+      ],
+      "texto": [
+        106,
+        130
+      ],
+      "regla": "etiqueta: etiqueta en caja verde ('El descargo') | titulo: EL DESCARGO: la respuesta textual del señalado, entre comillas angulares. Módulo obligatorio en una portada de investigación | texto: qué argumenta y qué pide el señalado",
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "modulo_2",
+      "foto": true,
+      "etiqueta": [
+        7,
+        12
+      ],
+      "titulo": [
+        36,
+        46
+      ],
+      "texto": [
+        56,
+        72
+      ],
+      "regla": "etiqueta: etiqueta en caja oliva ('Qué sigue') | titulo: QUÉ SIGUE: la consecuencia institucional en curso (auditoría, citación, proceso) | texto: cuándo y dónde ocurre lo que sigue",
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "modulo_3",
+      "foto": false,
+      "etiqueta": [
+        7,
+        13
+      ],
+      "titulo": [
+        46,
+        58
+      ],
+      "texto": [
+        56,
+        70
+      ],
+      "regla": "etiqueta: sección | titulo: nota ajena a la investigación (universidad, servicios) para que la portada no sea monotema | texto: una línea con el dato",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "modulo_4",
+      "foto": true,
+      "etiqueta": [
+        7,
+        13
+      ],
+      "titulo": [
+        34,
+        44
+      ],
+      "texto": [
+        25,
+        34
+      ],
+      "regla": "etiqueta: sección | titulo: nota blanda/cultural que cierra la franja | texto: media línea con el dato",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "reserva_1",
+      "foto": false,
+      "titulo": [
+        40,
+        55
+      ],
+      "regla": "titulo: reserva declarada (el template actual no la pinta) para no renumerar si se suma un 5to módulo",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    },
+    {
+      "posicion": 10,
+      "zona": "reserva_2",
+      "foto": false,
+      "titulo": [
+        40,
+        55
+      ],
+      "regla": "titulo: reserva, ídem 9",
+      "categoria_documento": "deportes",
+      "papel_documento": "Deportes."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.cerroabierto.net (de prod)",
+    "sin_whatsapp_impreso": "mismo criterio que el resto de la red",
+    "sin_numeros_de_pagina": true,
+    "paleta": {
+      "verde": "#0D3723",
+      "oliva": "#54744B",
+      "verde_socavon": "#071F14",
+      "verde_trazo": "#8FAD7C",
+      "verde_titular": "#C9DDA8",
+      "nota": "identidad oficial de Grafica final (SPEC RENDER). El verde socavón existe porque el verde de marca puro no da piso para 2 líneas blancas; #C9DDA8 es un aclarado extra del trazo, necesario para que el 2do tramo del titular a 52px contraste sobre la foto"
+    },
+    "tipografia": "Alegreya (display 700/900 — fuente oficial del kit, Alegreya Black) + Archivo (textos superpuestos y módulos, más condensada que Inter para las viñetas sobre foto), vía Google Fonts",
+    "logo": "LOGO.png oficial de Grafica final/POTOSI/CERRO ABIERTO/ (montaña facetada + lockup CERRO/ABIERTO en blanco sobre el bloque verde socavón)",
+    "bug_logo_flex_column": "la caja del logo es flex en COLUMNA: hay que forzar align-items:flex-start. El default (stretch) estira la <img> a todo el ancho del contenedor e IGNORA el width:auto, deformando el logo a lo largo — bug real que el usuario detectó en el primer render de esta versión. Ningún otro template de la red usa flex column para el logo",
+    "estructura_referencia": "portada de Mundo Deportivo enviada por el usuario el 2026-08-02, traducida del lenguaje deportivo al de investigación",
+    "insignia_es_el_marcador": "la insignia del dato ocupa exactamente el lugar del marcador del partido en la referencia. Para un medio de fiscalización funciona mejor que para uno deportivo: el hallazgo del día como cifra grande y sola. El campo `numero` va SIN unidad ni moneda — la unidad vive en el pie",
+    "arco_dovelas_fuera": "la firma del kit (tarjeta flotante con arco de 64px y 13 dovelas) NO se usa en esta versión: la estructura es de foto a sangre sin tarjeta, no hay dónde ponerla sin ensuciar. La identidad la sostienen los verdes, Alegreya y el logo. Existe una v1 con la tarjeta de arco en el historial de git (commit anterior a este) si alguna vez se quiere recuperar",
+    "bicolor_por_tramo": "el bicolor del titular SÍ se reproduce en runtime: es por TRAMO (titulo_l1/titulo_l2 son campos separados), mismo criterio que La Voz de Charcas y Pulso del Beni",
+    "titular_muy_corto": "el titular va a 52px sobre la foto: los 2 tramos juntos no pueden pasar de ~32 caracteres o desborda el ancho del 66% reservado. Es el titular más corto de toda la red — el desarrollo va en las viñetas, no en el título",
+    "portada_monotema_acotada": "los módulos 7 y 8 son ajenos a la investigación a propósito: sin ellos la portada queda monotema y el lector pierde el resto de la agenda del día",
+    "footer_contenido": "dominante con flex:1 y overflow hidden; módulos y zócalo con flex-shrink 0 — cierra exacta en 1123px (verificado)",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado v3 (2026-08-02) ±7%",
+    "ajustador_ia": "reescribe cada texto al presupuesto [min,max] de su slot; fallback con párrafos del cuerpo"
+  },
+  "asignacion_automatica": "pos 1 = la entrega de investigación del día (titular de 2 tramos + 2 viñetas + 3 claves); pos 2 = su cifra central para la insignia; pos 3 = el encabezado de la serie completa; pos 4 = la segunda nota más fuerte al banner de cabecera; pos 5 = EL DESCARGO del señalado; pos 6 = QUÉ SIGUE institucional; pos 7-8 = notas ajenas a la investigación; pos 9-11 = reserva",
+  "editor_ia": {
+    "identidad": "El cerro abierto: periodismo de investigación sobre minería, regalías y plata pública en Potosí, publicado por entregas. Investigativo y crítico, 25-60, fiscalización pública.",
+    "tono": "Investigativo, incisivo y documentado — documental y frío: cifra, documento y fuente citada; nunca adjetiva ni acusa, muestra el cruce de datos y deja hablar al señalado",
+    "criterios_slots": {
+      "1": "la portada es un capítulo de una investigación en curso, no una foto del día",
+      "2": "la insignia lleva la cifra del hallazgo, no una cifra cualquiera del día",
+      "5": "EL DESCARGO es obligatorio: si el señalado no respondió, decirlo explícitamente en ese módulo",
+      "7": "los dos últimos módulos rompen el monotema con la agenda general de Potosí"
+    },
+    "categorias_prioritarias": [
+      "investigación",
+      "minería",
+      "regalías",
+      "fiscalización",
+      "justicia/policial",
+      "política",
+      "economía",
+      "sociedad",
+      "patrimonio"
+    ],
+    "modulo_propio": "El expediente: documento, cifra, fuente y contraparte."
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "slug": "el-incendiario",
+  "titulo": "El Incendiario",
+  "descripcion": "Broadsheet de apertura ancha sobre la identidad de El Incendiario (Grafica final / LA PAZ / INCENDIARIO): rojo #b01010 sobre papel hueso, cabecera que compone 'EL INCENDIARIO' con el corte en rojo sobre 'DIARIO' —el juego de palabras del propio wordmark— y la antorcha del isotipo al lado. Titular a todo el ancho en versales, bajada a dos columnas, foto dominante con epígrafe, cuatro columnas parejas con foto chica y franja de breves a cuatro columnas sobre pie negro.",
+  "fuente_mockup": "docs/mockups/portadas/el-incendiario.html",
+  "total_slots": 9,
+  "zonas": [
+    "principal",
+    "columna_1",
+    "columna_2",
+    "columna_3",
+    "columna_4",
+    "breve_1",
+    "breve_2",
+    "breve_3",
+    "breve_4"
+  ],
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "principal",
+      "foto": true,
+      "titulo": [
+        48,
+        60
+      ],
+      "bajada": [
+        335,
+        400
+      ],
+      "epigrafe": [
+        98,
+        122
+      ],
+      "regla": "titulo: EL titular del día a todo el ancho, en VERSALES y a 3 líneas — verbo fuerte, sin signos de admiración | bajada: el desarrollo a dos columnas: qué pasó, a quién alcanza y qué sigue | epigrafe: qué se ve en la foto y su relación con la nota, en una frase",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: la noticia de mayor impacto, a toda página."
+    },
+    {
+      "posicion": 2,
+      "zona": "columna_1",
+      "foto": true,
+      "titulo": [
+        40,
+        50
+      ],
+      "texto": [
+        378,
+        452
+      ],
+      "regla": "titulo: nota de economía o de bolsillo, corta y directa | texto: el hecho, la cifra y la consecuencia para el lector",
+      "categoria_documento": "secundaria",
+      "papel_documento": "Primera de las cuatro columnas."
+    },
+    {
+      "posicion": 3,
+      "zona": "columna_2",
+      "foto": true,
+      "titulo": [
+        50,
+        62
+      ],
+      "texto": [
+        272,
+        325
+      ],
+      "regla": "titulo: nota nacional de política o finanzas | texto: el hecho con su número y la lectura de los que saben",
+      "categoria_documento": "secundaria",
+      "papel_documento": "Segunda de las cuatro columnas."
+    },
+    {
+      "posicion": 4,
+      "zona": "columna_3",
+      "foto": true,
+      "titulo": [
+        45,
+        56
+      ],
+      "texto": [
+        273,
+        328
+      ],
+      "regla": "titulo: deportes o espectáculo con gancho | texto: el hecho, cuándo y qué está en juego",
+      "categoria_documento": "secundaria",
+      "papel_documento": "Tercera de las cuatro columnas."
+    },
+    {
+      "posicion": 5,
+      "zona": "columna_4",
+      "foto": true,
+      "titulo": [
+        42,
+        52
+      ],
+      "texto": [
+        280,
+        336
+      ],
+      "regla": "titulo: internacional o policial de impacto | texto: el hecho y la reacción, en dos o tres frases",
+      "categoria_documento": "secundaria",
+      "papel_documento": "Cuarta de las cuatro columnas."
+    },
+    {
+      "posicion": 6,
+      "zona": "breve_1",
+      "foto": false,
+      "titulo": [
+        30,
+        46
+      ],
+      "texto": [
+        100,
+        120
+      ],
+      "regla": "titulo: breve de una línea, sujeto y verbo | texto: el dato que completa el titular, una sola frase",
+      "categoria_documento": "breve",
+      "papel_documento": "Franja de breves del pie."
+    },
+    {
+      "posicion": 7,
+      "zona": "breve_2",
+      "foto": false,
+      "titulo": [
+        30,
+        46
+      ],
+      "texto": [
+        100,
+        120
+      ],
+      "regla": "titulo: breve de una línea, sujeto y verbo | texto: el dato que completa el titular, una sola frase",
+      "categoria_documento": "breve",
+      "papel_documento": "Franja de breves del pie."
+    },
+    {
+      "posicion": 8,
+      "zona": "breve_3",
+      "foto": false,
+      "titulo": [
+        30,
+        46
+      ],
+      "texto": [
+        100,
+        120
+      ],
+      "regla": "titulo: breve de una línea, sujeto y verbo | texto: el dato que completa el titular, una sola frase",
+      "categoria_documento": "breve",
+      "papel_documento": "Franja de breves del pie."
+    },
+    {
+      "posicion": 9,
+      "zona": "breve_4",
+      "foto": false,
+      "titulo": [
+        30,
+        46
+      ],
+      "texto": [
+        100,
+        120
+      ],
+      "regla": "titulo: breve de una línea, sujeto y verbo | texto: el dato que completa el titular, una sola frase",
+      "categoria_documento": "breve",
+      "papel_documento": "Franja de breves del pie."
+    }
+  ],
+  "reglas_globales": {
+    "url": "incendiario.net",
+    "paleta": {
+      "tinta": "#141414",
+      "papel": "#f7f5f2",
+      "acento": "#b01010",
+      "filete": "#c6c2ba",
+      "nota": "paleta oficial del kit (Grafica final/_PALETAS.json → LA PAZ/INCENDIARIO). El rojo es el color de la marca: pinta el corte 'DIARIO' de la cabecera, la píldora de sección y las firmas."
+    },
+    "tipografia": "Playfair Display (Didone, cabecera y titulares) + Archivo (versalitas y cintillos) + PT Serif (texto), vía Google Fonts",
+    "assets": "el ISOTIPO (antorcha) es el asset `logo` y va en la CABECERA; el wordmark blanco es `logo_blanco` (el nombre del archivo lleva 'blanco', que es como EnvioService los distingue) y va en el PIE negro, porque el logo oficial es blanco y no se ve sobre papel",
+    "cabecera": "el nombre compuesto, no el logo: 'EL INCEN' en tinta + 'DIARIO' en rojo, que replica el juego de palabras del wordmark real",
+    "sin_numero_de_edicion_impreso": "el número de edición no está en el contexto del builder (solo en el caption de WhatsApp); la línea superior lleva ciudad, fecha y 'Edición digital diaria'",
+    "foto_absorbe_el_sobrante": "la foto de apertura es el elemento flexible de la hoja (flex:1, piso 120px) y el bloque de cuatro columnas se mide por su contenido. Al revés —columnas con flex:1— todo el alto que los textos no usan sale como una banda blanca justo encima de la franja de breves, que fue el reclamo real del usuario. Medido: con los textos al 40% del máximo la foto crece a 442px y el hueco antes de la franja queda en 26px."
+  },
+  "editor_ia": {
+    "identidad": "El diario que enciende la agenda: La Paz y el país contados con temperatura, sin dejar de ser exactos. Lector urbano que quiere saber qué está en llamas hoy y por qué le importa.",
+    "tono": "Enérgico pero periodístico: verbo fuerte y titular corto, jamás amarillista ni con signos de admiración. El dato manda sobre el adjetivo. Frases completas: ningún texto termina en preposición o conjunción.",
+    "criterios_slots": {
+      "1": "la de mayor impacto del día, en versales y a todo el ancho",
+      "2": "economía de bolsillo: precios, producción, salarios",
+      "5": "internacional o policial de impacto",
+      "6": "breves: una línea de titular y una sola frase de apoyo"
+    },
+    "categorias_prioritarias": [
+      "politica",
+      "economia",
+      "policial",
+      "sociedad"
+    ]
+  }
+}

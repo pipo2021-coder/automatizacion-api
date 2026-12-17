@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+.env
+.env.*
+!.env.production.example
+/uploads
+.git
+.DS_Store
+*.spec.ts

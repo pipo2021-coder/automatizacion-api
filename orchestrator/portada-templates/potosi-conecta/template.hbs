@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;900&family=Inter:wght@400;500;600;700;800&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:794px; }
+  body { font-family:'Inter', Arial, sans-serif; color:#111111; background:#fff; }
+  .hoja { width:794px; height:1123px; padding:0 14px; display:flex; flex-direction:column; overflow:hidden; }
+  .ticker { background:#000; color:#fff; margin:0 -14px; padding:5px 22px; display:flex; gap:12px; align-items:center; font-size:9.5px; font-weight:600; white-space:nowrap; overflow:hidden; flex-shrink:0; }
+  .ticker i { width:6px; height:6px; border-radius:50%; background:#fff; flex-shrink:0; }
+  .ticker b { background:#fff; color:#111; border-radius:999px; padding:1px 10px; font-size:8.5px; font-weight:800; letter-spacing:2px; }
+  header { background:#000; color:#fff; margin:0 -14px; padding:8px 22px 10px; display:grid; grid-template-columns:150px 1fr 150px; gap:10px; align-items:center; flex-shrink:0; position:relative; overflow:hidden; }
+  header .marca-agua { position:absolute; right:-30px; top:-24px; height:150px; opacity:0.07; }
+  .ed { justify-self:start; }
+  .ed .pill { display:inline-block; background:#fff; color:#111; border-radius:999px; padding:3px 12px; font-size:9px; font-weight:800; letter-spacing:1.5px; }
+  .ed p { font-size:8px; color:#D9D9D9; margin-top:4px; padding-left:4px; }
+  header .logo { display:flex; align-items:center; justify-content:center; }
+  header .logo img { height:78px; width:auto; }
+  .fecha { text-align:right; font-size:9px; line-height:1.45; color:#D9D9D9; }
+  .fecha b { display:block; font-size:10px; color:#fff; }
+  .red { margin:0 -14px; flex-shrink:0; display:block; }
+  .kickline { display:flex; align-items:center; gap:10px; padding:5px 0 0; flex-shrink:0; }
+  .kickline .pill { background:#111; color:#fff; border-radius:999px; padding:2px 13px; font-size:10.5px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
+  .kickline .linea { flex:1; height:2px; background:#111; }
+  h1 { font-family:'Bitter', serif; font-size:36px; line-height:1.02; font-weight:900; letter-spacing:-0.5px; margin-top:5px; flex-shrink:0; }
+  .principal-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 16px; margin-top:6px; padding-bottom:6px; border-bottom:1px solid #aaa; flex-shrink:0; }
+  .deck { font-size:10px; line-height:1.32; }
+  .cuerpo { display:grid; grid-template-columns:1fr 212px; gap:0 10px; margin-top:7px; flex:1; min-height:0; overflow:hidden; }
+  .fotoblock { position:relative; overflow:hidden; border-radius:12px; }
+  .fotoblock > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .fotoblock .scrim { position:absolute; inset:0; background:linear-gradient(180deg, transparent 26%, rgba(0,0,0,.92) 100%); }
+  .fotoblock .credito { position:absolute; top:8px; right:12px; font-size:8px; color:#fff; text-shadow:0 1px 2px #000; }
+  .fotoblock .chip { position:absolute; top:10px; left:12px; background:#fff; color:#111; border-radius:999px; padding:2px 12px; font-size:9px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; }
+  .fotoblock .texto { position:absolute; left:14px; right:14px; bottom:10px; color:#fff; }
+  .fotoblock .texto h2 { font-family:'Bitter', serif; font-size:23px; font-weight:900; line-height:1.02; }
+  .fotoblock .texto p { font-size:10px; line-height:1.32; margin-top:4px; color:#eee; }
+  .claves { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:7px; border-top:1px solid rgba(255,255,255,.45); padding-top:6px; }
+  .claves div { font-size:8.5px; line-height:1.25; color:#ddd; }
+  .claves b { display:block; font-family:'Bitter', serif; font-size:12px; color:#fff; }
+  .sidebar { display:flex; flex-direction:column; gap:7px; min-height:0; overflow:hidden; }
+  .lateral { border:2px solid #111; border-radius:12px; padding:7px 10px; min-height:0; overflow:hidden; }
+  .lateral.negra { background:#000; color:#fff; border-color:#000; }
+  .lateral img { width:100%; height:46px; object-fit:cover; border-radius:7px; display:block; margin-bottom:5px; }
+  .lateral small { display:inline-block; background:#111; color:#fff; border-radius:999px; padding:2px 9px; font-size:7.5px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; }
+  .lateral.negra small { background:#fff; color:#111; }
+  .lateral h3 { font-family:'Bitter', serif; font-size:12px; line-height:1.12; font-weight:700; margin-top:4px; }
+  .lateral p { font-size:8.5px; line-height:1.28; color:#333; margin-top:3px; }
+  .lateral.negra p { color:#D9D9D9; }
+  .breves h4 { font-family:'Bitter', serif; font-size:11px; font-weight:900; letter-spacing:1.5px; display:flex; align-items:center; gap:6px; }
+  .breves h4 i { width:6px; height:6px; border-radius:50%; background:#111; }
+  .breves ul { list-style:none; margin-top:4px; }
+  .breves li { font-size:8.5px; line-height:1.25; padding:3.5px 0 3.5px 12px; border-bottom:1px solid #ddd; position:relative; font-weight:600; }
+  .breves li:last-child { border-bottom:none; padding-bottom:0; }
+  .breves li::before { content:""; position:absolute; left:0; top:7px; width:5px; height:5px; border-radius:50%; background:#111; }
+  .pildoras { display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px; margin-top:8px; flex-shrink:0; }
+  .tarjeta { border:2px solid #111; border-radius:12px; padding:7px 10px; overflow:hidden; }
+  .tarjeta small { display:inline-block; background:#111; color:#fff; border-radius:999px; padding:2px 9px; font-size:7.5px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; }
+  .tarjeta h3 { font-family:'Bitter', serif; font-size:12px; line-height:1.12; font-weight:700; margin-top:4px; }
+  .tarjeta p { font-size:8.5px; line-height:1.28; color:#333; margin-top:3px; }
+  .cifra { background:#000; border-radius:999px; margin-top:8px; padding:7px 24px; display:flex; align-items:center; gap:16px; flex-shrink:0; position:relative; overflow:hidden; }
+  .cifra .isotipo { position:absolute; right:14px; top:50%; transform:translateY(-50%); height:70px; opacity:0.09; }
+  .cifra .num { font-family:'Bitter', serif; font-size:25px; font-weight:900; color:#fff; white-space:nowrap; }
+  .cifra .txt { color:#D9D9D9; font-size:9.5px; line-height:1.25; padding-right:56px; }
+  .cifra .txt small { display:block; color:#fff; font-size:8px; font-weight:800; letter-spacing:2px; margin-bottom:1px; }
+  .tambien { margin-top:8px; flex-shrink:0; }
+  .tambien .rotulo { display:flex; align-items:center; gap:8px; margin-bottom:5px; }
+  .tambien .rotulo b { font-family:'Bitter', serif; font-size:11px; font-weight:900; letter-spacing:2px; }
+  .tambien .rotulo i { flex:1; height:2px; background:#111; border-radius:999px; }
+  .tambien .rotulo u { width:7px; height:7px; border-radius:50%; background:#111; }
+  .tambien .fila { display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px; }
+  .mini { display:grid; grid-template-columns:60px 1fr; gap:7px; align-items:start; }
+  .mini img { width:60px; height:52px; object-fit:cover; border-radius:7px; }
+  .mini small { color:#555; font-size:7.5px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; display:block; }
+  .mini h4 { font-family:'Bitter', serif; font-size:10px; line-height:1.12; font-weight:700; margin-top:1px; }
+  .mini p { font-size:8px; line-height:1.22; color:#555; margin-top:2px; }
+  .zocalo { background:#000; color:#fff; margin:7px -14px 0; padding:5px 22px; display:flex; justify-content:space-between; align-items:center; font-size:9.5px; font-weight:600; flex-shrink:0; }
+  .zocalo b { font-weight:800; }
+  .zocalo .nodo { display:inline-block; width:6px; height:6px; border-radius:50%; background:#fff; margin:0 6px; vertical-align:1px; }
+</style>
+{{> servicio-css}}
+</head>
+<body>
+<div class="hoja">
+  <header>
+    <img class="marca-agua" src="{{logo_blanco_data_uri}}" alt="">
+    <div class="ed">
+      <span class="pill">EDICIÓN DIGITAL</span>
+      <p>Circulación nacional · Gratuita</p>
+    </div>
+    <div class="logo"><img src="{{logo_data_uri}}" alt="{{nombre_pagina}}"></div>
+    <div class="fecha"><b>{{fecha_larga}}</b>Potosí — Bolivia<br>{{url}}{{#if redes}} · {{redes}}{{/if}}</div>
+  </header>
+  <svg class="red" width="794" height="22" viewBox="0 0 794 22">
+    <line x1="196" y1="6" x2="230" y2="13" stroke="#D9D9D9" stroke-width="1.5"/>
+    <line x1="592" y1="4" x2="560" y2="12" stroke="#D9D9D9" stroke-width="1.5"/>
+    <polyline points="0,14 74,9 152,17 230,13 312,7 396,16 478,10 560,12 640,17 716,8 794,13" fill="none" stroke="#111" stroke-width="2"/>
+    <circle cx="74" cy="9" r="3"/><circle cx="152" cy="17" r="4.5"/><circle cx="230" cy="13" r="2.5"/><circle cx="312" cy="7" r="3"/><circle cx="396" cy="16" r="4.5"/><circle cx="478" cy="10" r="2.5"/><circle cx="560" cy="12" r="3"/><circle cx="640" cy="17" r="2.5"/><circle cx="716" cy="8" r="4.5"/>
+    <circle cx="196" cy="6" r="2.5" fill="#999"/><circle cx="592" cy="4" r="2.5" fill="#999"/>
+  </svg>
+
+  <div class="kickline">
+    <span class="pill">{{s1.kicker}}</span>
+    <span class="linea"></span>
+  </div>
+  <h1>{{s1.titulo}}</h1>
+
+  <div class="principal-grid">
+    {{#each s1.decks}}
+    <div class="deck">{{this}}</div>
+    {{/each}}
+  </div>
+
+  <div class="cuerpo">
+    <div class="fotoblock">
+      <img src="{{s2.imagen_data_uri}}" alt="">
+      <div class="scrim"></div>
+      <span class="chip">{{s2.chip}}</span>
+      <div class="credito">{{s2.credito}}</div>
+      <div class="texto">
+        <h2>{{s2.titulo}}</h2>
+        <p>{{s2.bajada}}</p>
+        <div class="claves">
+          <div><b>{{s2.clave1_cifra}}</b>{{s2.clave1_texto}}</div>
+          <div><b>{{s2.clave2_cifra}}</b>{{s2.clave2_texto}}</div>
+          <div><b>{{s2.clave3_cifra}}</b>{{s2.clave3_texto}}</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="lateral negra">
+        <small>EL CRUCE</small>
+        <h3>{{s3.titulo}}</h3>
+        <p>{{s3.desc}}</p>
+      </div>
+      <div class="lateral">
+        <img src="{{s4.imagen_data_uri}}" alt="">
+        <small>{{s4.chip}}</small>
+        <h3>{{s4.titulo}}</h3>
+        <p>{{s4.desc}}</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="pildoras">
+    <div class="tarjeta">
+      <small>{{s5.chip}}</small>
+      <h3>{{s5.titulo}}</h3>
+      <p>{{s5.desc}}</p>
+    </div>
+    <div class="tarjeta">
+      <small>{{s6.chip}}</small>
+      <h3>{{s6.titulo}}</h3>
+      <p>{{s6.desc}}</p>
+    </div>
+    <div class="tarjeta">
+      <small>{{s7.chip}}</small>
+      <h3>{{s7.titulo}}</h3>
+      <p>{{s7.desc}}</p>
+    </div>
+  </div>
+
+  <div class="cifra">
+    <img class="isotipo" src="{{logo_blanco_data_uri}}" alt="">
+    <div class="num">{{s8.cifra}}</div>
+    <div class="txt"><small>LA CIFRA</small>{{s8.texto}}</div>
+  </div>
+
+  <div class="tambien">
+    <div class="rotulo"><b>TAMBIÉN HOY</b><u></u><i></i></div>
+    <div class="fila">
+      <div class="mini">
+        <img src="{{s9.imagen_data_uri}}" alt="">
+        <div><small>{{s9.chip}}</small><h4>{{s9.titulo}}</h4><p>{{s9.desc}}</p></div>
+      </div>
+      <div class="mini">
+        <img src="{{s10.imagen_data_uri}}" alt="">
+        <div><small>{{s10.chip}}</small><h4>{{s10.titulo}}</h4><p>{{s10.desc}}</p></div>
+      </div>
+      <div class="mini">
+        <img src="{{s11.imagen_data_uri}}" alt="">
+        <div><small>{{s11.chip}}</small><h4>{{s11.titulo}}</h4><p>{{s11.desc}}</p></div>
+      </div>
+    </div>
+  </div>
+
+  {{> servicio}}
+
+  <div class="zocalo">
+    <span><b>{{nombre_pagina}}</b><span class="nodo"></span>PORTADA DEL DÍA</span>
+    <span>{{url}}</span>
+  </div>
+</div>
+</body>
+</html>

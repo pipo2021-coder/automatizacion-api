@@ -1,0 +1,276 @@
+{
+  "slug": "voces-del-oriente",
+  "titulo": "Voces del Oriente",
+  "descripcion": "Portada de impacto con foto dominante sobre la estructura de El Diario Vasco (referencia en alta resolución enviada por el usuario el 2026-08-02) con la identidad oficial de Grafica final: morados #62209A/#4D1880/#2E0C4E con lila #BE93F0, Poppins Black. Masthead a sangre con el logo grande y lema espaciado, foto dominante con titular gigante superpuesto y 3 datos clave al pie, FRANJA DE CITA con retrato circular (la firma del kit cae exacta en el bloque de cita de la referencia), zona inferior con cuerpo a 3 columnas + nota lateral con voz citada, y tira de 3 al cierre. Aprobado por el usuario el 2026-08-02 (v3 — reemplaza un primer diseño con panel LAS VOCES que no llegó a aprobarse).",
+  "fuente_mockup": "docs/mockups/portadas/voces-del-oriente.html",
+  "total_slots": 9,
+  "zonas": {
+    "dominante": "foto a sangre ocupando más de media página, con chip de sección, titular gigante en mayúsculas a 2 tramos, bajada a media caja y fila de 3 datos clave al pie sobre filete",
+    "franja_cita": "la firma del kit hecha zona propia: rótulo + cita en comillas angulares 19px + atribución (izq), retrato circular con borde lila (centro) y módulo lateral con la respuesta del otro actor (der)"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "dominante",
+      "foto": true,
+      "chip": [
+        10,
+        16
+      ],
+      "titulo_l1": [
+        12,
+        18
+      ],
+      "titulo_l2": [
+        11,
+        17
+      ],
+      "bajada": [
+        232,
+        275
+      ],
+      "credito": [
+        20,
+        26
+      ],
+      "clave1_cifra": [
+        4,
+        10
+      ],
+      "clave1_texto": [
+        50,
+        63
+      ],
+      "clave2_cifra": [
+        6,
+        11
+      ],
+      "clave2_texto": [
+        49,
+        62
+      ],
+      "clave3_cifra": [
+        3,
+        8
+      ],
+      "clave3_texto": [
+        48,
+        61
+      ],
+      "regla": "chip: sección en caja morada sobre la foto | titulo_l1: primer tramo del titular gigante, en mayúsculas — a 54px no entra más | titulo_l2: segundo tramo. Los 2 juntos deben leerse como una frase de contraste ('Récord de soya, puerto en fila'): es el recurso del medio, mostrar las dos caras del mismo hecho | bajada: 2 oraciones: el logro con su cifra y el problema que lo limita, con 1 negrita en lila | credito: crédito fotográfico | clave1_cifra: dato clave 1 — la magnitud del logro | clave1_texto: qué mide, con la comparación interanual | clave2_cifra: dato clave 2 — el costo del problema | clave2_texto: qué mide | clave3_cifra: dato clave 3 — la magnitud física del cuello de botella | clave3_texto: qué mide",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "franja_cita",
+      "foto": true,
+      "etiqueta": [
+        11,
+        17
+      ],
+      "cita": [
+        75,
+        95
+      ],
+      "quien": [
+        48,
+        60
+      ],
+      "regla": "etiqueta: rótulo de la franja ('La voz del día') | cita: LA CITA DEL DÍA, sin comillas en el texto (las pone el template). Es la firma de la marca: tiene que ser una frase con filo, no una declaración de trámite | quien: nombre · cargo completo del citado",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "cita_lateral",
+      "foto": false,
+      "etiqueta": [
+        10,
+        15
+      ],
+      "titulo": [
+        46,
+        58
+      ],
+      "texto": [
+        108,
+        130
+      ],
+      "regla": "etiqueta: rótulo del módulo ('La respuesta') | titulo: la contra-cita: lo que responde el otro actor, entre comillas angulares. La franja siempre lleva las DOS voces, nunca una sola | texto: quién lo dice y qué compromete concretamente",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "abajo_izq",
+      "foto": false,
+      "etiqueta": [
+        30,
+        42
+      ],
+      "titulo": [
+        66,
+        80
+      ],
+      "cuerpo": {
+        "cantidad": 3,
+        "chars": [
+          175,
+          215
+        ]
+      },
+      "regla": "etiqueta: antetítulo de contexto en versalitas | titulo: la segunda nota analítica del día. Puede traer un fragmento envuelto en <mark>…</mark> para pintarlo en morado — se renderiza con triple-stache, misma convención que el <em> de voces-de-moxos | cuerpo: 3 párrafos para las 3 columnas: (1) la promesa original con su cifra, (2) el diagnóstico técnico del desfase, (3) qué dice cada parte",
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "abajo_der",
+      "foto": false,
+      "etiqueta": [
+        5,
+        11
+      ],
+      "titulo": [
+        40,
+        50
+      ],
+      "texto": [
+        140,
+        168
+      ],
+      "regla": "etiqueta: sección | titulo: nota de tierra, territorio o comunidad | texto: 1-2 oraciones con el alcance en familias o hectáreas y qué habilita",
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "voz_inferior",
+      "foto": true,
+      "quien": [
+        11,
+        16
+      ],
+      "rol": [
+        30,
+        38
+      ],
+      "cita": [
+        94,
+        112
+      ],
+      "regla": "quien: nombre del tercer citado | rol: organización que representa — DEBE ser de base (productores, comunidad, sindicato), nunca autoridad ni gremio grande | cita: la voz que matiza el logro de la portada. Existe para que el récord no se lea solo desde los grandes",
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "celda_1",
+      "foto": false,
+      "chip": [
+        5,
+        11
+      ],
+      "titulo": [
+        47,
+        59
+      ],
+      "texto": [
+        85,
+        105
+      ],
+      "regla": "chip: sección | titulo: titular de la tira final | texto: 2 líneas justificadas con el detalle",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "celda_2",
+      "foto": false,
+      "chip": [
+        5,
+        11
+      ],
+      "titulo": [
+        42,
+        54
+      ],
+      "texto": [
+        80,
+        100
+      ],
+      "regla": "chip: sección | titulo: titular de la tira | texto: 2 líneas",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "celda_3",
+      "foto": false,
+      "chip": [
+        4,
+        10
+      ],
+      "titulo": [
+        40,
+        52
+      ],
+      "texto": [
+        80,
+        100
+      ],
+      "regla": "chip: sección | titulo: titular de la tira | texto: 2 líneas",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.vocesdeloriente.com (de prod)",
+    "sin_whatsapp_impreso": "mismo criterio que el resto de la red",
+    "sin_numeros_de_pagina": true,
+    "paleta": {
+      "morado": "#62209A",
+      "morado_profundo": "#4D1880",
+      "morado_oscuro": "#2E0C4E",
+      "acento_lila": "#BE93F0",
+      "nota": "identidad oficial de Grafica final (SPEC RENDER). El lila existe porque el morado de marca no contrasta como trazo fino sobre zona oscura — comillas, bordes de retrato y destacados sobre morado"
+    },
+    "tipografia": "Poppins (display 800/900 — fuente oficial del kit, Poppins Black) + Inter (cuerpo), vía Google Fonts. Única del roster con Poppins",
+    "logo": "LOGO.png oficial de Grafica final/SANTA CRUZ/VOCES DEL ORIENTE/ (bocadillo con figuras + lockup VOCES/DEL ORIENTE, blanco → exige el masthead morado oscuro)",
+    "firma_compartida_con_la_voz_de_charcas": "los kits de Voces del Oriente y La Voz de Charcas definen EXACTAMENTE la misma firma (cita/blockquote con comillas gigantes + barra corta) — son los dos medios 'Voces' de la red. Para no tener portadas gemelas se diferencia la APLICACIÓN, no el recurso: en La Voz de Charcas la cita es el tratamiento del TITULAR (comillas y barra enmarcando la nota principal); acá es una ZONA PROPIA con retrato circular, más una tercera voz repartida en la zona inferior. No unificar",
+    "estructura_referencia": "portada de El Diario Vasco en alta resolución enviada por el usuario el 2026-08-02 (la primera versión que mandó, usada para Pulso Orureño, era una miniatura de 180×239 px). El espacio publicitario de la referencia se reemplaza por contenido editorial",
+    "titular_de_contraste": "los 2 tramos del titular arman una frase de contraste que muestra las dos caras del mismo hecho ('Récord de soya, puerto en fila'). No es un titular partido cualquiera: es el recurso editorial del medio, que es analítico y no celebratorio",
+    "franja_lleva_dos_voces": "la franja de cita SIEMPRE lleva la cita principal y la respuesta del otro actor. Una sola voz convierte la portada en tribuna",
+    "voz_de_base_obligatoria": "el slot 6 debe ser de una organización de BASE (productores chicos, comunidad, sindicato), nunca de una autoridad ni de un gremio grande. Existe para que el logro de la portada no se lea solo desde los que ya tienen voz",
+    "footer_contenido": "dominante con flex:1 y overflow hidden; franja_cita, abajo, tira y zócalo con flex-shrink 0 — cierra exacta en 1123px (verificado)",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado v3 (2026-08-02) ±7%",
+    "ajustador_ia": "reescribe cada texto al presupuesto [min,max] de su slot; fallback con párrafos del cuerpo",
+    "html_en_titulo_con_triple_stache": "el titulo del slot 4 admite <mark>…</mark> para destacar un fragmento en morado y se renderiza con {{{ }}} (triple-stache), la misma convención que ya usa voces-de-moxos con <em>. Si el redactor no manda la etiqueta, el titular sale plano sin romper nada"
+  },
+  "asignacion_automatica": "pos 1 = la nota económica más fuerte, con su titular de contraste y 3 claves; pos 2 = la cita más filosa sobre ese hecho; pos 3 = la respuesta del actor señalado; pos 4 = la segunda nota analítica con sus 3 párrafos; pos 5 = tierra/territorio; pos 6 = la voz de base que matiza; pos 7-9 = tira final; pos 10-13 = reserva",
+  "editor_ia": {
+    "identidad": "Las voces de la agroindustria cruceña: soya, tierra, puerto y energía contados por quienes producen, quienes deciden y quienes quedan afuera. Analítico, 30-70, desarrollo económico.",
+    "tono": "Cercano, plural, ciudadano y fiscalizador — analítico y equilibrado: cada logro viene con su límite y cada actor con su contraparte; cifras de producción y comercio siempre verificables",
+    "criterios_slots": {
+      "1": "agroindustria, exportación y logística primero — es la agenda que define al medio",
+      "2": "la cita del día debe tener filo; si el día no dio una frase fuerte, elegir otro tema antes que poner una declaración de trámite",
+      "6": "la voz de base es obligatoria: sin ella la portada queda escrita solo desde los grandes",
+      "7": "energía, industria y universidad completan la agenda económica en la tira final"
+    },
+    "categorias_prioritarias": [
+      "ciudad",
+      "economía",
+      "agro",
+      "emprendimiento",
+      "política",
+      "policial",
+      "sociedad",
+      "farándula/viral",
+      "deportes",
+      "cultura",
+      "provincias"
+    ],
+    "modulo_propio": "El Oriente habla: testimonios, barrios y provincias."
+  }
+}

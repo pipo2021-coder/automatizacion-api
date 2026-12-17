@@ -1,0 +1,270 @@
+{
+  "slug": "altura-digital",
+  "titulo": "Altura Digital",
+  "descripcion": "Regional clásico de rejilla densa sobre la estructura de Diario La Nación (Venezuela; referencia enviada por el usuario el 2026-08-02) con la identidad oficial de Grafica final: azul eléctrico #000093, azul institucional #06447D y Space Grotesk Black. Tira superior con teaser, masthead con logo centrado sobre bloque azul + caja de cifra a la derecha, tira de redes entre filetes, fila de 3 cajas con foto chica, zona principal a dos cuerpos (izq: titular + foto grande + cuerpo a 2 columnas con capitular; der: 4 notas de cintillo con su propio texto a 2 columnas) y rejilla densa de 4 celdas al pie. Aprobado por el usuario el 2026-08-02 (v3 — reemplaza un primer diseño modular con ecos desplazados que no llegó a aprobarse).",
+  "fuente_mockup": "docs/mockups/portadas/altura-digital.html",
+  "total_slots": 11,
+  "zonas": {
+    "tira_top": "franja negra con el titular teaser (izq) y fecha/año/número (der)",
+    "principal_izq": "titular 33px + foto grande con chip y crédito + cuerpo a 2 columnas justificadas con capitular azul"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "principal_izq",
+      "foto": true,
+      "titulo": [
+        54,
+        66
+      ],
+      "chip": [
+        8,
+        13
+      ],
+      "credito": [
+        17,
+        23
+      ],
+      "cuerpo": {
+        "cantidad": 3,
+        "chars": [
+          246,
+          307
+        ]
+      },
+      "regla": "titulo: la nota económica o de ciudad más fuerte del día — El Alto productivo, transporte y feria son los ejes de la casa | chip: distrito o zona en caja azul sobre la foto | credito: crédito fotográfico | cuerpo: 3 párrafos para las 2 columnas: (1) el dato central del hecho, (2) de dónde viene el cambio y qué viene después, (3) la salvedad o el problema que queda abierto. El 1ro arranca con capitular, debe empezar con palabra fuerte",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "der_nota_1",
+      "foto": false,
+      "cintillo": [
+        11,
+        13
+      ],
+      "titulo": [
+        37,
+        43
+      ],
+      "cuerpo": {
+        "cantidad": 2,
+        "chars": [
+          221,
+          260
+        ]
+      },
+      "regla": "cintillo: lugar o institución en píldora azul | titulo: la segunda nota más fuerte, idealmente conectada con la principal | cuerpo: 2 párrafos a 2 columnas: el problema que se resuelve y la medida con sus números",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "der_nota_2",
+      "foto": true,
+      "cintillo": [
+        11,
+        13
+      ],
+      "titulo": [
+        35,
+        41
+      ],
+      "cuerpo": {
+        "cantidad": 1,
+        "chars": [
+          196,
+          231
+        ]
+      },
+      "pie": [
+        93,
+        109
+      ],
+      "regla": "cintillo: lugar o sección en píldora azul | titulo: nota con foto — la única de la columna derecha que la lleva | cuerpo: 1 párrafo a 2 columnas explicando qué cambia para la gente | pie: pie de foto con el detalle de producción + '/ FOTO: <fuente>'",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "der_nota_3",
+      "foto": false,
+      "cintillo": [
+        10,
+        12
+      ],
+      "titulo": [
+        37,
+        44
+      ],
+      "cuerpo": {
+        "cantidad": 2,
+        "chars": [
+          196,
+          231
+        ]
+      },
+      "regla": "cintillo: etiqueta del contrapunto ('La otra cara') | titulo: EL CONTRAPUNTO a la nota principal: el dato que matiza la celebración. Mismo criterio que el slot de debate de Pando Digital | cuerpo: 2 párrafos: el problema estructural y qué piden los afectados",
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "der_nota_4",
+      "foto": false,
+      "cintillo": [
+        10,
+        12
+      ],
+      "titulo": [
+        40,
+        47
+      ],
+      "cuerpo": {
+        "cantidad": 2,
+        "chars": [
+          170,
+          200
+        ]
+      },
+      "regla": "cintillo: zona o sección | titulo: la nota que cierra el arco temático: la respuesta o la obra que atiende el problema de la principal | cuerpo: 2 párrafos cortos — este bloque es el último antes del ranking y es donde primero se corta si se pasa",
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "ranking",
+      "foto": false,
+      "texto": [
+        207,
+        244
+      ],
+      "regla": "texto: LO MÁS VISTO: 5 titulares cortos numerados y encadenados con punto medio, en una sola línea corrida. Exactamente 5 — con 6 desborda",
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "tira_top",
+      "foto": false,
+      "texto": [
+        45,
+        58
+      ],
+      "regla": "texto: el hecho de servicio más útil del día para la franja negra superior, en mayúsculas",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "promo",
+      "foto": false,
+      "cifra": [
+        4,
+        9
+      ],
+      "texto": [
+        34,
+        44
+      ],
+      "regla": "cifra: cifra del día para la caja azul del masthead, sola | texto: qué cuenta esa cifra, en versalitas",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "teaser_1",
+      "foto": true,
+      "titulo": [
+        44,
+        54
+      ],
+      "texto": [
+        44,
+        56
+      ],
+      "regla": "titulo: titular de la caja de cabecera | texto: una línea con el dato",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    },
+    {
+      "posicion": 10,
+      "zona": "teaser_2",
+      "foto": true,
+      "titulo": [
+        42,
+        54
+      ],
+      "texto": [
+        40,
+        54
+      ],
+      "regla": "titulo: titular de cabecera | texto: una línea",
+      "categoria_documento": "deportes",
+      "papel_documento": "Deportes."
+    },
+    {
+      "posicion": 11,
+      "zona": "teaser_3",
+      "foto": true,
+      "titulo": [
+        42,
+        54
+      ],
+      "texto": [
+        40,
+        54
+      ],
+      "regla": "titulo: titular de cabecera | texto: una línea",
+      "categoria_documento": "cultura",
+      "papel_documento": "Cultura, turismo, identidad, medioambiente o agenda regional."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.altura-digital.com (de prod)",
+    "nombre_del_medio": "la gráfica nueva mantiene ALTURA DIGITAL, pero su bitácora aclara que antes se llamaba 'Altura Noticias'. La página de producción ya usa Altura Digital, así que no hay discrepancia pendiente (a diferencia de Amazonía News)",
+    "sin_whatsapp_impreso": "EXCEPCIÓN: este template SÍ imprime el WhatsApp, en la tira de redes. La referencia lo trae y el perfil del medio (juvenil, viral) lo justifica — es el único de la red que lo hace",
+    "sin_numeros_de_pagina": true,
+    "paleta": {
+      "azul_electrico": "#000093",
+      "azul_institucional": "#06447D",
+      "tinta": "#12121e",
+      "nota": "identidad oficial de Grafica final (SPEC RENDER). El azul eléctrico es muy saturado y casi negro: funciona para bloques y cintillos, no para texto corrido sobre blanco"
+    },
+    "tipografia": "Space Grotesk (display 700 — fuente oficial del kit, Space Grotesk Black) + Inter (cuerpo), vía Google Fonts. Comparte fuente con Pando Digital y Cocha Trending; la diferencia está en el color y la densidad",
+    "logo": "LOGO.png oficial de Grafica final/EL ALTO/ALTURA DIGITAL/ (ave + lockup ALTURA/DIGITAL)",
+    "logo_blanco_exige_bloque_oscuro": "el LOGO.png oficial es 100% BLANCO: sobre el papel blanco de esta estructura DESAPARECE por completo — verificado en el primer render, el masthead salió vacío. Va obligatoriamente sobre un bloque del azul institucional. Es la restricción inversa a la de Tarija al Día y Pando Digital, donde el wordmark oscuro obligaba a masthead claro",
+    "hud_reservado_a_sucre_click": "el kit de Altura Digital define la MISMA firma que el de Sucre Click ('HUD de visor: esquineros + cruces de calibración'). No se usa acá para no tener dos portadas gemelas: el HUD queda como propiedad exclusiva de Sucre Click. La identidad de Altura la sostienen el azul eléctrico, Space Grotesk y el bloque institucional del masthead",
+    "estructura_referencia": "portada de Diario La Nación (Venezuela) enviada por el usuario el 2026-08-02. Los avisos publicitarios del pie no se incluyen: no aplican al producto",
+    "sin_fotos_en_la_rejilla": "las 4 celdas del pie van SIN foto: en la primera versión las imágenes se cortaban contra el borde de página. El espacio se usa en texto justificado",
+    "capacidad_columna_derecha": "la columna derecha entra 4 notas + el ranking de 5 líneas, ni una más — calibrado en dos rondas (primero quedaba vacía a la mitad, después el ranking salía cortado por overflow hidden). El slot 5 es el primero que se corta si algún presupuesto se pasa",
+    "footer_contenido": "principal con flex:1 y overflow hidden; rejilla y zócalo con flex-shrink 0 — cierra exacta en 1123px (verificado)",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado v3 (2026-08-02) ±7%",
+    "ajustador_ia": "reescribe cada texto al presupuesto [min,max] de su slot; fallback con párrafos del cuerpo"
+  },
+  "asignacion_automatica": "pos 1 = la económica/de ciudad más fuerte con sus 3 párrafos; pos 2 = la segunda más fuerte, conectada con la principal; pos 3 = la que lleva foto en la columna derecha; pos 4 = el contrapunto; pos 5 = la que cierra el arco temático (la respuesta al problema de la principal); pos 6 = ranking de 5; pos 7 = servicio del día a la tira negra; pos 8 = la cifra del día; pos 9-11 = cajas de cabecera; pos 12-15 = rejilla del pie; pos 16-18 = reserva",
+  "editor_ia": {
+    "identidad": "El Alto que produce y marca tendencia: talleres, feria, teleférico y lo que se está viendo en redes. Ágil, multimedia y viral, 16-35, juvenil y digital.",
+    "tono": "Joven, moderno, explicativo y visual — directo y con cifras, pero sin solemnidad; celebra lo que la ciudad logra y siempre dice qué falta; nunca condescendiente con lo popular",
+    "criterios_slots": {
+      "1": "la economía alteña contada desde la gente que la hace, no desde la estadística",
+      "4": "el contrapunto es obligatorio: qué queda sin resolver detrás del número que celebra la portada",
+      "5": "cerrar el arco: la obra o medida que responde al problema planteado arriba",
+      "6": "el ranking va con lo que efectivamente se vio en redes, no con lo que la redacción quisiera"
+    },
+    "categorias_prioritarias": [
+      "actualidad",
+      "política",
+      "economía",
+      "tecnología",
+      "ciudad",
+      "sociedad",
+      "seguridad",
+      "tendencias/viral",
+      "cultura",
+      "deportes"
+    ],
+    "modulo_propio": "Dato rápido, tendencias y explicación breve."
+  }
+}

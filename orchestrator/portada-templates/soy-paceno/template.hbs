@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:794px; }
+  body { font-family:'Inter', Arial, sans-serif; color:#111; background:#fff; }
+  /* Brief del usuario: editorial premium en rojo/negro/blanco, barra de
+     secciones, modulos secundarios, breves y pie con datos y redes. */
+  .hoja { width:794px; height:1123px; display:flex; flex-direction:column; overflow:hidden; }
+  .top { display:flex; justify-content:space-between; align-items:center; background:#111; color:#fff;
+    font-size:9px; font-weight:600; padding:5px 18px; flex-shrink:0; }
+  .top b { color:#E63329; }
+  .cab { text-align:center; padding:10px 18px 6px; flex-shrink:0; }
+  .cab img { height:56px; width:auto; }
+  .lema { font-size:10px; font-weight:600; color:#E63329; letter-spacing:2.6px; text-transform:uppercase; margin-top:5px; }
+  .secciones { display:flex; justify-content:center; gap:26px; border-top:2px solid #111; border-bottom:2px solid #111;
+    margin:8px 18px 0; padding:5px 0; font-size:9.5px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; flex-shrink:0; }
+  .secciones span:nth-child(1) { color:#E63329; }
+
+  .principal { display:flex; flex-direction:column; padding:12px 18px 0; flex:3.4 1 0; min-height:0; overflow:hidden; }
+  .principal .et { align-self:flex-start; background:#E63329; color:#fff; font-size:9.5px; font-weight:800;
+    letter-spacing:1.6px; text-transform:uppercase; padding:3px 10px; }
+  .principal h1 { font-family:'Playfair Display', Georgia, serif; font-size:40px; line-height:1.02; font-weight:900;
+    text-transform:uppercase; margin:7px 0 6px; }
+  .principal .baj { font-size:12px; line-height:1.38; color:#333; max-width:96%; }
+  .principal .foto { flex:1; min-height:0; margin-top:9px; }
+  .principal .foto img { width:100%; height:100%; object-fit:cover; display:block; }
+
+  .modulos { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding:12px 18px;
+    border-top:3px solid #111; margin-top:10px; flex:1.9 1 0; min-height:0; }
+  .mod { display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+  .mod img { width:100%; flex:1; min-height:0; object-fit:cover; display:block; }
+  .mod h3 { font-size:12.5px; font-weight:800; line-height:1.14; margin:5px 0 3px; }
+  .mod p { font-size:9.5px; line-height:1.3; color:#444; }
+
+  .breves { background:#F4F4F4; border-top:2px solid #E63329; padding:9px 18px; flex-shrink:0; }
+  .breves h4 { font-size:9.5px; font-weight:900; letter-spacing:1.8px; color:#E63329; text-transform:uppercase; margin-bottom:5px; }
+  .breves ul { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:4px 18px; }
+  .breves li { font-size:10px; font-weight:600; line-height:1.28; padding-left:11px; position:relative; }
+  .breves li::before { content:""; position:absolute; left:0; top:5px; width:5px; height:5px; background:#E63329; }
+
+  .pie { background:#111; color:#fff; display:flex; justify-content:space-between; align-items:center;
+    font-size:9px; font-weight:700; letter-spacing:1.1px; text-transform:uppercase; padding:8px 18px; flex-shrink:0; }
+  .pie .redes span { margin-left:14px; }
+</style>
+{{> servicio-css}}
+</head>
+<body>
+<div class="hoja">
+  <div class="top">
+    <span>{{fecha_larga}} · La Paz — Bolivia</span>
+    <span>{{url}}{{#if redes}} · {{redes}}{{/if}}</span>
+  </div>
+
+  <div class="cab">
+    <img src="{{logo_data_uri}}" alt="{{nombre_pagina}}">
+    <div class="lema">El medio de la calle paceña</div>
+  </div>
+  <div class="secciones"><span>La Paz</span><span>Economía</span><span>Policial</span><span>Deportes</span><span>Cultura</span></div>
+
+  <div class="principal">
+    <span class="et">Tema del día</span>
+    <h1>{{s1.titulo}}</h1>
+    <div class="baj">{{s1.bajada}}</div>
+    <div class="foto"><img src="{{s1.imagen_data_uri}}" alt=""></div>
+  </div>
+
+  <div class="modulos">
+    <div class="mod"><img src="{{s2.imagen_data_uri}}" alt=""><h3>{{s2.titulo}}</h3><p>{{s2.texto}}</p></div>
+    <div class="mod"><img src="{{s3.imagen_data_uri}}" alt=""><h3>{{s3.titulo}}</h3><p>{{s3.texto}}</p></div>
+    <div class="mod"><img src="{{s4.imagen_data_uri}}" alt=""><h3>{{s4.titulo}}</h3><p>{{s4.texto}}</p></div>
+    <div class="mod"><img src="{{s5.imagen_data_uri}}" alt=""><h3>{{s5.titulo}}</h3><p>{{s5.texto}}</p></div>
+  </div>
+
+  <div class="breves">
+    <h4>En breve</h4>
+    <ul>
+      <li>{{s6.titulo}}</li><li>{{s7.titulo}}</li><li>{{s8.titulo}}</li><li>{{s9.titulo}}</li>
+      <li>{{s10.titulo}}</li><li>{{s11.titulo}}</li>
+    </ul>
+  </div>
+
+  {{> servicio}}
+  <div class="pie">
+    <span>{{nombre_pagina}} · {{url}}</span>
+    <span class="redes"><span>WhatsApp {{whatsapp}}</span><span>@soypaceno</span></span>
+  </div>
+</div>
+</body>
+</html>

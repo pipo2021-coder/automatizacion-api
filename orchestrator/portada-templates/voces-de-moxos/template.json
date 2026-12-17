@@ -1,0 +1,237 @@
+{
+  "slug": "voces-de-moxos",
+  "titulo": "Voces de Moxos",
+  "descripcion": "Póster patrimonial sobre referencia AMITEL PRESS (del usuario) — arquetipo 'sinplaca': títulos grandes con halo directamente sobre foto a sangre, sin placas de color. Teaser superior en papel crudo, masthead con logo horizontal real + bajada del día, 2 bloques fotográficos a sangre y franja de 4 breves en tinta. Vino #792023 + dorado #C9A227/#EFC94C, Alegreya + Alegreya Sans. Aprobado por el usuario el 2026-07-31 (v3). La cinta del bloque principal (3 datos-cápsula con presupuestos distintos en el diseño) vive como 3 presupuestos separados: cinta_etiqueta/cinta_dato/cinta_lugar.",
+  "fuente_mockup": "docs/mockups/portadas/voces-de-moxos.html",
+  "total_slots": 9,
+  "zonas": {
+    "teaser": "banda superior papel crudo #f3e6d8 con borde vino: kicker + titular + bajada que llena la banda (decisión del usuario) + foto derecha 240px",
+    "bloque1": "principal a sangre (flex 1.5): foto de fondo, titular 47px blanco con halo y remate dorado, deck con guión largo y negritas doradas (izq abajo), recuadro inserto con la foto de la 2da nota + caption, cinta vino inferior con 3 datos",
+    "bloque2": "segundo bloque a sangre (flex 1): foto de fondo con halo lateral, kicker dorado (chip), titular 30px alineado a la derecha con remate dorado, bajada clara"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "bloque1",
+      "foto": true,
+      "titulo": [
+        32,
+        38
+      ],
+      "deck": [
+        293,
+        340
+      ],
+      "inset_caption": [
+        58,
+        67
+      ],
+      "cinta_etiqueta": [
+        14,
+        17
+      ],
+      "cinta_dato": [
+        52,
+        60
+      ],
+      "cinta_lugar": [
+        19,
+        22
+      ],
+      "regla": "LA nota patrimonial/cultural/identitaria del Beni si existe (fiesta, misiones, música, lengua, territorio) — si no, la regional beniana más fuerte. titulo corto y evocador; el tramo final se pinta en dorado (marcar con <em>). deck: arranca con guión largo, narra con registro cultural (mito, memoria, comunidad), 2-3 negritas doradas (<b>) en los conceptos clave. inset_caption: caption del recuadro inserto (la foto es de la 2da nota). cinta: 3 datos-cápsula de la nota — etiqueta corta (dorada) + dato central + lugar/actor (dorado)",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "bloque2",
+      "foto": true,
+      "kicker": [
+        10,
+        13
+      ],
+      "titulo": [
+        64,
+        74
+      ],
+      "bajada": [
+        178,
+        205
+      ],
+      "regla": "2da nota patrimonial/gubernamental con foto vertical u horizontal fuerte. kicker: categoría en 1 palabra fuerte (SALVAGUARDA / TERRITORIO / MEMORIA). titulo: tramo final en dorado (<em>). bajada: qué se aprobó/pasó + qué asegura hacia adelante",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "teaser",
+      "foto": true,
+      "kicker": [
+        6,
+        9
+      ],
+      "titulo": [
+        67,
+        78
+      ],
+      "bajada": [
+        216,
+        250
+      ],
+      "regla": "teaser: la nota nacional/política más fuerte del día (es la ventana al país). kicker: sección nacional (EL PAÍS / EL PODER). bajada: desarrollo que llena la banda — qué pasó, qué sigue, en qué contexto (decisión del usuario: sin espacio vacío)",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "informe",
+      "foto": false,
+      "titulo": [
+        44,
+        51
+      ],
+      "texto": [
+        92,
+        107
+      ],
+      "regla": "INFORME: nota económica/institucional con vocación de análisis. texto: el quién y el qué en 1-2 frases",
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "breve_1",
+      "foto": false,
+      "rotulo": [
+        12,
+        15
+      ],
+      "titulo": [
+        48,
+        57
+      ],
+      "desc": [
+        94,
+        109
+      ],
+      "regla": "EL TERRITORIO: ambiente/incendios/tierra",
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "breve_2",
+      "foto": false,
+      "rotulo": [
+        8,
+        11
+      ],
+      "titulo": [
+        52,
+        61
+      ],
+      "desc": [
+        91,
+        106
+      ],
+      "regla": "institucional/legislativo",
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "breve_3",
+      "foto": false,
+      "rotulo": [
+        10,
+        13
+      ],
+      "titulo": [
+        30,
+        36
+      ],
+      "desc": [
+        71,
+        84
+      ],
+      "regla": "LA ECONOMÍA: cifra del día (dólar/precios) — número LITERAL de la nota",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "breve_4",
+      "foto": false,
+      "rotulo": [
+        12,
+        15
+      ],
+      "titulo": [
+        44,
+        52
+      ],
+      "desc": [
+        85,
+        99
+      ],
+      "regla": "transporte/producción/trabajo",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "masthead_bajada",
+      "foto": false,
+      "bajada_dia": [
+        185,
+        215
+      ],
+      "regla": "bajada del día: sumario en cursiva, arranca con 'Hoy:' (negrita vino, marcar con <b>) — hilvana las notas más fuertes de la edición en una sola frase larga (limitación aceptada: el ajustador solo ve la nota asignada a este slot, no la edición entera)",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.vocesdemoxos.com (de prod)",
+    "sin_whatsapp_impreso": true,
+    "sin_numeros_de_pagina": true,
+    "sin_infografias": true,
+    "paleta": {
+      "primario": "#792023",
+      "tinta": "#2E0C0D",
+      "dorado": "#C9A227",
+      "dorado_claro": "#EFC94C",
+      "papel_crudo": "#f3e6d8"
+    },
+    "tipografia": "Alegreya (serif, display y texto) + Alegreya Sans (kickers/rótulos), según manual ARQUETIPOS",
+    "sinplaca": "arquetipo del medio: los títulos van SIEMPRE directo sobre la foto con text-shadow/halo de gradiente — nunca placas de color sólido detrás del texto",
+    "fotos": "sin filtro (color natural) — el sepia es de Minería 4.0, no de este medio; bloques con object-fit cover a sangre",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado v3 (2026-07-31) ±7% — Chromium 794px, hoja cierra exacto en 1123px"
+  },
+  "editor_ia": {
+    "identidad": "La memoria viva de Moxos y el Beni: las misiones, la música, la lengua, el territorio. Periodismo patrimonial con dignidad, para un público 35-75 que se reconoce en su cultura.",
+    "tono": "Humano, narrativo, respetuoso y cultural — narrativo y solemne sin ser acartonado; registro cultural (mito, memoria, comunidad, generaciones); cifras solo cuando aportan; nunca sensacionalista",
+    "criterios_slots": {
+      "1": "LA nota patrimonial/cultural/beniana del día (fiesta, misiones, música, lengua, territorio indígena) — si no hay, la regional beniana más fuerte; necesita LA mejor foto",
+      "2": "2da patrimonial o gubernamental-cultural con buena foto",
+      "3": "teaser: la nacional/política más fuerte (es la ventana al país)",
+      "4": "INFORME: económica/institucional con ángulo de análisis",
+      "9": "bajada del día: la nota más fuerte de la edición para el sumario en cursiva que arranca con 'Hoy:'"
+    },
+    "categorias_prioritarias": [
+      "cultura",
+      "pueblos",
+      "lengua",
+      "música",
+      "historia",
+      "comunidad",
+      "medioambiente",
+      "turismo",
+      "sociedad",
+      "policial",
+      "deportes",
+      "actualidad"
+    ],
+    "modulo_propio": "Moxos y su memoria: voces, lengua y testimonios."
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "slug": "lp-today",
+  "titulo": "LP Today",
+  "descripcion": "Broadsheet clásico a tres columnas sobre la identidad de LP Today (Grafica final / LA PAZ / LP TODAY): monocromo sobre fondo hueso con acento rojo oscuro #901010, cabecera compuesta en Didone ('LP' en Playfair Display 900 sobre 'TODAY' en Archivo 900 con filete rojo, la misma estructura que su logo), filetes verticales entre columnas, apertura centrada con capitular y foto grande con epígrafe, columna izquierda con tres notas locales y dos bolos de 'También hoy' anclados al pie, y riel derecho de cuatro internacionales con miniaturas.",
+  "fuente_mockup": "docs/mockups/portadas/lp-today.html",
+  "total_slots": 11,
+  "zonas": [
+    "principal",
+    "secundaria_centro",
+    "regional_1",
+    "regional_2",
+    "regional_3",
+    "bolo_1",
+    "bolo_2",
+    "mundo_1",
+    "mundo_2",
+    "mundo_3",
+    "mundo_4"
+  ],
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "principal",
+      "foto": true,
+      "titulo": [
+        52,
+        64
+      ],
+      "bajada": [
+        250,
+        300
+      ],
+      "epigrafe": [
+        105,
+        132
+      ],
+      "regla": "titulo: EL titular del día, en el centro de la portada y a 3 líneas de Didone — el hecho, sin adjetivos | bajada: qué cambia y a quién alcanza, arranca con capitular | epigrafe: qué se ve en la foto y su relación con la nota, en una frase",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: la noticia de mayor impacto de la jornada."
+    },
+    {
+      "posicion": 2,
+      "zona": "secundaria_centro",
+      "foto": false,
+      "titulo": [
+        62,
+        76
+      ],
+      "texto": [
+        470,
+        560
+      ],
+      "regla": "titulo: la segunda nota fuerte del día, a dos líneas | texto: el desarrollo largo de esa nota — el hecho, sus números y qué se espera; es el bloque de texto más extenso de la portada",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo del día: economía, política nacional o el efecto de la nota principal."
+    },
+    {
+      "posicion": 3,
+      "zona": "regional_1",
+      "foto": true,
+      "titulo": [
+        60,
+        74
+      ],
+      "texto": [
+        310,
+        370
+      ],
+      "regla": "titulo: la nota más paceña del día — ciudad, servicios, economía regional | texto: el hecho, a quién afecta y qué sigue",
+      "categoria_documento": "regional",
+      "papel_documento": "Apertura de la columna local."
+    },
+    {
+      "posicion": 4,
+      "zona": "regional_2",
+      "foto": false,
+      "titulo": [
+        48,
+        60
+      ],
+      "texto": [
+        168,
+        200
+      ],
+      "regla": "titulo: segunda nota local, de servicio o comunidad | texto: el dato útil para el lector paceño, en dos o tres frases",
+      "categoria_documento": "regional",
+      "papel_documento": "Segunda nota de la columna local."
+    },
+    {
+      "posicion": 5,
+      "zona": "regional_3",
+      "foto": false,
+      "titulo": [
+        48,
+        60
+      ],
+      "texto": [
+        172,
+        205
+      ],
+      "regla": "titulo: tercera nota local — barrio, servicios, seguridad o economía del día a día | texto: el hecho y por qué le importa al vecino, en dos o tres frases",
+      "categoria_documento": "regional",
+      "papel_documento": "Tercera nota de la columna local."
+    },
+    {
+      "posicion": 6,
+      "zona": "bolo_1",
+      "foto": false,
+      "titulo": [
+        58,
+        76
+      ],
+      "regla": "titulo: un bolo de 'También hoy' — una sola frase completa que se entienda sin bajada, sin dos puntos ni subtítulo",
+      "categoria_documento": "breve",
+      "papel_documento": "Bolo de cierre de la columna local."
+    },
+    {
+      "posicion": 7,
+      "zona": "bolo_2",
+      "foto": false,
+      "titulo": [
+        58,
+        76
+      ],
+      "regla": "titulo: un bolo de 'También hoy' — una sola frase completa que se entienda sin bajada, sin dos puntos ni subtítulo",
+      "categoria_documento": "breve",
+      "papel_documento": "Bolo de cierre de la columna local."
+    },
+    {
+      "posicion": 8,
+      "zona": "mundo_1",
+      "foto": true,
+      "titulo": [
+        52,
+        66
+      ],
+      "texto": [
+        175,
+        210
+      ],
+      "regla": "titulo: la internacional más fuerte del día, con miniatura | texto: el hecho en una frase",
+      "categoria_documento": "internacional",
+      "papel_documento": "Apertura del riel de internacionales."
+    },
+    {
+      "posicion": 9,
+      "zona": "mundo_2",
+      "foto": false,
+      "titulo": [
+        54,
+        68
+      ],
+      "texto": [
+        178,
+        213
+      ],
+      "regla": "titulo: internacional de política o economía | texto: el hecho y su contexto, en dos frases",
+      "categoria_documento": "internacional",
+      "papel_documento": "Riel de internacionales."
+    },
+    {
+      "posicion": 10,
+      "zona": "mundo_3",
+      "foto": true,
+      "titulo": [
+        56,
+        70
+      ],
+      "texto": [
+        175,
+        210
+      ],
+      "regla": "titulo: internacional de sociedad, cultura o espectáculos, con miniatura | texto: el hecho y el dato concreto (fecha, lugar, protagonistas)",
+      "categoria_documento": "internacional",
+      "papel_documento": "Riel de internacionales."
+    },
+    {
+      "posicion": 11,
+      "zona": "mundo_4",
+      "foto": false,
+      "titulo": [
+        45,
+        56
+      ],
+      "texto": [
+        180,
+        215
+      ],
+      "regla": "titulo: internacional de deportes o cierre | texto: el hecho y su cifra, en dos frases",
+      "categoria_documento": "internacional",
+      "papel_documento": "Cierre del riel de internacionales."
+    }
+  ],
+  "reglas_globales": {
+    "url": "lapaztoday.com",
+    "paleta": {
+      "tinta": "#101010",
+      "papel": "#fbfbf8",
+      "acento": "#901010",
+      "filete": "#c3c3bd",
+      "nota": "paleta oficial del kit (Grafica final/_PALETAS.json → LA PAZ/LP TODAY). El rojo es de acento, nunca de fondo."
+    },
+    "tipografia": "Playfair Display (Didone, titulares y cabecera) + Archivo (versalitas, cintillos, 'TODAY') + PT Serif (texto), vía Google Fonts",
+    "logo": "LOGO.png oficial de Grafica final/LA PAZ/LP TODAY/ — va en el PIE como sello, no en la cabecera: el nombre se compone en tipografía de diario (decisión del usuario, 2026-08-14)",
+    "cabecera": "el nombre compuesto, no el logo: 'LP' en Playfair 900 sobre 'TODAY' en Archivo 900 con filete rojo, replicando la estructura del logo real",
+    "sin_numero_de_edicion_impreso": "el número de edición no está en el contexto del builder (solo en el caption de WhatsApp); la línea superior lleva ciudad, fecha y 'Edición digital diaria'",
+    "fondo_hueso": "#fbfbf8 y no blanco puro — es lo que le da el aire de papel"
+  },
+  "editor_ia": {
+    "identidad": "El diario paceño del día: La Paz primero — ciudad, servicios y economía regional— con una segunda mirada nacional y un riel internacional corto. Lector urbano, adulto, que quiere enterarse rápido y bien.",
+    "tono": "Sobrio y periodístico, de diario impreso. El hecho antes que el adjetivo, cifras cuando existan, nada de signos de admiración ni preguntas retóricas. Frases completas: ningún texto termina en preposición o conjunción.",
+    "criterios_slots": {
+      "1": "la de mayor impacto del día, la que un paceño comentaría",
+      "2": "economía, política nacional o la repercusión de la principal",
+      "3": "la más paceña: ciudad, servicios, economía regional",
+      "5": "tercera local: barrio, seguridad o economía del día a día",
+      "6": "bolos: cada uno una frase entera y autosuficiente",
+      "8": "internacional fuerte, con foto"
+    },
+    "categorias_prioritarias": [
+      "sociedad",
+      "economia",
+      "politica",
+      "policial"
+    ]
+  }
+}

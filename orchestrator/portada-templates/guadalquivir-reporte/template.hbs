@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:794px; }
+  body { font-family:'Inter', Arial, sans-serif; color:#1b1d17; background:#fff; }
+  .hoja { width:794px; height:1123px; display:flex; flex-direction:column; overflow:hidden; }
+  /* Masthead verde (el wordmark oficial es blanco) */
+  /* Masthead verde hondo: el cuadro del logo es #6C823A/#4B6035 y sobre un
+     fondo de esos mismos verdes se pierde — el kit resuelve el mismo problema
+     con un scrim oscuro para que el wordmark blanco se lea sobre cualquier cosa. */
+  header { background:linear-gradient(180deg,#1f2a14 0%, #334322 100%); padding:9px 18px 0; flex-shrink:0; }
+  .fila-cab { display:grid; grid-template-columns:150px 1fr 150px; gap:12px; align-items:center; }
+  .fila-cab .izq, .fila-cab .der { font-size:8px; color:#e4ecd0; line-height:1.5; }
+  .fila-cab .der { text-align:right; }
+  .fila-cab .der b { display:block; color:#fff; font-size:9px; font-family:'Alegreya'; font-weight:700; }
+  .fila-cab .logo { text-align:center; }
+  .fila-cab .logo img { height:52px; width:auto; }
+  /* Doble ola río (firma del kit) */
+  .rio { display:block; margin-top:6px; }
+  /* Franja de datos de edición */
+  .franja-ed { border-bottom:1px solid #1b1d17; padding:4px 18px; display:flex; justify-content:space-between; font-size:8px; font-weight:600; color:#4a4f3f; flex-shrink:0; }
+  .franja-ed b { color:#1b1d17; }
+  /* Fila de 3 teasers con foto (El País) */
+  .teasers { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; border-bottom:2px solid #1b1d17; flex-shrink:0; }
+  .teaser { display:grid; grid-template-columns:1fr 52px; gap:8px; padding:7px 12px; border-right:1px solid #c8cdbd; align-items:center; }
+  .teaser:last-child { border-right:none; }
+  .teaser img { width:52px; height:42px; object-fit:cover; }
+  .teaser h4 { font-family:'Alegreya'; font-size:12px; line-height:1.1; font-weight:800; }
+  .teaser small { display:block; font-size:7px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:#4B6035; margin-bottom:1px; }
+  /* Titular principal */
+  .apertura { padding:10px 18px 0; flex-shrink:0; }
+  h1 { font-family:'Alegreya'; font-size:41px; line-height:1.02; font-weight:900; letter-spacing:-0.5px; }
+  .subtitulo { font-family:'Alegreya'; font-size:15px; line-height:1.2; font-weight:500; color:#3e4433; margin-top:5px; padding-bottom:7px; border-bottom:1px solid #c8cdbd; }
+  /* Cuerpo: 2 columnas de texto + foto | riel derecho */
+  .cuerpo { display:grid; grid-template-columns:1fr 196px; gap:0 14px; padding:8px 18px 0; flex:1; min-height:0; overflow:hidden; }
+  .col-izq { display:flex; flex-direction:column; min-height:0; overflow:hidden; border-right:1px solid #c8cdbd; padding-right:14px; }
+  .texto-cols { columns:2; column-gap:14px; column-rule:1px solid #dfe3d5; font-size:9.5px; line-height:1.4; text-align:justify; flex-shrink:0; }
+  .texto-cols p { margin-bottom:5px; }
+  .texto-cols p:first-child::first-letter { font-family:'Alegreya'; font-size:31px; font-weight:900; float:left; line-height:0.82; padding:2px 5px 0 0; color:#4B6035; }
+  .texto-cols b { font-weight:700; }
+  .foto-ppal { position:relative; margin-top:7px; flex:1; min-height:0; overflow:hidden; }
+  .foto-ppal img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .foto-ppal .chip { position:absolute; top:8px; left:8px; background:#C9D69B; color:#3E5028; padding:2px 10px; font-family:'Alegreya'; font-weight:800; font-size:9px; letter-spacing:1.2px; text-transform:uppercase; }
+  .pie-foto { font-size:8px; line-height:1.3; color:#4a4f3f; padding-top:4px; border-top:1px solid #c8cdbd; margin-top:5px; flex-shrink:0; }
+  .pie-foto b { color:#1b1d17; font-weight:700; }
+  /* Riel derecho: 3 notas firmadas */
+  .riel { display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+  .nota-riel { padding-bottom:8px; margin-bottom:8px; border-bottom:1px solid #c8cdbd; }
+  .nota-riel:last-child { border-bottom:none; margin-bottom:0; }
+  .nota-riel h3 { font-family:'Alegreya'; font-size:15px; line-height:1.08; font-weight:900; }
+  .nota-riel .firma { font-size:7.5px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#4B6035; margin-top:3px; }
+  .nota-riel p { font-size:8.5px; line-height:1.36; color:#33372b; margin-top:3px; text-align:justify; }
+  .nota-riel img { width:100%; height:60px; object-fit:cover; display:block; margin-bottom:4px; }
+  .nota-riel .destacado { background:#eef1e3; border-left:3px solid #6C823A; padding:5px 7px; margin-top:5px; font-family:'Alegreya'; font-size:10px; line-height:1.2; font-weight:700; color:#3E5028; }
+  .agenda-riel h4 { font-family:'Alegreya'; font-size:11px; font-weight:900; letter-spacing:1.5px; color:#1b1d17; border-bottom:2px solid #6C823A; padding-bottom:2px; }
+  .agenda-riel ul { list-style:none; margin-top:4px; }
+  .agenda-riel li { font-size:8.5px; line-height:1.26; padding:3px 0; border-bottom:1px dotted #c8cdbd; font-weight:600; }
+  .agenda-riel li:last-child { border-bottom:none; }
+  .agenda-riel li b { font-family:'Alegreya'; font-weight:900; color:#4B6035; margin-right:3px; }
+  /* Pie: nota ancha + breves */
+  .pie-zona { display:grid; grid-template-columns:1.6fr 1fr; gap:0 14px; padding:8px 18px 0; border-top:2px solid #1b1d17; margin-top:8px; flex-shrink:0; }
+  .nota-pie { display:grid; grid-template-columns:1fr 118px; gap:10px; align-items:start; border-right:1px solid #c8cdbd; padding-right:14px; }
+  .nota-pie h3 { font-family:'Alegreya'; font-size:17px; line-height:1.06; font-weight:900; }
+  .nota-pie .firma { font-size:7.5px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#4B6035; margin-top:2px; }
+  .nota-pie p { font-size:8.5px; line-height:1.34; color:#33372b; margin-top:3px; text-align:justify; }
+  .nota-pie img { width:118px; height:74px; object-fit:cover; }
+  .breves-pie h4 { font-family:'Alegreya'; font-size:11px; font-weight:900; letter-spacing:1.5px; color:#1b1d17; border-bottom:2px solid #6C823A; padding-bottom:2px; }
+  .breves-pie ul { list-style:none; margin-top:4px; }
+  .breves-pie li { font-size:8.5px; line-height:1.26; padding:3.5px 0 3.5px 12px; border-bottom:1px dotted #c8cdbd; position:relative; font-weight:600; }
+  .breves-pie li:last-child { border-bottom:none; }
+  .breves-pie li::before { content:""; position:absolute; left:0; top:6px; width:6px; height:6px; background:#6C823A; border-radius:50%; }
+  .zocalo { background:#334322; color:#fff; margin-top:8px; padding:5px 18px; display:flex; justify-content:space-between; align-items:center; font-size:9px; font-weight:600; flex-shrink:0; }
+  .zocalo b { font-family:'Alegreya'; font-weight:900; letter-spacing:0.5px; }
+  .zocalo i { display:inline-block; width:16px; height:3px; background:#C9D69B; border-radius:2px; margin:0 8px; vertical-align:2px; }
+</style>
+{{> servicio-css}}
+</head>
+<body>
+<div class="hoja">
+  <header>
+    <div class="fila-cab">
+      <div class="izq">Edición digital<br>Circulación nacional</div>
+      <div class="logo"><img src="{{logo_data_uri}}" alt="{{nombre_pagina}}"></div>
+      <div class="der"><b>{{fecha_larga}}</b>Tarija — Bolivia<br>{{url}}{{#if redes}} · {{redes}}{{/if}}</div>
+    </div>
+    <svg class="rio" width="758" height="16" viewBox="0 0 758 16" preserveAspectRatio="none">
+      <path d="M0,9 C120,3 200,13 320,8 C440,3 520,12 640,7 C700,4.5 730,7 758,6 L758,16 L0,16 Z" fill="#6C823A" opacity="0.85"/>
+      <path d="M0,11 C110,6 190,15 310,10 C430,5 510,14 630,9 C695,6.5 728,9 758,8" fill="none" stroke="#C9D69B" stroke-width="2"/>
+    </svg>
+  </header>
+
+  <div class="franja-ed">
+    <span>Año 4 · Núm. 1.482 · <b>El río que cuenta el valle</b></span>
+    <span>Patrimonio · Desarrollo · Valle Central</span>
+  </div>
+
+  <div class="teasers">
+    <div class="teaser">
+      <div><small>{{s7.chip}}</small><h4>{{s7.titulo}}</h4></div>
+      <img src="{{s7.imagen_data_uri}}" alt="">
+    </div>
+    <div class="teaser">
+      <div><small>{{s8.chip}}</small><h4>{{s8.titulo}}</h4></div>
+      <img src="{{s8.imagen_data_uri}}" alt="">
+    </div>
+    <div class="teaser">
+      <div><small>{{s9.chip}}</small><h4>{{s9.titulo}}</h4></div>
+      <img src="{{s9.imagen_data_uri}}" alt="">
+    </div>
+  </div>
+
+  <div class="apertura">
+    <h1>{{s1.titulo}}</h1>
+    <div class="subtitulo">{{s1.subtitulo}}</div>
+  </div>
+
+  <div class="cuerpo">
+    <div class="col-izq">
+      <div class="texto-cols">
+        {{#each s1.cuerpo}}<p>{{this}}</p>{{/each}}
+      </div>
+      <div class="foto-ppal">
+        <img src="{{s1.imagen_data_uri}}" alt="">
+        <span class="chip">{{s1.chip}}</span>
+      </div>
+      <div class="pie-foto">{{s1.pie_foto}}</div>
+    </div>
+
+    <aside class="riel">
+      <div class="nota-riel">
+        <h3>{{s2.titulo}}</h3>
+        <div class="firma">{{s2.firma}}</div>
+        <p>{{s2.texto}}</p>
+        <div class="destacado">{{s2.destacado}}</div>
+      </div>
+      <div class="nota-riel">
+        <img src="{{s3.imagen_data_uri}}" alt="">
+        <h3>{{s3.titulo}}</h3>
+        <div class="firma">{{s3.firma}}</div>
+        <p>{{s3.texto}}</p>
+      </div>
+      <div class="nota-riel">
+        <h3>{{s4.titulo}}</h3>
+        <div class="firma">{{s4.firma}}</div>
+        <p>{{s4.texto}}</p>
+      </div>
+      <div class="nota-riel">
+        <h3>{{s5.titulo}}</h3>
+        <div class="firma">{{s5.firma}}</div>
+        <p>{{s5.texto}}</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="pie-zona">
+    <div class="nota-pie">
+      <div>
+        <h3>{{s6.titulo}}</h3>
+        <div class="firma">{{s6.firma}}</div>
+        <p>{{s6.texto}}</p>
+      </div>
+      <img src="{{s6.imagen_data_uri}}" alt="">
+    </div>
+    <div class="breves-pie">
+      <h4>EN LA REGIÓN</h4>
+      <ul>
+        <li>{{s10.titulo}}</li>
+        <li>{{s11.titulo}}</li>
+      </ul>
+    </div>
+  </div>
+
+  {{> servicio}}
+
+  <div class="zocalo">
+    <span><b>{{nombre_pagina}}</b><i></i>PORTADA DEL DÍA</span>
+    <span>{{url}}</span>
+  </div>
+</div>
+</body>
+</html>

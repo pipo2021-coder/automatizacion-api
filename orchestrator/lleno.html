@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:794px; }
+  body { font-family:'Rubik', Arial, sans-serif; color:#16150F; background:#fff; }
+  .hoja { width:794px; height:1123px; padding:8px 14px 0; display:flex; flex-direction:column; overflow:hidden; }
+  /* Tira superior de datos */
+  .tira { display:flex; justify-content:space-between; font-size:9px; color:#333; padding-bottom:4px; }
+  .tira b { color:#921B1B; }
+  /* Masthead bloque rojo */
+  .masthead { background:#921B1B; color:#fff; display:flex; align-items:center; justify-content:space-between; padding:10px 18px; }
+  .masthead img { height:84px; width:auto; }
+  .dia { text-align:right; line-height:0.85; }
+  .dia small { display:block; font-size:15px; font-weight:500; color:#fff; letter-spacing:1px; }
+  .dia b { font-size:64px; font-weight:800; color:#E0A32B; }
+  /* Kicker rojo + tema del día */
+  .kickline { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid #ddd; padding:6px 0 3px; }
+  .kickline .k { color:#921B1B; font-size:16px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase; }
+  .kickline .ref { font-size:9.5px; font-weight:700; color:#921B1B; border-left:3px solid #921B1B; padding-left:6px; }
+  .kickline .ref small { display:block; color:#555; font-weight:500; }
+  /* Titular gigante */
+  h1 { font-size:59px; line-height:0.96; font-weight:800; letter-spacing:-2px; margin-top:6px; }
+  /* Tres bajadas en columnas */
+  .decks { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 16px; margin-top:10px; padding-bottom:8px; border-bottom:1px solid #ccc; }
+  .deck { border-left:4px solid #921B1B; padding-left:8px; font-size:13px; line-height:1.25; font-weight:500; }
+  .deck b { font-weight:800; }
+  .deck.caja { border-left:none; background:#f7e3e3; padding:6px 9px; color:#921B1B; font-weight:700; }
+  /* Cuerpo: columna izquierda + foto grande derecha */
+  .cuerpo { display:grid; grid-template-columns:196px 1fr; gap:0 14px; margin-top:8px; flex:1; min-height:0; }
+  .colizq { display:flex; flex-direction:column; }
+  .caja-rosa { background:#f7e3e3; padding:8px 10px; }
+  .caja-rosa h2 { color:#921B1B; font-size:19px; line-height:1.05; font-weight:700; }
+  .colizq img.mini { width:100%; height:82px; object-fit:cover; display:block; margin-top:6px; }
+  .colizq .cap { font-size:8.5px; color:#555; background:#eee; padding:3px 6px; }
+  .colizq p.desc { font-size:10px; line-height:1.3; margin-top:5px; }
+  .divisor { border-top:1px dashed #999; margin:8px 0 6px; }
+  .colizq .kicker2 { font-size:10px; font-weight:800; letter-spacing:1.5px; color:#16150F; text-transform:uppercase; }
+  .colizq h3 { font-size:21px; line-height:1.02; font-weight:800; margin-top:3px; }
+  .colizq .flecha { font-size:11px; line-height:1.3; margin-top:5px; padding-left:12px; position:relative; font-weight:500; }
+  .colizq .flecha::before { content:"▸"; position:absolute; left:0; color:#921B1B; }
+  .colizq h4.mini-t { font-size:15px; line-height:1.05; font-weight:700; margin-top:2px; }
+  /* Foto grande con caja negra */
+  .fotoblock { position:relative; overflow:hidden; min-height:0; }
+  .fotoblock img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .fotoblock .credito-top { position:absolute; top:-12px; right:0; font-size:8px; color:#555; }
+  .caja-negra { position:absolute; right:0; bottom:118px; background:rgba(10,10,10,.92); color:#fff; padding:10px 16px; max-width:64%; }
+  .caja-negra h2 { font-size:30px; line-height:1.0; font-weight:800; }
+  .banda-roja { position:absolute; right:0; bottom:84px; background:#921B1B; color:#fff; font-size:12.5px; font-weight:600; padding:5px 12px; }
+  .fotoblock .cap { position:absolute; left:0; bottom:0; right:0; background:rgba(255,255,255,.92); font-size:9px; color:#333; padding:3px 8px; }
+  /* Banner inferior acento */
+  .banner { background:#E0A32B; margin:8px -14px 0; padding:10px 20px 12px; }
+  .banner .linea1 { font-size:12px; font-weight:800; letter-spacing:1px; color:#4B0000; text-transform:uppercase; }
+  .banner .linea1 b { background:#921B1B; color:#fff; padding:2px 8px; margin-right:8px; }
+  .banner .cita { color:#fff; font-size:30px; font-weight:800; line-height:1.02; margin-top:4px; text-shadow:0 1px 2px rgba(75,0,0,.4); }
+  .zocalo { background:#4B0000; color:#fff; margin:0 -14px; padding:5px 20px; display:flex; justify-content:space-between; font-size:9.5px; font-weight:600; }
+  .zocalo b { color:#E0A32B; }
+</style>
+</head>
+<body>
+<div class="hoja">
+  <div class="tira">
+    <span><b>martes 4 de agosto de 2026</b></span>
+    <span>El Alto — Bolivia</span>
+    <span>x</span>
+  </div>
+
+  <div class="masthead">
+    <img src="" alt="x">
+    <div class="dia"><small>martes</small><b>4</b></div>
+  </div>
+
+  <div class="kickline">
+    <span class="k">«1.kicker» texto texto texto t</span>
+    <span class="ref">TEMA DEL DÍA<small></small></span>
+  </div>
+
+  <h1>«1.titulo» texto texto texto texto texto texto texto texto te</h1>
+
+  <div class="decks">
+    <div class="deck">«1.decks.0» texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto </div>
+    <div class="deck caja">«1.decks.1» texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto </div>
+    <div class="deck">«1.decks.2» texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto </div>
+  </div>
+
+  <div class="cuerpo">
+    <aside class="colizq">
+      <div class="caja-rosa"><h2>«3.titulo» texto texto texto texto texto texto texto te</h2></div>
+      <img class="mini" src="" alt="">
+      <div class="cap">«3.caption» texto texto texto texto texto texto texto texto texto text</div>
+      <p class="desc">«3.desc» texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto text</p>
+      <div class="divisor"></div>
+      <div class="kicker2">Politica</div>
+      <h3>«4.titulo» texto texto texto texto texto texto texto text</h3>
+      <p class="flecha">«4.flechas.0» texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto</p>
+      <p class="flecha">«4.flechas.1» texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto</p>
+      <div class="divisor"></div>
+      <div class="kicker2">Politica</div>
+      <h4 class="mini-t">«5.titulo» texto texto texto texto texto texto texto</h4>
+      <p class="desc">«5.desc» texto texto texto texto texto texto texto texto texto texto texto texto texto</p>
+    </aside>
+
+    <div class="fotoblock">
+      <img src="" alt="">
+      <div class="caja-negra"><h2>«2.titulo_caja» texto texto texto t</h2></div>
+      <div class="banda-roja">«2.banda» texto texto texto texto texto texto texto texto texto te</div>
+      <div class="cap">«2.caption» texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto t</div>
+    </div>
+  </div>
+
+  <div class="banner">
+    <div class="linea1"><b>Politica</b> «6.chip_y_protagonista» texto texto texto texto texto texto texto texto texto texto texto </div>
+    <div class="cita">««6.cita» texto texto texto texto texto texto texto »</div>
+  </div>
+  <div class="zocalo" style="justify-content:center;">
+    <span><b>PORTADA DEL DÍA</b> · x</span>
+  </div>
+</div>
+</body>
+</html>

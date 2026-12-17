@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:794px; }
+  body { font-family:'Inter', Arial, sans-serif; color:#0d1c21; background:#fff; }
+  .hoja { width:794px; height:1123px; display:flex; flex-direction:column; overflow:hidden; }
+  /* Masthead: banda teal a todo el ancho */
+  /* Masthead CLARO a propósito: el LOGO.png oficial es teal oscuro #013340
+     con acento naranja, así que sobre la banda teal de la referencia
+     desaparece. Va sobre blanco, con la banda teal reducida a filete. */
+  header { background:#fff; color:#013340; border-bottom:5px solid #013340; padding:9px 16px 10px; display:grid; grid-template-columns:1fr 176px; gap:14px; align-items:center; flex-shrink:0; }
+  header .logo img { height:52px; width:auto; display:block; }
+  header .der { text-align:right; }
+  header .der .caja { display:inline-block; background:#F7710A; color:#fff; padding:4px 11px 5px; text-align:center; }
+  header .der .caja b { display:block; font-family:'Barlow Semi Condensed'; font-size:19px; font-weight:900; line-height:1; }
+  header .der .caja span { display:block; font-size:6.5px; font-weight:800; letter-spacing:1px; text-transform:uppercase; margin-top:1px; }
+  header .der p { font-size:7.5px; color:#4d6068; margin-top:4px; font-weight:600; }
+  /* Franja promo naranja con foto (equivale a la tira amarilla de la referencia) */
+  .promo { background:#F7710A; color:#fff; display:grid; grid-template-columns:74px 1fr 150px; gap:11px; align-items:center; padding:5px 16px; flex-shrink:0; }
+  .promo img { width:74px; height:38px; object-fit:cover; display:block; }
+  .promo h4 { font-family:'Barlow Semi Condensed'; font-size:16px; font-weight:800; line-height:1.05; }
+  .promo .fecha { text-align:right; font-size:7.5px; font-weight:700; line-height:1.4; }
+  /* Zona superior: foto dominante + módulo derecho */
+  .arriba { display:grid; grid-template-columns:1fr 232px; gap:0 12px; padding:9px 16px 0; flex:1; min-height:0; overflow:hidden; }
+  .foto-dom { position:relative; overflow:hidden; }
+  .foto-dom img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .foto-dom .scrim { position:absolute; inset:0; background:linear-gradient(180deg, transparent 42%, rgba(2,36,46,.95) 100%); }
+  .foto-dom .chip { position:absolute; top:8px; left:8px; background:#013340; color:#fff; padding:2px 11px; font-family:'Barlow Semi Condensed'; font-size:9px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; z-index:3; }
+  .foto-dom .credito { position:absolute; top:9px; right:9px; font-size:8px; color:#fff; text-shadow:0 1px 2px #000; z-index:3; }
+  .foto-dom .sash-in { position:absolute; left:0; right:0; bottom:96px; height:44px; z-index:2; pointer-events:none; }
+  .foto-dom .texto { position:absolute; left:12px; right:12px; bottom:10px; color:#fff; z-index:3; }
+  .foto-dom .texto h2 { font-family:'Barlow Semi Condensed'; font-size:21px; font-weight:900; line-height:1.02; }
+  .foto-dom .texto p { font-size:9px; line-height:1.3; margin-top:3px; color:#cfe0e4; }
+  .foto-dom .texto p b { color:#F7710A; }
+  /* Módulo derecho enmarcado */
+  .modulo { border:2px solid #013340; padding:6px 8px 7px; display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+  .modulo .et { display:inline-block; background:#F7710A; color:#fff; font-family:'Barlow Semi Condensed'; font-size:8.5px; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; padding:1px 9px; align-self:flex-start; }
+  .modulo h3 { font-family:'Barlow Semi Condensed'; font-size:24px; line-height:0.96; font-weight:900; margin-top:4px; color:#013340; }
+  .modulo img { width:100%; height:82px; object-fit:cover; display:block; margin-top:5px; }
+  .modulo p { font-size:8.5px; line-height:1.34; color:#3a4f56; margin-top:5px; text-align:justify; }
+  .modulo p b { color:#013340; }
+  .modulo .tablero { background:#02242E; color:#fff; padding:6px 8px; margin-top:6px; }
+  .modulo .tablero h4 { font-family:'Barlow Semi Condensed'; font-size:9.5px; font-weight:900; letter-spacing:1.6px; color:#F7710A; margin-bottom:3px; }
+  .modulo .tablero ul { list-style:none; }
+  .modulo .tablero li { display:grid; grid-template-columns:1fr 30px; gap:5px; font-size:8px; line-height:1.2; padding:3px 0; border-bottom:1px solid #124454; font-weight:600; }
+  .modulo .tablero li:last-child { border-bottom:none; }
+  .modulo .tablero li b { font-family:'Barlow Semi Condensed'; font-size:9px; font-weight:900; color:#0A7D92; text-align:right; }
+  .cierre-mod { border-top:3px solid #F7710A; margin-top:7px; padding-top:5px; }
+  .cierre-mod span { display:block; font-family:'Barlow Semi Condensed'; font-size:8px; font-weight:900; letter-spacing:1.4px; text-transform:uppercase; color:#F7710A; }
+  .cierre-mod b { display:block; font-family:'Barlow Semi Condensed'; font-size:26px; font-weight:900; line-height:1; color:#013340; margin-top:1px; }
+  .cierre-mod p { font-size:8px; line-height:1.3; color:#3a4f56; margin-top:3px; text-align:justify; }
+  /* Zona baja: dos titulares lado a lado con cuerpo */
+  .abajo { display:grid; grid-template-columns:1.55fr 1fr; gap:0 13px; padding:9px 16px 0; border-top:3px solid #013340; margin-top:9px; flex-shrink:0; }
+  .abajo .izq { border-right:1px solid #c3d2d6; padding-right:13px; }
+  .abajo h1 { font-family:'Barlow Semi Condensed'; font-size:31px; line-height:0.97; font-weight:900; letter-spacing:-0.4px; }
+  .abajo h1 em { font-style:normal; color:#0A7D92; }
+  .abajo .cuerpo { columns:2; column-gap:12px; column-rule:1px solid #dbe4e7; font-size:8.5px; line-height:1.38; text-align:justify; margin-top:5px; }
+  .abajo .cuerpo p { margin-bottom:3px; }
+  .abajo .cuerpo b { color:#013340; font-weight:700; }
+  .abajo .der h2 { font-family:'Barlow Semi Condensed'; font-size:24px; line-height:0.97; font-weight:900; }
+  .abajo .der .foto { position:relative; margin-top:5px; }
+  .abajo .der .foto img { width:100%; height:64px; object-fit:cover; display:block; }
+  .abajo .der p { font-size:8.5px; line-height:1.34; color:#3a4f56; margin-top:4px; text-align:justify; }
+  .abajo .der small { display:block; font-family:'Barlow Semi Condensed'; font-size:7.5px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#F7710A; }
+  /* Tira final */
+  .tira { display:grid; grid-template-columns:repeat(4,1fr); gap:0; padding:7px 16px 0; margin-top:8px; border-top:2px solid #0A7D92; flex-shrink:0; }
+  .cel { padding:0 9px; border-right:1px solid #c3d2d6; }
+  .cel:first-child { padding-left:0; } .cel:last-child { border-right:none; padding-right:0; }
+  .cel small { display:block; font-family:'Barlow Semi Condensed'; font-size:7px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:#0A7D92; }
+  .cel h5 { font-family:'Barlow Semi Condensed'; font-size:11.5px; line-height:1.08; font-weight:800; margin-top:2px; }
+  .cel p { font-size:7.5px; line-height:1.3; color:#4d6068; margin-top:2px; }
+  .zocalo { background:#013340; color:#fff; margin-top:8px; padding:5px 16px; display:flex; justify-content:space-between; align-items:center; font-size:9px; font-weight:600; flex-shrink:0; }
+  .zocalo b { font-family:'Barlow Semi Condensed'; font-weight:900; letter-spacing:0.5px; }
+  .zocalo i { display:inline-block; width:16px; height:3px; background:#F7710A; margin:0 8px; vertical-align:2px; }
+</style>
+{{> servicio-css}}
+</head>
+<body>
+<div class="hoja">
+  <header>
+    <div class="logo"><img src="{{logo_data_uri}}" alt="{{nombre_pagina}}"></div>
+    <div class="der">
+      <div class="caja"><b>{{s7.cifra}}</b><span>{{s7.texto}}</span></div>
+      <p>{{fecha_larga}} · Oruro — Bolivia · {{url}}{{#if redes}} · {{redes}}{{/if}}</p>
+    </div>
+  </header>
+
+  <div class="promo">
+    <img src="{{s6.imagen_data_uri}}" alt="">
+    <h4>{{s6.titulo}}</h4>
+    <div class="fecha">Edición digital<br>Circulación nacional</div>
+  </div>
+
+  <div class="arriba">
+    <div class="foto-dom">
+      <img src="{{s2.imagen_data_uri}}" alt="">
+      <div class="scrim"></div>
+      <span class="chip">{{s2.chip}}</span>
+      <div class="credito">{{s2.credito}}</div>
+      <svg class="sash-in" viewBox="0 0 520 44" preserveAspectRatio="none">
+        <path d="M0,4 L520,22 L520,32 L0,14 Z" fill="#0A7D92" opacity=".85"/>
+        <path d="M0,20 L520,38 L520,43 L0,25 Z" fill="#F7710A" opacity=".9"/>
+      </svg>
+      <div class="texto">
+        <h2>{{s2.titulo}}</h2>
+        <p>{{s2.bajada}}</p>
+      </div>
+    </div>
+
+    <div class="modulo">
+      <span class="et">{{s3.etiqueta}}</span>
+      <h3>{{s3.titulo}}</h3>
+      <img src="{{s3.imagen_data_uri}}" alt="">
+      <p>{{s3.cuerpo.[0]}}</p>
+      <div class="tablero">
+        <h4>EN BREVE</h4>
+        <ul>
+          <li><span>{{s8.titulo}}</span><b>{{s8.valor}}</b></li>
+          <li><span>{{s9.titulo}}</span><b>{{s9.valor}}</b></li>
+          <li><span>{{s10.titulo}}</span><b>{{s10.valor}}</b></li>
+          <li><span>{{s11.titulo}}</span><b>{{s11.valor}}</b></li>
+        </ul>
+      </div>
+      <p style="margin-top:7px;border-top:2px solid #013340;padding-top:6px;">{{s3.cuerpo.[1]}}</p>
+      <p style="margin-top:6px;">{{s3.cuerpo.[2]}}</p>
+      <p style="margin-top:6px;">{{s3.cuerpo.[3]}}</p>
+      <div class="cierre-mod">
+        <span>{{s4.etiqueta}}</span>
+        <b>{{s4.cifra}}</b>
+        <p>{{s4.texto}}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="abajo">
+    <div class="izq">
+      <h1>{{s1.titulo}}</h1>
+      <div class="cuerpo">{{#each s1.cuerpo}}<p>{{this}}</p>{{/each}}</div>
+    </div>
+    <div class="der">
+      <small>{{s5.chip}}</small>
+      <h2>{{s5.titulo}}</h2>
+      <div class="foto"><img src="{{s5.imagen_data_uri}}" alt=""></div>
+      <p>{{s5.texto}}</p>
+    </div>
+  </div>
+
+
+  {{> servicio}}
+
+
+  <div class="zocalo">
+    <span><b>{{nombre_pagina}}</b><i></i>PORTADA DEL DÍA</span>
+    <span>{{url}}</span>
+  </div>
+</div>
+</body>
+</html>

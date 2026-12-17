@@ -1,0 +1,259 @@
+{
+  "slug": "pulso-orureno",
+  "titulo": "Pulso Orureño",
+  "descripcion": "Diario de gestión pública sobre la estructura de El Diario Vasco (referencia enviada por el usuario el 2026-08-02) con la identidad oficial de Grafica final: teal #013340 con naranja #F7710A, Barlow Semi Condensed Black, y la firma 'doble sash diagonal' del kit (dos franjas paralelas como listón ceremonial) cruzando la foto principal. Masthead con caja de cifra naranja, franja promo con foto chica a lo ancho, foto dominante + módulo enmarcado a la derecha, zona baja de dos notas lado a lado con cuerpo a columnas y tira de 4 celdas. Aprobado por el usuario el 2026-08-02 (v3 — reemplaza un primer diseño propio que no llegó a aprobarse).",
+  "fuente_mockup": "docs/mockups/portadas/pulso-orureno.html",
+  "total_slots": 11,
+  "zonas": {
+    "promo": "franja naranja a lo ancho con foto chica, titular de la segunda nota y datos de edición (equivale a la tira amarilla de la referencia)",
+    "foto_dominante": "foto grande a la izquierda con chip, crédito, doble sash cruzándola y titular + bajada superpuestos",
+    "modulo": "columna derecha enmarcada en teal: etiqueta naranja, titular grande, foto, 4 párrafos INTERCALADOS con el tablero EN BREVE y un remate con la cifra grande"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "zona_baja_izq",
+      "foto": false,
+      "titulo": [
+        66,
+        80
+      ],
+      "cuerpo": {
+        "cantidad": 3,
+        "chars": [
+          175,
+          240
+        ]
+      },
+      "regla": "titulo: la nota de gestión pública más fuerte del día — ejecución presupuestaria, obras y contrataciones son los ejes de la casa | cuerpo: 3 párrafos a 2 columnas: (1) la cifra central con su fuente, (2) por qué pasó, (3) qué órgano de control reacciona y con qué plazo",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "foto_dominante",
+      "foto": true,
+      "chip": [
+        8,
+        14
+      ],
+      "credito": [
+        16,
+        22
+      ],
+      "titulo": [
+        34,
+        44
+      ],
+      "bajada": [
+        188,
+        222
+      ],
+      "regla": "chip: institución o lugar en caja teal | credito: crédito fotográfico | titulo: titular corto sobre la foto: el ángulo concreto de la nota principal (las obras, los afectados, el lugar) | bajada: 2 oraciones enumerando los casos con su monto y su porcentaje de avance",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "modulo",
+      "foto": true,
+      "etiqueta": [
+        10,
+        12
+      ],
+      "titulo": [
+        35,
+        41
+      ],
+      "cuerpo": {
+        "cantidad": 4,
+        "chars": [
+          247,
+          291
+        ]
+      },
+      "regla": "etiqueta: etiqueta naranja del módulo ('La respuesta') | titulo: LA RESPUESTA OFICIAL, idealmente como cita entre comillas angulares. El módulo existe para que la portada nunca acuse sin dar la versión del señalado | cuerpo: 4 párrafos INTERCALADOS con el tablero (van uno por uno, no en bucle): (1) qué admite y anuncia la autoridad, (2) qué órgano de control la cita y con qué advertencia, (3) cómo arrastran los municipios, (4) 'Qué se puede rescatar': lo que sí es viable en el plazo que queda. El 4to evita que el módulo sea solo un reproche",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "cifra_modulo",
+      "foto": false,
+      "etiqueta": [
+        17,
+        20
+      ],
+      "cifra": [
+        8,
+        9
+      ],
+      "texto": [
+        72,
+        85
+      ],
+      "regla": "etiqueta: rótulo de la cifra de cierre ('La cifra que preocupa') | cifra: la cifra en formato corto ('Bs 779 MM'), sola y grande | texto: qué representa, con una comparación temporal que la haga tangible",
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "zona_baja_der",
+      "foto": true,
+      "chip": [
+        4,
+        10
+      ],
+      "titulo": [
+        43,
+        53
+      ],
+      "texto": [
+        370,
+        430
+      ],
+      "regla": "chip: lugar o sección en versalitas naranjas | titulo: la segunda nota de la zona baja — ambiente, territorio o minería | texto: desarrollo largo en 2-3 oraciones: el hecho, su magnitud histórica y la advertencia técnica. Este bloque es el que empareja la columna derecha con la principal — con menos texto queda un hueco visible",
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "promo",
+      "foto": true,
+      "titulo": [
+        72,
+        90
+      ],
+      "regla": "titulo: la nota económica del día para la franja naranja: minería y precios son la agenda permanente de Oruro",
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "caja_cifra_masthead",
+      "foto": false,
+      "cifra": [
+        2,
+        6
+      ],
+      "texto": [
+        17,
+        24
+      ],
+      "regla": "cifra: la cifra del día en la caja naranja del masthead, muy corta ('34%') | texto: qué mide, en versalitas",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "tablero_1",
+      "foto": false,
+      "titulo": [
+        19,
+        22
+      ],
+      "valor": [
+        2,
+        5
+      ],
+      "regla": "titulo: el tema de la nota en pocas palabras | valor: la cifra clave de esa nota, muy corta (un número, con % o unidad si corresponde)",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "tablero_2",
+      "foto": false,
+      "titulo": [
+        19,
+        22
+      ],
+      "valor": [
+        2,
+        5
+      ],
+      "regla": "titulo: el tema de la nota en pocas palabras | valor: la cifra clave de esa nota, muy corta",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    },
+    {
+      "posicion": 10,
+      "zona": "tablero_3",
+      "foto": false,
+      "titulo": [
+        15,
+        18
+      ],
+      "valor": [
+        2,
+        5
+      ],
+      "regla": "titulo: el tema de la nota en pocas palabras | valor: la cifra clave de esa nota, muy corta",
+      "categoria_documento": "deportes",
+      "papel_documento": "Deportes."
+    },
+    {
+      "posicion": 11,
+      "zona": "tablero_4",
+      "foto": false,
+      "titulo": [
+        14,
+        17
+      ],
+      "valor": [
+        2,
+        5
+      ],
+      "regla": "titulo: el tema de la nota en pocas palabras | valor: la cifra clave de esa nota, muy corta",
+      "categoria_documento": "cultura",
+      "papel_documento": "Cultura, turismo, identidad, medioambiente o agenda regional."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.pulsoorureno.com (de prod)",
+    "sin_whatsapp_impreso": "mismo criterio que el resto de la red",
+    "sin_numeros_de_pagina": true,
+    "paleta": {
+      "teal": "#013340",
+      "naranja": "#F7710A",
+      "teal_sash": "#0A7D92",
+      "panel": "#02242E",
+      "nota": "identidad oficial de Grafica final (SPEC RENDER). El teal aclarado existe porque el de marca es demasiado oscuro para leerse como banda sobre la zona oscura; el panel #02242E es el oscurecido para la zona del titular"
+    },
+    "tipografia": "Barlow Semi Condensed (display 800/900 — fuente oficial del kit, Barlow SC Black) + Inter (cuerpo), vía Google Fonts. Única del roster con esta variante condensada",
+    "logo": "LOGO.png oficial de Grafica final/ORURO/PULSO ORUREÑO/ (ECG teal con acento naranja + lockup PULSO/ORUREÑO)",
+    "masthead_claro_obligatorio": "el LOGO.png oficial es teal oscuro #013340 con acento naranja: sobre la banda teal a todo el ancho de la referencia DESAPARECE — verificado en el primer render, solo se veía el acento naranja. El masthead va sobre blanco con la banda teal reducida a filete de 5px. Tercer medio de la red con esta restricción (Tarija y Pando la tienen igual; Altura Digital la tiene invertida, logo blanco que exige bloque oscuro)",
+    "firma_marca": "doble sash diagonal: dos franjas paralelas cruzando como listón ceremonial — teal aclarado arriba y naranja debajo, separadas — sobre la foto principal, con el borde de la zona oscura paralelo a ellas. SVG inline del template, no es contenido asignable",
+    "estructura_referencia": "portada de El Diario Vasco enviada por el usuario el 2026-08-02. AVISO: la imagen llegó en miniatura (180×239 px), así que se portó la estructura general (masthead, franja de color, foto dominante, módulo enmarcado, dos titulares abajo) pero no el detalle fino de tipografía ni de los módulos chicos. Si aparece una versión de mayor resolución, vale revisar",
+    "modulo_da_la_version_oficial": "el módulo enmarcado (slot 3) existe para que la portada nunca acuse sin dar la respuesta del señalado. Su tercer párrafo ('Qué se puede rescatar') evita que sea solo un reproche: obliga a decir qué sí es viable",
+    "columna_derecha_larga": "el slot 5 necesita 370-430 caracteres — bastante más que una nota secundaria típica. Es el bloque que empareja la columna derecha con la principal en la zona baja; con menos texto queda un hueco visible",
+    "html_balanceado": "cuidado al editar el módulo: en una ronda de relleno se perdió un </div> de cierre y toda la mitad inferior de la página quedó anidada dentro del módulo, maquetada en fila. Verificar balance de etiquetas después de tocar esa zona",
+    "footer_contenido": "arriba con flex:1 y overflow hidden; zona_baja, tira y zócalo con flex-shrink 0 — cierra exacta en 1123px (verificado)",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado v3 (2026-08-02) ±7%",
+    "ajustador_ia": "reescribe cada texto al presupuesto [min,max] de su slot; fallback con párrafos del cuerpo",
+    "parrafos_intercalados_con_el_tablero": "OJO al migrar: los 4 párrafos del módulo NO son contiguos — el tablero EN BREVE va entre el 1ro y el 2do. No se pueden envolver en un {{#each}}: hay que usar acceso indexado ({{s3.cuerpo.[0]}}…[3]) en su posición original. Bug real: un {{#each}} con regex glotón se comió el tablero entero y el runtime lo renderizó sin él, mientras el compile-check seguía pasando"
+  },
+  "asignacion_automatica": "pos 1 = la de gestión pública más fuerte con sus 3 párrafos; pos 2 = su ángulo concreto para la foto dominante; pos 3 = la respuesta oficial con sus 3 párrafos; pos 4 = la cifra de cierre del módulo; pos 5 = la segunda nota de la zona baja (ambiente/territorio); pos 6 = la económica a la franja naranja; pos 7 = la cifra del masthead; pos 8-11 = tablero EN BREVE (cifra clave de cada nota); pos 12-15 = tira final; pos 16-19 = reserva",
+  "editor_ia": {
+    "identidad": "El pulso de la gestión pública orureña: presupuesto, obras y minería estatal, con el carnaval y el Poopó como agenda permanente. Analítico y ciudadano, 20-50, centro.",
+    "tono": "Regional, enérgico y factual — analítico y sin estridencia: la cifra manda, la respuesta oficial siempre está, y se distingue lo que falla de lo que sí avanza",
+    "criterios_slots": {
+      "1": "ejecución presupuestaria, obras y contrataciones primero — es la agenda que define al medio",
+      "3": "la respuesta oficial es obligatoria y debe incluir qué sí es viable, no solo la excusa",
+      "5": "el Poopó, el agua y la minería son temas estructurales de Oruro, no relleno ambiental",
+      "8": "el tablero muestra la cifra clave de cada nota corta, no un relato: nombre breve del tema + el número"
+    },
+    "categorias_prioritarias": [
+      "ciudad",
+      "minería",
+      "economía",
+      "política",
+      "policial",
+      "sociedad",
+      "folklore",
+      "farándula/viral",
+      "deportes"
+    ],
+    "modulo_propio": "Dato orureño, agenda cívica, minería y Carnaval."
+  }
+}

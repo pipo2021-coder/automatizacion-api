@@ -1,0 +1,266 @@
+# Stack de producción — Automatizacion (render-service + orchestrator +
+# news-scraper-service + Mongo + Redis).
+#
+# Variables de este archivo (sustituidas por docker compose desde el .env
+# que vive junto a este docker-compose.yml — ver .env.example en esta misma
+# carpeta): MONGO_ROOT_USER, MONGO_ROOT_PASSWORD, MONGO_DB_NAME,
+# ORCHESTRATOR_HOST_PORT.
+#
+# Secretos propios de orchestrator (JWT_SECRET, META_SYSTEM_USER_TOKEN,
+# etc.) NO viven acá — se cargan vía env_file desde orchestrator/.env (ver
+# orchestrator/.env.production.example). Los valores de red/topología
+# (MONGO_URL, REDIS_URL, RENDER_SERVICE_URL, RENDER_SERVICE_ROOT,
+# UPLOAD_DIR, PORT, NEWS_SCRAPER_URL) se setean acá abajo en "environment" y
+# pisan cualquier valor que ese .env pudiera traer para esas mismas claves —
+# es a propósito, esos valores los determina esta topología, no un archivo
+# de secretos.
+#
+# render-service y news-scraper-service NUNCA publican un puerto al host —
+# solo los llama orchestrator, dentro de la red interna (ver
+# Automatizacion/CLAUDE.md sección 3). orchestrator publica su puerto solo
+# en 127.0.0.1 — el único punto de entrada público real es nginx (fuera de
+# este compose, con TLS vía certbot), que le hace proxy_pass a
+# 127.0.0.1:ORCHESTRATOR_HOST_PORT.
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+    volumes:
+      - mongo_data:/data/db
+    networks: [automatizacion]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    networks: [automatizacion]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  render-service:
+    build: ./render-service
+    restart: unless-stopped
+    # GPU opcional — requiere nvidia-container-toolkit instalado y
+    # configurado en el host (ver docs/deploy-docker-compose.md). Si el
+    # host no tiene GPU/toolkit, Docker Compose falla el "up" con este
+    # bloque presente — comentarlo por completo en ese caso. render-service
+    # detecta en runtime si NVENC es realmente utilizable
+    # (src/render/gpu-encoder.ts) y cae a libx264 (CPU) si no — este
+    # bloque es lo que hace que la detección encuentre algo que usar.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    environment:
+      PORT: "3000"
+      MONGO_URL: "mongodb://${MONGO_ROOT_USER}:${MONGO_ROOT_PASSWORD}@mongo:27017/${MONGO_DB_NAME}?authSource=admin"
+      # Relativo a propósito — render-service devuelve output_path relativo
+      # a su propio cwd, y orchestrator lo resuelve uniendo
+      # RENDER_SERVICE_ROOT + output_path (ver renders.controller.ts). Un
+      # OUTPUT_DIR absoluto rompe esa cuenta.
+      OUTPUT_DIR: "rendered"
+      ASSETS_DIR: "assets"
+      # Hilos por proceso ffmpeg (decoder + filtergraph). Ver
+      # render.service.ts::ffmpegThreads. 0 = auto de ffmpeg (sin límite).
+      FFMPEG_THREADS: "${FFMPEG_THREADS:-4}"
+    volumes:
+      - render_assets_nfs:/app/assets
+      - render_output_nfs:/app/rendered
+      - shared_uploads_nfs:/shared/uploads
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks: [automatizacion]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # Renderiza las portadas del Módulo E (HTML -> PDF + JPEG). Interno, sin
+  # exponer puertos al host: solo orchestrator le habla por la red del compose,
+  # mismo criterio que render-service. La imagen oficial alcanza: los DOS
+  # recipes que usa el módulo, chrome-pdf y chrome-image, los registra la misma
+  # extensión @jsreport/jsreport-chrome-pdf (lib/main.js) — chrome-image no
+  # aparece en su jsreport.config.js, pero está.
+  jsreport:
+    image: jsreport/jsreport:4.9.0
+    restart: unless-stopped
+    # Chrome headless usa /dev/shm para componer la captura; el default de
+    # Docker son 64MB y con eso el screenshot de una página A4 entera se cuelga
+    # hasta el timeout — chrome arranca bien y la página carga, así que el
+    # síntoma no apunta a memoria por ningún lado. Verificado en este server:
+    # con 64MB la generación muere a los 60s, con 1GB responde en ~2s.
+    shm_size: 1gb
+    environment:
+      # Sin autenticación: no está expuesto fuera de la red interna. Si algún
+      # día se publica, activar auth acá Y setear JSREPORT_USERNAME/PASSWORD
+      # en orchestrator/.env — el cliente ya las manda como Basic auth.
+      extensions_authentication_enabled: "false"
+      # Las portadas embeben las fotos como data URI, así que el HTML que llega
+      # por POST /api/report pesa varios MB — el default de 1mb lo rechaza.
+      extensions_express_inputRequestLimit: "50mb"
+      chrome_launchOptions_args: "--no-sandbox,--disable-dev-shm-usage"
+    networks: [automatizacion]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:5488/api/ping').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  orchestrator:
+    build: ./orchestrator
+    restart: unless-stopped
+    env_file:
+      - ./orchestrator/.env
+    environment:
+      PORT: "3100"
+      MONGO_URL: "mongodb://${MONGO_ROOT_USER}:${MONGO_ROOT_PASSWORD}@mongo:27017/${MONGO_DB_NAME}?authSource=admin"
+      REDIS_URL: "redis://redis:6379"
+      RENDER_SERVICE_URL: "http://render-service:3000"
+      # Raíz "de render-service" tal como la ve ESTE contenedor — no tiene
+      # que coincidir con el WORKDIR real de render-service, solo con dónde
+      # está montado el volumen compartido acá abajo (/shared/rendered).
+      RENDER_SERVICE_ROOT: "/shared"
+      UPLOAD_DIR: "/shared/uploads"
+      NEWS_SCRAPER_URL: "http://news-scraper-service:3200"
+    ports:
+      - "127.0.0.1:${ORCHESTRATOR_HOST_PORT:-3100}:3100"
+    volumes:
+      - shared_uploads_nfs:/shared/uploads
+      - render_output_nfs:/shared/rendered
+      # Las piezas de la linea grafica (assets/_piezas/<paginaId>/<uuid>.svg)
+      # las escribe render-service y las SIRVE el orchestrator, que es quien
+      # tiene la auth: GET /paginas/:id/piezas/:piezaId/archivo las lee de
+      # disco y las streamea al editor. Sin este mount ese endpoint devuelve
+      # 404 SIEMPRE en produccion (en local no se ve, ahi los dos servicios
+      # comparten el filesystem de la Mac) y el canvas del editor no dibuja
+      # ninguna pieza. Read-only: el orchestrator solo lee, el dueno de esta
+      # carpeta es render-service.
+      - render_assets_nfs:/shared/assets:ro
+      # Cookies de yt-dlp (YTDLP_COOKIES_PATH=/secrets/ytdlp-cookies.txt): sin
+      # esto, bajar un link de Instagram/TikTok muere con ENOENT al copiar el
+      # archivo. Read-only a propósito — yt-dlp reescribe el archivo de cookies
+      # al final de cada corrida y ese write rompía el proceso entero, por eso
+      # yt-dlp-client.ts le pasa una copia efímera en /tmp.
+      # El CONTENIDO va gitignoreado (son credenciales); lo que se versiona es
+      # el mount. Vivía solo en el docker-compose del server y se perdió al
+      # subir la versión del repo encima — por eso ahora está acá.
+      - ./secrets:/secrets:ro
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      render-service:
+        condition: service_healthy
+      jsreport:
+        condition: service_healthy
+    networks: [automatizacion]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:3100/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # Servicio interno, sin auth (igual que render-service) — solo lo llama
+  # orchestrator vía su proxy admin-only /noticias/fuentes. Cron propio
+  # (ScheduleModule) corre la ingesta periódica; sin dependencias de
+  # sistema (no FFmpeg, no fuentes de render), por eso no hereda nada del
+  # bloque GPU de render-service.
+  news-scraper-service:
+    build: ./news-scraper-service
+    restart: unless-stopped
+    environment:
+      PORT: "3200"
+      MONGO_URL: "mongodb://${MONGO_ROOT_USER}:${MONGO_ROOT_PASSWORD}@mongo:27017/${MONGO_DB_NAME}?authSource=admin"
+      SCRAPE_INTERVAL_MINUTES: "15"
+      SCRAPE_DELAY_MS: "750"
+      SCRAPE_MAX_POR_CORRIDA: "30"
+      # Regulador real de volumen: solo se ingiere lo publicado en las últimas
+      # N horas. SCRAPE_MAX_POR_CORRIDA no alcanza — solo reparte en el tiempo
+      # el atraso de un sitemap (medido: ~870 noticias/hora entrando contra
+      # ~46/hora publicándose).
+      SCRAPE_VENTANA_HORAS: "6"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - automatizacion
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3200/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  mongo_data:
+  redis_data:
+  # Respaldados por datasets NFS en el TrueNAS (<NAS_IP>, pool
+  # "storage") — no en el disco local del server de render. El driver
+  # "local" de Docker monta el share NFS directo, sin que el host necesite
+  # tenerlo montado aparte (sí necesita el paquete nfs-common instalado,
+  # ya está). El export en TrueNAS solo autoriza a este host
+  # (<NAS_IP>) y mapea root del contenedor a root del NAS
+  # (maproot_user/group=root) — decisión consciente, ver
+  # docs/deploy-docker-compose.md para las alternativas más restrictivas.
+  render_assets_nfs:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: "addr=<NAS_IP>,rw,nfsvers=4"
+      device: ":/mnt/storage/automatizacion/render_assets"
+  render_output_nfs:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: "addr=<NAS_IP>,rw,nfsvers=4"
+      device: ":/mnt/storage/automatizacion/render_output"
+  shared_uploads_nfs:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: "addr=<NAS_IP>,rw,nfsvers=4"
+      device: ":/mnt/storage/automatizacion/shared_uploads"
+
+networks:
+  automatizacion:
+    driver: bridge

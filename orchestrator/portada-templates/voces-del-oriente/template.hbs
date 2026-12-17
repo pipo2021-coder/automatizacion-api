@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:794px; }
+  body { font-family:'Inter', Arial, sans-serif; color:#16101f; background:#fff; }
+  .hoja { width:794px; height:1123px; display:flex; flex-direction:column; overflow:hidden; }
+  /* Masthead a sangre: bloque oscuro con el logo grande */
+  header { background:#2E0C4E; padding:11px 20px 12px; display:grid; grid-template-columns:1fr 152px; gap:14px; align-items:center; flex-shrink:0; }
+  header .logo img { height:56px; width:auto; display:block; }
+  header .lema { font-size:7.5px; font-weight:700; letter-spacing:2.4px; text-transform:uppercase; color:#BE93F0; margin-top:5px; }
+  header .der { text-align:right; font-size:7.5px; line-height:1.5; color:#c9b3de; font-weight:600; }
+  header .der b { display:block; font-family:'Poppins'; font-size:9.5px; font-weight:700; color:#fff; }
+  /* Foto dominante a sangre con titular superpuesto */
+  .dominante { position:relative; flex:1; min-height:0; overflow:hidden; }
+  .dominante > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .dominante .scrim { position:absolute; inset:0; background:linear-gradient(180deg, rgba(46,12,78,.88) 0%, rgba(46,12,78,.3) 40%, rgba(46,12,78,.2) 68%, rgba(46,12,78,.85) 100%); }
+  .dominante .chip { position:absolute; top:14px; left:22px; background:#62209A; color:#fff; padding:3px 13px; font-family:'Poppins'; font-size:9.5px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; z-index:3; }
+  .dominante .credito { position:absolute; bottom:10px; right:20px; font-size:7.5px; color:#d6c8e6; z-index:3; }
+  .dominante .cab { position:absolute; top:40px; left:22px; right:22px; z-index:3; color:#fff; }
+  .dominante h1 { font-family:'Poppins'; font-size:54px; line-height:0.92; font-weight:900; letter-spacing:-2px; text-transform:uppercase; text-shadow:0 4px 14px rgba(0,0,0,.5); }
+  .dominante .bajada { font-size:11px; line-height:1.4; font-weight:600; margin-top:9px; max-width:64%; color:#e6dbf2; text-shadow:0 2px 6px rgba(0,0,0,.6); }
+  .dominante .bajada b { color:#BE93F0; }
+  .dominante .claves { position:absolute; left:22px; right:22px; bottom:26px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; z-index:3; border-top:1px solid rgba(255,255,255,.4); padding-top:7px; }
+  .dominante .claves div { font-size:8.5px; line-height:1.25; color:#cdbfdf; font-weight:600; }
+  .dominante .claves b { display:block; font-family:'Poppins'; font-size:15px; font-weight:900; color:#fff; }
+  /* Franja de CITA con retrato (firma del kit) */
+  .franja-cita { display:grid; grid-template-columns:1fr 76px 216px; gap:14px; align-items:center; padding:9px 20px; border-bottom:4px solid #62209A; flex-shrink:0; }
+  .franja-cita .txt small { display:block; font-family:'Poppins'; font-size:7.5px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:#62209A; }
+  .franja-cita .txt q { display:block; font-family:'Poppins'; font-size:19px; line-height:1.06; font-weight:800; color:#2E0C4E; margin-top:2px; quotes:"«" "»"; }
+  .franja-cita .txt .quien { font-size:8px; font-weight:700; color:#8a76a0; margin-top:3px; letter-spacing:0.4px; }
+  .franja-cita img { width:76px; height:76px; border-radius:50%; object-fit:cover; border:3px solid #BE93F0; }
+  .franja-cita .lat { border-left:2px solid #d6cbe3; padding-left:13px; }
+  .franja-cita .lat small { display:block; font-family:'Poppins'; font-size:7.5px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:#62209A; }
+  .franja-cita .lat h4 { font-family:'Poppins'; font-size:12.5px; line-height:1.1; font-weight:800; margin-top:2px; }
+  .franja-cita .lat p { font-size:8px; line-height:1.3; color:#5a4a6b; margin-top:3px; }
+  /* Zona inferior */
+  .abajo { display:grid; grid-template-columns:1fr 246px; gap:0 14px; padding:9px 20px 0; flex-shrink:0; }
+  .abajo .izq { border-right:1px solid #d6cbe3; padding-right:14px; }
+  .abajo .et { display:block; font-family:'Poppins'; font-size:7.5px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#62209A; }
+  .abajo h2 { font-family:'Poppins'; font-size:29px; line-height:0.99; font-weight:900; letter-spacing:-1px; margin-top:2px; }
+  .abajo h2 mark { background:none; color:#62209A; }
+  .abajo .cuerpo { columns:3; column-gap:12px; column-rule:1px solid #e4dcee; font-size:8.5px; line-height:1.38; text-align:justify; margin-top:6px; }
+  .abajo .cuerpo p { margin-bottom:3px; }
+  .abajo .cuerpo b { color:#62209A; font-weight:700; }
+  .abajo .der h3 { font-family:'Poppins'; font-size:19px; line-height:1.02; font-weight:900; }
+  .abajo .der p { font-size:8.5px; line-height:1.34; color:#3b2e4a; margin-top:4px; text-align:justify; }
+  .abajo .der .voz { border-top:2px solid #62209A; margin-top:7px; padding-top:6px; display:grid; grid-template-columns:34px 1fr; gap:8px; align-items:start; }
+  .abajo .der .voz img { width:34px; height:34px; border-radius:50%; object-fit:cover; border:2px solid #BE93F0; }
+  .abajo .der .voz .quien { font-family:'Poppins'; font-size:9.5px; font-weight:800; color:#2E0C4E; line-height:1.05; }
+  .abajo .der .voz .rol { font-size:6.5px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:#8a76a0; margin-top:1px; }
+  .abajo .der .voz .dice { font-size:8px; line-height:1.28; margin-top:2px; color:#3b2e4a; }
+  .abajo .der .voz .dice::before { content:"«"; color:#62209A; font-weight:800; }
+  .abajo .der .voz .dice::after { content:"»"; color:#62209A; font-weight:800; }
+  /* Tira final */
+  .tira { display:grid; grid-template-columns:repeat(3,1fr); gap:0; padding:7px 20px 0; margin-top:8px; border-top:3px solid #62209A; flex-shrink:0; }
+  .cel { padding:0 11px; border-right:1px solid #d6cbe3; }
+  .cel:first-child { padding-left:0; } .cel:last-child { border-right:none; padding-right:0; }
+  .cel small { display:block; font-family:'Poppins'; font-size:7px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:#62209A; }
+  .cel h5 { font-family:'Poppins'; font-size:12px; line-height:1.08; font-weight:800; margin-top:2px; }
+  .cel p { font-size:8px; line-height:1.3; color:#5a4a6b; margin-top:3px; text-align:justify; }
+  .zocalo { background:#2E0C4E; color:#fff; margin-top:8px; padding:5px 20px; display:flex; justify-content:space-between; align-items:center; font-size:9px; font-weight:600; flex-shrink:0; }
+  .zocalo b { font-family:'Poppins'; font-weight:900; letter-spacing:0.5px; }
+  .zocalo i { color:#BE93F0; font-style:normal; margin:0 8px; font-weight:900; }
+</style>
+{{> servicio-css}}
+</head>
+<body>
+<div class="hoja">
+  <header>
+    <div>
+      <div class="logo"><img src="{{logo_data_uri}}" alt="{{nombre_pagina}}"></div>
+      <div class="lema">El diario de la agroindustria cruceña</div>
+    </div>
+    <div class="der"><b>{{fecha_larga}}</b>Santa Cruz — Bolivia<br>{{url}}{{#if redes}} · {{redes}}{{/if}}</div>
+  </header>
+
+  <div class="dominante">
+    <img src="{{s1.imagen_data_uri}}" alt="">
+    <div class="scrim"></div>
+    <span class="chip">{{s1.chip}}</span>
+    <div class="cab">
+      <h1>{{s1.titulo_l1}}<br>{{s1.titulo_l2}}</h1>
+      <div class="bajada">{{{s1.bajada}}}</div>
+    </div>
+    <div class="claves">
+      <div><b>{{s1.clave1_cifra}}</b>{{s1.clave1_texto}}</div>
+      <div><b>{{s1.clave2_cifra}}</b>{{s1.clave2_texto}}</div>
+      <div><b>{{s1.clave3_cifra}}</b>{{s1.clave3_texto}}</div>
+    </div>
+    <div class="credito">{{s1.credito}}</div>
+  </div>
+
+  <div class="franja-cita">
+    <div class="txt">
+      <small>{{s2.etiqueta}}</small>
+      <q>{{s2.cita}}</q>
+      <div class="quien">{{s2.quien}}</div>
+    </div>
+    <img src="{{s2.imagen_data_uri}}" alt="">
+    <div class="lat">
+      <small>{{s3.etiqueta}}</small>
+      <h4>{{s3.titulo}}</h4>
+      <p>{{s3.texto}}</p>
+    </div>
+  </div>
+
+  <div class="abajo">
+    <div class="izq">
+      <span class="et">{{s4.etiqueta}}</span>
+      <h2>{{{s4.titulo}}}</h2>
+      <div class="cuerpo">{{#each s4.cuerpo}}<p>{{{this}}}</p>{{/each}}</div>
+    </div>
+    <div class="der">
+      <span class="et">{{s5.etiqueta}}</span>
+      <h3>{{s5.titulo}}</h3>
+      <p>{{s5.texto}}</p>
+      <div class="voz">
+        <img src="{{s6.imagen_data_uri}}" alt="">
+        <div>
+          <div class="quien">{{s6.quien}}</div>
+          <div class="rol">{{s6.rol}}</div>
+          <div class="dice">{{s6.cita}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tira">
+    <div class="cel"><small>{{s7.chip}}</small><h5>{{s7.titulo}}</h5><p>{{s7.texto}}</p></div>
+    <div class="cel"><small>{{s8.chip}}</small><h5>{{s8.titulo}}</h5><p>{{s8.texto}}</p></div>
+    <div class="cel"><small>{{s9.chip}}</small><h5>{{s9.titulo}}</h5><p>{{s9.texto}}</p></div>
+  </div>
+
+  {{> servicio}}
+
+  <div class="zocalo">
+    <span><b>{{nombre_pagina}}</b><i>“</i>PORTADA DEL DÍA</span>
+    <span>{{url}}</span>
+  </div>
+</div>
+</body>
+</html>

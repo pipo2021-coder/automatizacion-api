@@ -1,0 +1,267 @@
+{
+  "slug": "guadalquivir-reporte",
+  "titulo": "Guadalquivir Reporte",
+  "descripcion": "Prensa seria sobre la estructura de El País (referencia del usuario, 2026-08-02) con la identidad oficial de Grafica final: verdes del río, chip #C9D69B, Alegreya Black (única serif del roster) y la firma 'doble ola' como divisor. Filetes finos en vez de bloques de color, cuerpo a 2 columnas justificadas con capitular, riel de 4 notas firmadas y nota ancha al pie. Aprobado por el usuario el 2026-08-02 (v2).",
+  "fuente_mockup": "docs/mockups/portadas/guadalquivir-reporte.html",
+  "total_slots": 11,
+  "zonas": {
+    "apertura": "titular Alegreya Black + subtítulo serif liviano"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "apertura",
+      "foto": true,
+      "titulo": [
+        78,
+        95
+      ],
+      "subtitulo": [
+        125,
+        152
+      ],
+      "cuerpo": {
+        "cantidad": 3,
+        "chars": [
+          185,
+          380
+        ]
+      },
+      "chip": [
+        10,
+        16
+      ],
+      "pie_foto": [
+        180,
+        215
+      ],
+      "regla": "titulo: la nota de mayor peso del valle — río, patrimonio, obra pública y desarrollo son los ejes de la casa; serif grande, 2 líneas | subtitulo: subtítulo serif liviano que enumera los 3 efectos concretos de la nota, en una sola oración sin punto final | cuerpo: 3 párrafos de la MISMA nota para las 2 columnas justificadas: (1) qué se entregó y sus magnitudes, (2) cuánto costó y a quién protege, (3) qué queda habilitado para la gente. El 1ro arranca con capitular, así que debe empezar con una palabra fuerte | chip: zona geográfica en caja verde claro (Valle Central, Cercado, Gran Chaco...) | pie_foto: pie de foto de prensa seria: primera frase en negrita describiendo QUÉ se ve, después el dato de contexto, y cierra con '/ FOTO: <fuente>'",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "riel_1",
+      "foto": false,
+      "titulo": [
+        42,
+        49
+      ],
+      "firma": [
+        22,
+        26
+      ],
+      "texto": [
+        199,
+        234
+      ],
+      "destacado": [
+        69,
+        81
+      ],
+      "regla": "titulo: la nota de análisis/disputa del día — es la pieza firmada del riel | firma: sección + nombre de autor ('Análisis · Marisol Baldiviezo') | texto: 2 oraciones: qué está en disputa y qué quiere cada actor | destacado: cita textual entre comillas angulares para la caja verde — la frase que resume la tensión",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "riel_2",
+      "foto": true,
+      "titulo": [
+        39,
+        46
+      ],
+      "firma": [
+        9,
+        10
+      ],
+      "texto": [
+        145,
+        171
+      ],
+      "regla": "titulo: nota económica/productiva del valle, lleva foto | firma: sección sola, sin autor | texto: 2 oraciones con el alcance y el plazo",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "riel_3",
+      "foto": false,
+      "titulo": [
+        39,
+        46
+      ],
+      "firma": [
+        9,
+        10
+      ],
+      "texto": [
+        162,
+        191
+      ],
+      "regla": "titulo: nota de educación/universidad | firma: sección sola | texto: 2 oraciones con cifras y cronograma",
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "riel_4",
+      "foto": false,
+      "titulo": [
+        37,
+        43
+      ],
+      "firma": [
+        18,
+        21
+      ],
+      "texto": [
+        168,
+        198
+      ],
+      "regla": "titulo: nota de patrimonio — es el eje editorial del medio, cierra el riel | firma: sección + autor | texto: 2 oraciones: qué se restauró/recuperó y para qué queda destinado",
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "pie_nota",
+      "foto": true,
+      "titulo": [
+        72,
+        88
+      ],
+      "firma": [
+        16,
+        22
+      ],
+      "texto": [
+        290,
+        345
+      ],
+      "regla": "titulo: la nota cultural ancha del pie — puede juntar 2 eventos del mismo eje | firma: sección + Redacción | texto: 2 oraciones largas, una por evento, con cifras de participación",
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "teaser_1",
+      "foto": true,
+      "chip": [
+        8,
+        13
+      ],
+      "titulo": [
+        36,
+        46
+      ],
+      "regla": "chip: sección en versalitas verdes | titulo: titular corto de la fila de cabecera, 2 líneas máximo",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "teaser_2",
+      "foto": true,
+      "chip": [
+        8,
+        13
+      ],
+      "titulo": [
+        36,
+        46
+      ],
+      "regla": "chip: sección | titulo: titular corto de cabecera",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "teaser_3",
+      "foto": true,
+      "chip": [
+        8,
+        13
+      ],
+      "titulo": [
+        36,
+        46
+      ],
+      "regla": "chip: sección | titulo: titular corto de cabecera",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    },
+    {
+      "posicion": 10,
+      "zona": "region_1",
+      "foto": false,
+      "titulo": [
+        42,
+        54
+      ],
+      "regla": "titulo: breve regional de una línea con viñeta redonda",
+      "categoria_documento": "deportes",
+      "papel_documento": "Deportes."
+    },
+    {
+      "posicion": 11,
+      "zona": "region_2",
+      "foto": false,
+      "titulo": [
+        42,
+        54
+      ],
+      "regla": "titulo: breve regional",
+      "categoria_documento": "cultura",
+      "papel_documento": "Cultura, turismo, identidad, medioambiente o agenda regional."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.guadalquivirreporte.com (de prod)",
+    "sin_whatsapp_impreso": "mismo criterio que el resto de la red",
+    "sin_numeros_de_pagina": true,
+    "paleta": {
+      "verde_claro_rio": "#6C823A",
+      "verde_profundo": "#4B6035",
+      "verde_hondo": "#334322",
+      "verde_claro_aclarado": "#C9D69B",
+      "verde_texto_chip": "#3E5028",
+      "tinta": "#1b1d17"
+    },
+    "tipografia": "Alegreya (display 700/900, SERIF — única del roster) + Inter (texto), vía Google Fonts",
+    "logo": "assets/guadalquivir-logo.png (LOGO.png oficial — cuadro verde del río + wordmark serif blanco)",
+    "masthead_oscuro_deliberado": "el fondo NO usa los verdes de marca: el cuadro del logo es de esos mismos verdes y desaparecía contra ellos (verificado en el primer render). Se bajó a #1f2a14→#334322, que replica el scrim oscuro del propio kit",
+    "firma_marca": "doble ola río: dos orillas senoidales desfasadas bajo el masthead — SVG inline, no es contenido",
+    "estructura_referencia": "portada de El País enviada por el usuario (2026-08-02)",
+    "capacidad_real_del_riel": "el riel entra 4 notas con estos presupuestos y nada más — se probó sumar un bloque de agenda y quedaba cortado por el overflow hidden. Si se agregan campos a una nota, recortar otra",
+    "capitular": "el 1er párrafo del cuerpo arranca con capitular (::first-letter): debe empezar con palabra fuerte, nunca artículo suelto ni comillas",
+    "footer_contenido": "cuerpo con flex:1 y overflow hidden; pie_zona y zócalo con flex-shrink 0 — cierra exacta en 1123px",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado v2 (2026-08-02) ±7%",
+    "ajustador_ia": "reescribe cada texto al presupuesto [min,max] de su slot; fallback con párrafos del cuerpo"
+  },
+  "asignacion_automatica": "pos 1 = la de mayor peso del valle; pos 2 = análisis/disputa; pos 3 = económica con foto; pos 4 = educación; pos 5 = patrimonio; pos 6 = cultural ancha; pos 7-9 = cabecera; pos 10-13 = breves regionales; pos 14 = reserva",
+  "editor_ia": {
+    "identidad": "El río que cuenta el valle: patrimonio, desarrollo y territorio de Tarija con mirada descriptiva y de largo plazo. Cultural y descriptivo, 35-70.",
+    "tono": "Territorial, analítico, sereno y constructivo — prosa de prensa seria, descriptiva y con contexto histórico; párrafos largos y datos verificables; nunca titular de impacto ni jerga",
+    "criterios_slots": {
+      "1": "río, obra pública, patrimonio y desarrollo del valle",
+      "2": "la disputa institucional del día con una cita que la resuma",
+      "5": "patrimonio es el eje editorial: restauración, archivo o casona va sí o sí",
+      "10": "los breves cubren frontera, salud y servicios de los municipios"
+    },
+    "categorias_prioritarias": [
+      "agua",
+      "río",
+      "medioambiente",
+      "producción",
+      "infraestructura",
+      "economía",
+      "ciudad",
+      "policial",
+      "sociedad",
+      "cultura/turismo",
+      "deportes"
+    ],
+    "modulo_propio": "Estado del río, producción y agenda ambiental."
+  }
+}

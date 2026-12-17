@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800;900&family=Archivo:wght@600;700;800;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:794px; }
+  body { font-family:'Archivo', Arial, sans-serif; color:#12190f; background:#fff; }
+  .hoja { width:794px; height:1123px; display:flex; flex-direction:column; overflow:hidden; }
+  /* Barra fina superior */
+  .top { display:flex; justify-content:space-between; align-items:center; font-size:7.5px; font-weight:700; color:#4a5a44; padding:4px 14px 3px; flex-shrink:0; }
+  .top .sello { background:#0D3723; color:#fff; padding:1px 9px; font-family:'Alegreya'; font-weight:900; letter-spacing:1.2px; font-size:8px; text-transform:uppercase; }
+  /* Franja promo de la investigación */
+  .promo { display:grid; grid-template-columns:1fr 148px; gap:12px; align-items:center; border-top:2px solid #12190f; border-bottom:2px solid #12190f; padding:6px 14px; flex-shrink:0; }
+  .promo h4 { font-family:'Alegreya'; font-size:17px; font-weight:500; line-height:1.1; }
+  .promo h4 b { font-weight:900; }
+  .promo .der { text-align:right; font-size:8px; line-height:1.35; color:#4a5a44; font-weight:700; }
+  .promo .der b { display:block; font-family:'Alegreya'; font-size:12px; color:#0D3723; font-weight:900; }
+  /* Cabecera: bloque de logo + banner con foto */
+  .cabecera { display:grid; grid-template-columns:296px 1fr; gap:0; flex-shrink:0; }
+  /* align-items:flex-start es obligatorio: en un flex column el default
+     (stretch) estira la <img> a todo el ancho de la caja e IGNORA el
+     width:auto, deformando el logo a lo largo. */
+  .caja-logo { background:#071F14; padding:10px 14px 9px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+  .caja-logo img { height:52px; width:auto; }
+  .caja-logo .fundado { width:100%; font-size:7px; font-weight:700; letter-spacing:0.8px; color:#8FAD7C; margin-top:5px; display:flex; justify-content:space-between; }
+  .banner { position:relative; overflow:hidden; }
+  .banner img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .banner .scrim { position:absolute; inset:0; background:linear-gradient(90deg, rgba(7,31,20,.9) 0%, rgba(7,31,20,.45) 60%, transparent 100%); }
+  .banner .cont { position:absolute; left:12px; right:12px; bottom:9px; color:#fff; }
+  .banner .et { display:inline-block; background:#0D3723; color:#fff; font-family:'Alegreya'; font-size:8.5px; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; padding:2px 10px; }
+  .banner h3 { font-family:'Alegreya'; font-size:20px; font-weight:900; line-height:1.02; margin-top:3px; text-align:right; }
+  .banner p { font-size:8px; font-weight:700; color:#c2d4bb; text-align:right; margin-top:2px; }
+  /* Bloque dominante: foto + titular superpuesto */
+  .dominante { position:relative; flex:1; min-height:0; overflow:hidden; border-top:3px solid #12190f; border-bottom:3px solid #12190f; }
+  .dominante > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .dominante .scrim { position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,31,20,.72) 0%, rgba(7,31,20,.3) 34%, rgba(7,31,20,.25) 62%, rgba(7,31,20,.9) 100%); }
+  .dominante .credito { position:absolute; left:2px; top:50%; transform:translateY(-50%) rotate(180deg); writing-mode:vertical-rl; font-size:7px; color:#c2d4bb; letter-spacing:0.5px; }
+  /* Insignia del dato (reemplaza el marcador deportivo) */
+  .insignia { position:absolute; left:16px; top:26px; width:98px; background:#0D3723; border:2px solid #8FAD7C; border-radius:14px; text-align:center; padding:7px 4px 8px; color:#fff; z-index:3; }
+  .insignia .cab { font-family:'Alegreya'; font-size:7.5px; font-weight:900; letter-spacing:1.2px; color:#8FAD7C; text-transform:uppercase; line-height:1.15; }
+  .insignia .num { font-family:'Alegreya'; font-size:25px; font-weight:900; line-height:1; margin:3px 0; }
+  .insignia .pie { font-size:7px; font-weight:700; color:#c2d4bb; line-height:1.15; }
+  .insignia hr { border:none; border-top:1px solid #2f5a41; margin:4px 6px; }
+  /* Titular superpuesto bicolor */
+  .titular { position:absolute; right:18px; top:22px; width:66%; text-align:right; z-index:3; }
+  .titular .et { display:inline-block; background:#8FAD7C; color:#071F14; font-family:'Alegreya'; font-size:9px; font-weight:900; letter-spacing:1.6px; text-transform:uppercase; padding:2px 11px; margin-bottom:5px; }
+  .titular h1 { font-family:'Alegreya'; font-size:52px; line-height:0.92; font-weight:900; color:#fff; letter-spacing:-1px; text-shadow:0 3px 10px rgba(0,0,0,.55); }
+  .titular h1 .ac { display:block; color:#C9DDA8; }
+  .titular ul { list-style:none; margin-top:11px; }
+  .titular li { color:#fff; font-size:11.5px; line-height:1.24; font-weight:700; padding-right:19px; position:relative; margin-bottom:6px; text-shadow:0 2px 6px rgba(0,0,0,.6); }
+  .titular li::after { content:"←"; position:absolute; right:0; top:0; color:#C9DDA8; font-weight:900; }
+  /* Pie del dominante: claves */
+  .claves { position:absolute; left:16px; right:16px; bottom:11px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; z-index:3; border-top:1px solid rgba(255,255,255,.4); padding-top:6px; }
+  .claves div { font-size:8px; line-height:1.24; color:#c2d4bb; font-weight:600; }
+  .claves b { display:block; font-family:'Alegreya'; font-size:14px; font-weight:900; color:#fff; }
+  /* Franja inferior de 4 módulos */
+  .modulos { display:grid; grid-template-columns:repeat(3,1fr); gap:0; flex-shrink:0; }
+  .mod { border-right:1px solid #cbd6c4; padding:6px 10px 7px; }
+  .mod:last-child { border-right:none; }
+  .mod .et { display:inline-block; background:#0D3723; color:#fff; font-family:'Alegreya'; font-size:7.5px; font-weight:900; letter-spacing:1.3px; text-transform:uppercase; padding:1px 8px; }
+  .mod .et.oliva { background:#54744B; }
+  .mod h5 { font-family:'Alegreya'; font-size:13px; line-height:1.08; font-weight:900; margin-top:4px; }
+  .mod p { font-size:8px; line-height:1.26; color:#4a5a44; margin-top:3px; font-weight:600; }
+  .mod.con-foto { display:grid; grid-template-columns:1fr 62px; gap:8px; align-items:start; }
+  .mod.con-foto img { width:62px; height:56px; object-fit:cover; }
+  .zocalo { background:#071F14; color:#fff; padding:5px 14px; display:flex; justify-content:space-between; align-items:center; font-size:9px; font-weight:700; flex-shrink:0; }
+  .zocalo b { font-family:'Alegreya'; font-weight:900; letter-spacing:0.5px; }
+  .zocalo i { display:inline-block; width:14px; height:2px; background:#8FAD7C; margin:0 8px; vertical-align:3px; }
+</style>
+{{> servicio-css}}
+</head>
+<body>
+<div class="hoja">
+  <div class="top">
+    <span>{{fecha_larga}} · Potosí — Bolivia</span>
+    <span class="sello">{{s3.sello}}</span>
+  </div>
+
+  <div class="promo">
+    <h4>{{s3.texto}}</h4>
+    <div class="der"><b>{{s3.cifra}}</b>{{s3.cifra_texto}}</div>
+  </div>
+
+  <div class="cabecera">
+    <div class="caja-logo">
+      <img src="{{logo_data_uri}}" alt="{{nombre_pagina}}">
+      <div class="fundado"><span>PERIODISMO DE INVESTIGACIÓN</span><span>{{url}}{{#if redes}} · {{redes}}{{/if}}</span></div>
+    </div>
+    <div class="banner">
+      <img src="{{s4.imagen_data_uri}}" alt="">
+      <div class="scrim"></div>
+      <div class="cont">
+        <span class="et">{{s4.etiqueta}}</span>
+        <h3>{{s4.titulo}}</h3>
+        <p>{{s4.pie}}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dominante">
+    <img src="{{s1.imagen_data_uri}}" alt="">
+    <div class="scrim"></div>
+    <div class="credito">{{s1.credito}}</div>
+
+    <div class="insignia">
+      <div class="cab">{{s2.cabecera}}</div>
+      <div class="num">{{s2.numero}}</div>
+      <div class="pie">{{s2.pie}}</div>
+      <hr>
+      <div class="cab" style="color:#c2d4bb">{{s2.pie2}}</div>
+    </div>
+
+    <div class="titular">
+      <span class="et">{{s1.etiqueta}}</span>
+      <h1>{{s1.titulo_l1}}<span class="ac">{{s1.titulo_l2}}</span></h1>
+      <ul>
+        <li>{{s1.vineta1}}</li>
+        <li>{{s1.vineta2}}</li>
+      </ul>
+    </div>
+
+    <div class="claves">
+      <div><b>{{s1.clave1_cifra}}</b>{{s1.clave1_texto}}</div>
+      <div><b>{{s1.clave2_cifra}}</b>{{s1.clave2_texto}}</div>
+      <div><b>{{s1.clave3_cifra}}</b>{{s1.clave3_texto}}</div>
+    </div>
+  </div>
+
+  <div class="modulos">
+    <div class="mod">
+      <span class="et">{{s5.etiqueta}}</span>
+      <h5>{{s5.titulo}}</h5>
+      <p>{{s5.texto}}</p>
+    </div>
+    <div class="mod con-foto">
+      <div>
+        <span class="et oliva">{{s6.etiqueta}}</span>
+        <h5>{{s6.titulo}}</h5>
+        <p>{{s6.texto}}</p>
+      </div>
+      <img src="{{s6.imagen_data_uri}}" alt="">
+    </div>
+    <div class="mod">
+      <span class="et oliva">{{s7.etiqueta}}</span>
+      <h5>{{s7.titulo}}</h5>
+      <p>{{s7.texto}}</p>
+    </div>
+    <div class="mod con-foto">
+      <div>
+        <span class="et">{{s8.etiqueta}}</span>
+        <h5>{{s8.titulo}}</h5>
+        <p>{{s8.texto}}</p>
+      </div>
+      <img src="{{s8.imagen_data_uri}}" alt="">
+    </div>
+    <div class="mod">
+      <span class="et oliva">{{s9.etiqueta}}</span>
+      <h5>{{s9.titulo}}</h5>
+      <p>{{s9.texto}}</p>
+    </div>
+    <div class="mod">
+      <span class="et">{{s10.etiqueta}}</span>
+      <h5>{{s10.titulo}}</h5>
+      <p>{{s10.texto}}</p>
+    </div>
+  </div>
+
+  {{> servicio}}
+
+  <div class="zocalo">
+    <span><b>{{nombre_pagina}}</b><i></i>PORTADA DEL DÍA</span>
+    <span>{{url}}</span>
+  </div>
+</div>
+</body>
+</html>

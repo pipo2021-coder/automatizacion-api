@@ -1,0 +1,276 @@
+{
+  "slug": "tarija-al-dia",
+  "titulo": "Tarija al Día",
+  "descripcion": "Diario ordenado generalista con la identidad oficial de Grafica final: rojo #950E14, hairline #D64046, Bitter Black y la firma 'sándwich' del kit (barra roja con las 6 casillas de calendario + pie degradado). Masthead blanco a propósito (el LOGO.png oficial tiene wordmark negro). Bloque LA AGENDA de la semana como zona propia — el medio se llama 'al Día' y su logo es un calendario. Aprobado por el usuario el 2026-08-02.",
+  "fuente_mockup": "docs/mockups/portadas/tarija-al-dia.html",
+  "total_slots": 11,
+  "zonas": {
+    "principal": "titular Bitter Black + 2 decks a 2 columnas",
+    "foto_grande": "foto con scrim, chip casilla, titular + bajada + 3 datos clave"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "principal",
+      "foto": false,
+      "cintillo": [
+        10,
+        18
+      ],
+      "cintillo_sub": [
+        50,
+        66
+      ],
+      "titulo": [
+        78,
+        94
+      ],
+      "decks": {
+        "cantidad": 2,
+        "chars": [
+          334,
+          400
+        ]
+      },
+      "regla": "cintillo: tema del día en 1-3 palabras para el cintillo negro ('Gas y regalías') | cintillo_sub: línea de contexto que acompaña al cintillo, a la derecha | titulo: la nota de mayor impacto departamental — gas, regalías, obras y frontera son los temas de la casa | decks: 2 columnas de la MISMA nota: la 1ra el acuerdo/hecho con sus montos, la 2da el cronograma y quién controla; 1 negrita cada una",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "foto_grande",
+      "foto": true,
+      "chip": [
+        6,
+        11
+      ],
+      "credito": [
+        16,
+        22
+      ],
+      "titulo": [
+        64,
+        80
+      ],
+      "bajada": [
+        301,
+        361
+      ],
+      "clave1_cifra": [
+        2,
+        10
+      ],
+      "clave1_texto": [
+        33,
+        44
+      ],
+      "clave2_cifra": [
+        2,
+        10
+      ],
+      "clave2_texto": [
+        32,
+        42
+      ],
+      "clave3_cifra": [
+        2,
+        10
+      ],
+      "clave3_texto": [
+        31,
+        40
+      ],
+      "regla": "chip: categoría en casilla blanca (Vendimia, Ciudad, Chaco...) | credito: crédito fotográfico | titulo: la nota más visual del día — turismo, vendimia, cultura chapaca | bajada: 2 oraciones con los números de la nota y su proyección | clave1_cifra: dato clave 1 — cifra sola | clave1_texto: qué mide la cifra 1 | clave2_cifra: dato clave 2 | clave2_texto: qué mide la cifra 2 | clave3_cifra: dato clave 3 — variación porcentual si existe | clave3_texto: qué mide la cifra 3",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "apertura_masthead",
+      "foto": false,
+      "texto": [
+        188,
+        226
+      ],
+      "regla": "texto: 'Lo que abre el día': 1 oración que junta las 2 novedades de servicio más útiles de la jornada — va al lado del logo",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "col_der_nota",
+      "foto": true,
+      "chip": [
+        4,
+        12
+      ],
+      "titulo": [
+        55,
+        70
+      ],
+      "desc": [
+        151,
+        184
+      ],
+      "regla": "chip: sección | titulo: nota de ciudad/obra pública con foto | desc: 2 oraciones con las cifras de la obra y su cronograma",
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "col_der_dato",
+      "foto": false,
+      "cifra": [
+        6,
+        12
+      ],
+      "texto": [
+        164,
+        199
+      ],
+      "regla": "cifra: EL DATO DEL DÍA en formato corto ('Bs 620 MM') | texto: qué representa la cifra, con una equivalencia que la haga tangible",
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "col_der_nota2",
+      "foto": false,
+      "chip": [
+        4,
+        12
+      ],
+      "titulo": [
+        55,
+        70
+      ],
+      "desc": [
+        275,
+        334
+      ],
+      "regla": "chip: sección — ideal la tensión regional del día (Chaco, frontera) | titulo: la disputa territorial o política del día | desc: 2-3 oraciones: qué exige cada actor y de qué depende la negociación",
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "corto_1",
+      "foto": false,
+      "titulo": [
+        50,
+        64
+      ],
+      "regla": "titulo: breve de gestión/servicio en una línea, viñeta de casilla",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "corto_2",
+      "foto": false,
+      "titulo": [
+        50,
+        64
+      ],
+      "regla": "titulo: breve de gestión/servicio",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "corto_3",
+      "foto": false,
+      "titulo": [
+        50,
+        64
+      ],
+      "regla": "titulo: breve de gestión/servicio",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    },
+    {
+      "posicion": 10,
+      "zona": "breve_1",
+      "foto": true,
+      "chip": [
+        6,
+        13
+      ],
+      "titulo": [
+        48,
+        62
+      ],
+      "desc": [
+        66,
+        84
+      ],
+      "regla": "chip: sección | titulo: titular de la franja inferior, foto arriba | desc: sumario de una línea",
+      "categoria_documento": "deportes",
+      "papel_documento": "Deportes."
+    },
+    {
+      "posicion": 11,
+      "zona": "breve_2",
+      "foto": true,
+      "chip": [
+        6,
+        13
+      ],
+      "titulo": [
+        48,
+        62
+      ],
+      "desc": [
+        66,
+        84
+      ],
+      "regla": "chip: sección | titulo: titular de la franja inferior | desc: sumario de una línea",
+      "categoria_documento": "cultura",
+      "papel_documento": "Cultura, turismo, identidad, medioambiente o agenda regional."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.tarija-al-dia.com (de prod)",
+    "sin_whatsapp_impreso": "mismo criterio que el resto de la red",
+    "sin_numeros_de_pagina": true,
+    "paleta": {
+      "rojo_logo": "#950E14",
+      "hairline": "#D64046",
+      "pie_rojo_negro": "#2B0A0C",
+      "tinta": "#16100f",
+      "blanco": "#FFFFFF"
+    },
+    "tipografia": "Bitter (display 700/900) + Inter (texto), vía Google Fonts",
+    "logo": "assets/tarija-logo.png (LOGO.png oficial recortado — wordmark negro + calendario rojo, por eso masthead blanco). El SVG del kit con versión blanca trae el artboard 1920×1080 sin recortar, inservible directo",
+    "firma_marca": "sándwich: barra roja + 6 casillas de calendario + pie degradado; el motivo de casilla se repite en chip, viñetas y pie",
+    "casillas_calendario_derivadas": "la fila de 6 casillas la calcula el template desde la fecha (3 antes, hoy relleno, 2 después) — no es contenido asignable",
+    "palabras_en_rojo": "las palabras clave en rojo del titular son decoración del mockup — runtime plano",
+    "agenda_es_la_firma_editorial": "LA AGENDA no es relleno: el medio se llama 'al Día' y su logo es un calendario",
+    "footer_contenido": "apertura-grid con flex:1 y overflow hidden; breves y pie con flex-shrink 0 — cierra exacta en 1123px",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado (2026-08-02) ±7%",
+    "ajustador_ia": "reescribe cada texto al presupuesto [min,max] de su slot; fallback con párrafos del cuerpo"
+  },
+  "asignacion_automatica": "pos 1 = mayor impacto departamental; pos 2 = la más visual; pos 3 = novedades de servicio; pos 4 = ciudad/obra con foto; pos 5 = la de la cifra más fuerte; pos 6 = tensión regional; pos 7-11 = agenda de la semana; pos 12-14 = breves de gestión; pos 15-18 = ranking a la franja inferior",
+  "editor_ia": {
+    "identidad": "Tarija ordenada y al día: gas, regalías, valle y frontera con foco en lo que pasa y lo que viene. Informativo y generalista, 25-60.",
+    "tono": "Regional, útil, equilibrado y cercano — informativo y equilibrado, sin adjetivos de opinión; siempre con fecha y cifra; el lector tiene que poder agendar lo que lee",
+    "criterios_slots": {
+      "1": "gas, regalías y obra pública departamental primero",
+      "2": "vendimia, ruta del vino y patrimonio del valle para la foto grande",
+      "6": "la tensión Chaco/Cercado por la distribución de recursos"
+    },
+    "categorias_prioritarias": [
+      "gas y regalías",
+      "economía",
+      "frontera",
+      "ciudad",
+      "policial",
+      "sociedad",
+      "farándula/viral",
+      "cultura/turismo",
+      "educación",
+      "deportes"
+    ],
+    "modulo_propio": "Dato del día, agenda, frontera y gas/regalías."
+  }
+}

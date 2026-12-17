@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:794px; }
+  body { font-family:'Inter', Arial, sans-serif; color:#0f1c26; background:#fff; }
+  .hoja { width:794px; height:1123px; padding:0 14px; display:flex; flex-direction:column; overflow:hidden; }
+  .rojo { color:#B4232A; }
+  /* Barra fina superior */
+  .top { display:flex; justify-content:space-between; align-items:center; font-size:7.5px; font-weight:600; color:#4a6274; padding:4px 0 3px; border-bottom:1px solid #c9d8e2; flex-shrink:0; }
+  .top b { color:#0C3E6B; }
+  /* Masthead centrado grande */
+  header { text-align:center; padding:7px 0 5px; border-bottom:1px solid #0C3E6B; flex-shrink:0; }
+  header img { height:56px; width:auto; }
+  header .tag { font-family:'Barlow'; font-size:9px; font-weight:700; letter-spacing:5px; color:#0C3E6B; text-transform:uppercase; margin-top:2px; }
+  .franja-ed { display:flex; justify-content:space-between; font-size:7.5px; font-weight:700; color:#4a6274; padding:3px 0; border-bottom:3px solid #0C3E6B; flex-shrink:0; }
+  .franja-ed b { color:#0C3E6B; }
+  /* Cuerpo principal: columna izquierda ancha + módulo derecho */
+  .grid { display:grid; grid-template-columns:1fr 300px; gap:0 12px; padding-top:8px; flex:1; min-height:0; overflow:hidden; }
+  .col-izq { display:flex; flex-direction:column; min-height:0; overflow:hidden; border-right:1px solid #c9d8e2; padding-right:12px; }
+  /* Titular apilado condensado bicolor */
+  h1 { font-family:'Barlow Condensed'; font-size:52px; line-height:0.86; font-weight:900; letter-spacing:-0.5px; text-transform:uppercase; color:#0C3E6B; }
+  h1 span { display:block; }
+  h1 .neg { color:#0f1c26; }
+  .foto-ppal { display:grid; grid-template-columns:1fr 96px; gap:9px; margin-top:8px; align-items:start; }
+  .foto-ppal .marco { position:relative; }
+  .foto-ppal img { width:100%; height:150px; object-fit:cover; display:block; }
+  .foto-ppal .chip { position:absolute; top:6px; left:6px; background:#1363AB; color:#fff; border-radius:999px; padding:1px 10px; font-family:'Barlow'; font-size:8px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; }
+  .foto-ppal .caja { border:1px solid #c9d8e2; padding:6px 7px; font-size:7.5px; line-height:1.3; color:#3c5566; }
+  .foto-ppal .caja b { display:block; font-family:'Barlow'; font-size:9px; color:#0C3E6B; margin-bottom:2px; }
+  .firma-nota { font-size:8px; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; color:#B4232A; margin-top:8px; }
+  .cuerpo-cols { columns:2; column-gap:12px; column-rule:1px solid #dde7ee; font-size:9px; line-height:1.4; text-align:justify; margin-top:4px; }
+  .cuerpo-cols p { margin-bottom:4px; }
+  .cuerpo-cols b { color:#0C3E6B; font-weight:700; }
+  .sub-nota { border-top:2px solid #0f1c26; margin-top:7px; padding-top:5px; display:grid; grid-template-columns:1fr 110px; gap:9px; align-items:start; }
+  .sub-nota h3 { font-family:'Barlow Condensed'; font-size:22px; line-height:0.95; font-weight:900; text-transform:uppercase; color:#0f1c26; }
+  .sub-nota p { font-size:8.5px; line-height:1.34; color:#3c5566; margin-top:3px; text-align:justify; }
+  .sub-nota img { width:110px; height:70px; object-fit:cover; }
+  .tira { border-top:1px solid #c9d8e2; margin-top:6px; padding-top:5px; font-size:8.5px; line-height:1.3; font-weight:600; }
+  .tira b { font-family:'Barlow'; color:#B4232A; font-weight:800; letter-spacing:0.5px; text-transform:uppercase; font-size:8px; }
+  /* Columna derecha: módulo enmarcado + notas */
+  .col-der { display:flex; flex-direction:column; gap:8px; min-height:0; overflow:hidden; }
+  .modulo { border:2px solid #0C3E6B; padding:6px 8px 7px; min-height:0; overflow:hidden; }
+  .modulo .cab { font-family:'Barlow'; font-size:9px; font-weight:900; letter-spacing:2px; color:#0C3E6B; text-transform:uppercase; border-bottom:1px solid #c9d8e2; padding-bottom:3px; margin-bottom:5px; }
+  .teaser { display:grid; grid-template-columns:1fr 74px; gap:8px; padding:5px 0; border-bottom:1px solid #e2ebf1; align-items:center; }
+  .teaser:last-child { border-bottom:none; padding-bottom:0; }
+  .teaser img { width:74px; height:50px; object-fit:cover; }
+  .teaser small { display:block; font-family:'Barlow'; font-size:7px; font-weight:800; letter-spacing:1.1px; text-transform:uppercase; color:#B4232A; }
+  .teaser h4 { font-family:'Barlow'; font-size:12px; line-height:1.08; font-weight:800; margin-top:1px; }
+  .teaser p { font-size:7.5px; line-height:1.24; color:#4a6274; margin-top:2px; }
+  .nota-der { border-top:2px solid #0f1c26; padding-top:5px; min-height:0; overflow:hidden; }
+  .nota-der small { display:block; font-family:'Barlow'; font-size:7.5px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:#B4232A; }
+  .nota-der h3 { font-family:'Barlow Condensed'; font-size:20px; line-height:0.96; font-weight:900; text-transform:uppercase; margin-top:2px; }
+  .nota-der .firma { font-size:7.5px; font-weight:800; text-transform:uppercase; color:#1363AB; margin-top:2px; letter-spacing:0.5px; }
+  .nota-der p { font-size:8.5px; line-height:1.34; color:#3c5566; margin-top:3px; text-align:justify; }
+  .seguimiento { background:#0C3E6B; color:#fff; padding:7px 9px; min-height:0; overflow:hidden; }
+  .seguimiento .cab { font-family:'Barlow'; font-size:9px; font-weight:900; letter-spacing:2px; color:#BCD9F2; text-transform:uppercase; margin-bottom:4px; }
+  .seguimiento ul { list-style:none; }
+  .seguimiento li { display:grid; grid-template-columns:1fr 34px; gap:6px; font-size:8px; line-height:1.2; padding:3.5px 0; border-bottom:1px solid #1c5382; font-weight:600; align-items:center; }
+  .seguimiento li:last-child { border-bottom:none; }
+  .seguimiento li b { font-family:'Barlow'; font-size:8.5px; font-weight:900; color:#4A9FE3; text-align:right; }
+  /* Banda inferior IMAGEN DEL DÍA */
+  .imagen-dia { display:grid; grid-template-columns:186px 1fr; gap:11px; border-top:3px solid #0C3E6B; margin-top:8px; padding-top:7px; flex-shrink:0; }
+  .imagen-dia .txt small { display:block; font-family:'Barlow'; font-size:8px; font-weight:900; letter-spacing:1.8px; text-transform:uppercase; color:#B4232A; }
+  .imagen-dia .txt h3 { font-family:'Barlow Condensed'; font-size:24px; line-height:0.94; font-weight:900; text-transform:uppercase; margin-top:2px; }
+  .imagen-dia .txt ul { list-style:none; margin-top:5px; }
+  .imagen-dia .txt li { font-size:8px; line-height:1.28; padding-left:11px; position:relative; margin-bottom:3px; font-weight:600; }
+  .imagen-dia .txt li::before { content:""; position:absolute; left:0; top:4px; width:6px; height:6px; background:#4A9FE3; }
+  .imagen-dia .marco { position:relative; overflow:hidden; }
+  .imagen-dia .marco img { width:100%; height:112px; object-fit:cover; display:block; }
+  .imagen-dia .marco .pie { position:absolute; left:0; right:0; bottom:0; background:rgba(3,16,27,.86); color:#fff; font-size:7.5px; padding:3px 8px; }
+  .zocalo { background:#03101B; color:#fff; margin:8px -14px 0; padding:5px 20px; display:flex; justify-content:space-between; align-items:center; font-size:9px; font-weight:600; flex-shrink:0; }
+  .zocalo b { font-family:'Barlow'; font-weight:900; letter-spacing:0.5px; }
+</style>
+{{> servicio-css}}
+</head>
+<body>
+<div class="hoja">
+  <div class="top">
+    <span>{{fecha_larga}} · Trinidad — Beni</span>
+    <span><b>{{url}}{{#if redes}} · {{redes}}{{/if}}</b> · Edición digital</span>
+  </div>
+
+  <header>
+    <img src="{{logo_data_uri}}" alt="{{nombre_pagina}}">
+    <div class="tag">El pulso de la fiscalización beniana</div>
+  </header>
+  <div class="franja-ed">
+    <span>Trinidad · Riberalta · Guayaramerín · San Ignacio de Moxos</span>
+    <span><b>HOY:</b> Contraloría · Ganadería · Ríos · Cultura</span>
+  </div>
+
+  <div class="grid">
+    <div class="col-izq">
+      <h1><span>{{s1.titulo_l1}}</span><span>{{s1.titulo_l2}}</span><span class="neg">{{s1.titulo_l3}}</span><span class="neg">{{s1.titulo_l4}}</span></h1>
+
+      <div class="foto-ppal">
+        <div class="marco">
+          <img src="{{s1.imagen_data_uri}}" alt="">
+          <span class="chip">{{s1.chip}}</span>
+        </div>
+        <div class="caja">
+          <b>{{s1.caja_titulo}}</b>{{s1.caja_texto}}</div>
+      </div>
+
+      <div class="firma-nota">{{s1.firma}}</div>
+      <div class="cuerpo-cols">
+        {{#each s1.cuerpo}}<p>{{this}}</p>{{/each}}
+      </div>
+
+      <div class="sub-nota">
+        <div>
+          <h3>{{s2.titulo}}</h3>
+          <p>{{s2.texto}}</p>
+        </div>
+        <img src="{{s2.imagen_data_uri}}" alt="">
+      </div>
+
+      <div class="sub-nota">
+        <div>
+          <h3>{{s3.titulo}}</h3>
+          <p>{{s3.texto}}</p>
+        </div>
+        <img src="{{s3.imagen_data_uri}}" alt="">
+      </div>
+
+      <div class="tira"><b>Además ·</b> {{s4.texto}}</div>
+    </div>
+
+    <div class="col-der">
+      <div class="modulo">
+        <div class="cab">Despacho beniano</div>
+        <div class="teaser">
+          <div><small>{{s10.chip}}</small><h4>{{s10.titulo}}</h4><p>{{s10.texto}}</p></div>
+          <img src="{{s10.imagen_data_uri}}" alt="">
+        </div>
+      </div>
+
+      <div class="nota-der">
+        <small>La voz</small>
+        <h3>{{s5.titulo}}</h3>
+        <div class="firma">{{s5.firma}}</div>
+        <p>{{s5.texto}}</p>
+      </div>
+
+      <div class="seguimiento">
+        <div class="cab">El seguimiento</div>
+        <ul>
+          <li><span>{{s8.titulo}}</span><b>{{s8.monto}}</b></li>
+          <li><span>{{s9.titulo}}</span><b>{{s9.monto}}</b></li>
+          <li><span>{{s10.titulo}}</span><b>{{s10.monto}}</b></li>
+          <li><span>{{s11.titulo}}</span><b>{{s11.monto}}</b></li>
+        </ul>
+      </div>
+
+      <div class="nota-der">
+        <small>{{s6.chip}}</small>
+        <h3>{{s6.titulo}}</h3>
+        <p>{{s6.texto}}</p>
+      </div>
+
+      <div class="nota-der">
+        <small>{{s7.chip}}</small>
+        <h3>{{s7.titulo}}</h3>
+        <p>{{s7.texto}}</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="imagen-dia">
+    <div class="txt">
+      <small>Imagen del día</small>
+      <h3>{{s11.titulo}}</h3>
+    </div>
+    <div class="marco">
+      <img src="{{s11.imagen_data_uri}}" alt="">
+      <div class="pie">{{s11.pie}}</div>
+    </div>
+  </div>
+
+  {{> servicio}}
+
+  <div class="zocalo">
+    <span><b>{{nombre_pagina}}</b> · PORTADA DEL DÍA</span>
+    <span>{{url}}</span>
+  </div>
+</div>
+</body>
+</html>

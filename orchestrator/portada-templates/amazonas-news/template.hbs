@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:794px; }
+  body { font-family:'Inter', Arial, sans-serif; color:#073D08; background:#F7FAF3; }
+  .hoja { width:794px; height:1123px; background:#F7FAF3; display:flex; flex-direction:column; overflow:hidden; position:relative; }
+  /* Marca de agua del wordmark (firma del kit) */
+  .agua { position:absolute; right:-70px; top:300px; width:620px; opacity:0.05; pointer-events:none; }
+  /* Masthead tipográfico puro sobre papel */
+  header { padding:12px 20px 0; flex-shrink:0; position:relative; z-index:2; }
+  .fila-cab { display:grid; grid-template-columns:160px 1fr 160px; gap:12px; align-items:center; }
+  .fila-cab .izq, .fila-cab .der { font-size:8px; line-height:1.5; color:#2D552E; font-weight:600; }
+  .fila-cab .der { text-align:right; }
+  .fila-cab .der b { display:block; font-family:'Alegreya'; font-size:10px; font-weight:800; color:#073D08; }
+  .fila-cab .logo { text-align:center; }
+  .fila-cab .logo img { height:52px; width:auto; }
+  /* Banda clara editorial: filete verde 5px + regla fina (firma del kit) */
+  .filete { height:5px; background:#0BA81D; margin:9px 20px 0; flex-shrink:0; }
+  .regla { height:1.5px; background:#073D08; opacity:0.5; margin:2px 20px 0; flex-shrink:0; }
+  .franja-ed { display:flex; justify-content:space-between; padding:4px 20px 0; font-size:8px; font-weight:700; color:#2D552E; letter-spacing:0.3px; flex-shrink:0; }
+  /* Sumario superior de 3 */
+  .sumario { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; margin:7px 20px 0; border-top:1px solid #c3d4c0; border-bottom:1px solid #c3d4c0; flex-shrink:0; }
+  .sum { padding:6px 10px; border-right:1px solid #c3d4c0; }
+  .sum:last-child { border-right:none; }
+  .sum small { display:block; font-size:7px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#0E7A10; }
+  .sum h4 { font-family:'Alegreya'; font-size:12px; line-height:1.1; font-weight:800; margin-top:1px; }
+  .sum p { font-size:8px; line-height:1.25; color:#3f5c40; margin-top:2px; }
+  /* Apertura: titular + foto a sangre con chip montado */
+  .apertura { padding:9px 20px 0; flex-shrink:0; position:relative; z-index:2; }
+  h1 { font-family:'Alegreya'; font-size:43px; line-height:1.0; font-weight:900; letter-spacing:-0.8px; color:#073D08; }
+  .subtitulo { font-family:'Alegreya'; font-size:14.5px; line-height:1.22; font-weight:500; color:#2D552E; margin-top:5px; }
+  .hero { position:relative; margin:8px 20px 0; flex:1; min-height:0; overflow:hidden; }
+  .hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero .chip { position:absolute; top:0; left:0; background:#0E7A10; color:#F7FAF3; padding:3px 12px; font-family:'Alegreya'; font-weight:800; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; }
+  .hero .credito { position:absolute; top:6px; right:9px; font-size:8px; color:#fff; text-shadow:0 1px 2px #000; }
+  .hero .scrim { position:absolute; inset:0; background:linear-gradient(180deg, transparent 46%, rgba(7,61,8,.93) 100%); }
+  .hero .texto { position:absolute; left:12px; right:12px; bottom:10px; color:#F7FAF3; }
+  .hero .texto h2 { font-family:'Alegreya'; font-size:20px; font-weight:900; line-height:1.05; }
+  .hero .texto p { font-size:9.5px; line-height:1.32; margin-top:4px; color:#dcecd8; }
+  .hero .texto p b { color:#7be07f; }
+  /* Cuerpo: 2 columnas de texto + riel territorial */
+  .cuerpo { display:grid; grid-template-columns:1fr 208px; gap:0 14px; padding:8px 20px 0; flex-shrink:0; position:relative; z-index:2; }
+  .texto-cols { columns:2; column-gap:14px; column-rule:1px solid #cfdccc; font-size:9.5px; line-height:1.4; text-align:justify; }
+  .texto-cols p { margin-bottom:4px; }
+  .texto-cols p:first-child::first-letter { font-family:'Alegreya'; font-size:30px; font-weight:900; float:left; line-height:0.82; padding:2px 5px 0 0; color:#0BA81D; }
+  .texto-cols b { font-weight:700; color:#0E7A10; }
+  .riel { border-left:1px solid #c3d4c0; padding-left:14px; }
+  .riel .bloque { padding-bottom:7px; margin-bottom:7px; border-bottom:1px solid #c3d4c0; }
+  .riel .bloque:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+  .riel h3 { font-family:'Alegreya'; font-size:14px; line-height:1.08; font-weight:900; }
+  .riel .firma { font-size:7.5px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#0E7A10; margin-top:2px; }
+  .riel p { font-size:8.5px; line-height:1.34; color:#33452f; margin-top:3px; text-align:justify; }
+  .riel .cita { background:#e7f3e3; border-left:3px solid #0BA81D; padding:5px 7px; margin-top:5px; font-family:'Alegreya'; font-size:10px; line-height:1.2; font-weight:700; color:#0E7A10; }
+  /* Franja territorial de 4 con foto */
+  .territorio { padding:8px 20px 0; margin-top:8px; border-top:3px solid #0BA81D; flex-shrink:0; position:relative; z-index:2; }
+  .territorio h4 { font-family:'Alegreya'; font-size:11px; font-weight:900; letter-spacing:2px; color:#073D08; margin-bottom:5px; }
+  .territorio .fila { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .mini img { width:100%; height:44px; object-fit:cover; display:block; margin-bottom:4px; }
+  .mini small { display:block; font-size:7px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:#0E7A10; }
+  .mini h5 { font-family:'Alegreya'; font-size:10.5px; line-height:1.12; font-weight:800; margin-top:1px; }
+  .mini p { font-size:8px; line-height:1.24; color:#3f5c40; margin-top:2px; }
+  .zocalo { background:#073D08; color:#F7FAF3; margin-top:8px; padding:5px 20px; display:flex; justify-content:space-between; align-items:center; font-size:9px; font-weight:600; flex-shrink:0; position:relative; z-index:2; }
+  .zocalo b { font-family:'Alegreya'; font-weight:900; letter-spacing:0.5px; }
+  .zocalo i { display:inline-block; width:16px; height:3px; background:#0BA81D; margin:0 8px; vertical-align:2px; }
+</style>
+{{> servicio-css}}
+</head>
+<body>
+<div class="hoja">
+  <img class="agua" src="{{logo_data_uri}}" alt="">
+
+  <header>
+    <div class="fila-cab">
+      <div class="izq">Edición digital<br>Circulación nacional</div>
+      <div class="logo"><img src="{{logo_data_uri}}" alt="{{nombre_pagina}}"></div>
+      <div class="der"><b>{{fecha_larga}}</b>Cobija — Pando<br>{{url}}{{#if redes}} · {{redes}}{{/if}}</div>
+    </div>
+  </header>
+  <div class="filete"></div>
+  <div class="regla"></div>
+  <div class="franja-ed">
+    <span>Año 4 · Núm. 1.203 · <b>La voz del norte amazónico</b></span>
+    <span>Territorio · Pueblos · Bosque</span>
+  </div>
+
+  <div class="sumario">
+    <div class="sum">
+      <small>{{s6.chip}}</small>
+      <h4>{{s6.titulo}}</h4>
+      <p>{{s6.desc}}</p>
+    </div>
+    <div class="sum">
+      <small>{{s7.chip}}</small>
+      <h4>{{s7.titulo}}</h4>
+      <p>{{s7.desc}}</p>
+    </div>
+    <div class="sum">
+      <small>{{s8.chip}}</small>
+      <h4>{{s8.titulo}}</h4>
+      <p>{{s8.desc}}</p>
+    </div>
+  </div>
+
+  <div class="apertura">
+    <h1>{{s1.titulo}}</h1>
+    <div class="subtitulo">{{s1.subtitulo}}</div>
+  </div>
+
+  <div class="hero">
+    <img src="{{s2.imagen_data_uri}}" alt="">
+    <div class="scrim"></div>
+    <span class="chip">{{s2.chip}}</span>
+    <div class="credito">{{s2.credito}}</div>
+    <div class="texto">
+      <h2>{{s2.titulo}}</h2>
+      <p>{{s2.bajada}}</p>
+    </div>
+  </div>
+
+  <div class="cuerpo">
+    <div class="texto-cols">
+      {{#each s1.cuerpo}}<p>{{this}}</p>{{/each}}
+    </div>
+    <aside class="riel">
+      <div class="bloque">
+        <h3>{{s3.titulo}}</h3>
+        <div class="firma">{{s3.firma}}</div>
+        <p>{{s3.texto}}</p>
+        <div class="cita">{{s3.destacado}}</div>
+      </div>
+      <div class="bloque">
+        <h3>{{s4.titulo}}</h3>
+        <div class="firma">{{s4.firma}}</div>
+        <p>{{s4.texto}}</p>
+      </div>
+      <div class="bloque">
+        <h3>{{s5.titulo}}</h3>
+        <div class="firma">{{s5.firma}}</div>
+        <p>{{s5.texto}}</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="territorio">
+    <h4>EN EL TERRITORIO</h4>
+    <div class="fila">
+      <div class="mini">
+        <img src="{{s9.imagen_data_uri}}" alt="">
+        <small>{{s9.chip}}</small>
+        <h5>{{s9.titulo}}</h5>
+        <p>{{s9.desc}}</p>
+      </div>
+      <div class="mini">
+        <img src="{{s10.imagen_data_uri}}" alt="">
+        <small>{{s10.chip}}</small>
+        <h5>{{s10.titulo}}</h5>
+        <p>{{s10.desc}}</p>
+      </div>
+      <div class="mini">
+        <img src="{{s11.imagen_data_uri}}" alt="">
+        <small>{{s11.chip}}</small>
+        <h5>{{s11.titulo}}</h5>
+        <p>{{s11.desc}}</p>
+      </div>
+    </div>
+  </div>
+
+  {{> servicio}}
+
+  <div class="zocalo">
+    <span><b>{{nombre_pagina}}</b><i></i>PORTADA DEL DÍA</span>
+    <span>{{url}}</span>
+  </div>
+</div>
+</body>
+</html>

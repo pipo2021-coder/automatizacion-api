@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Archivo:wght@600;700;800;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* A4 a 96dpi. El alto tiene que cerrar EXACTO en 1123: lo que sobre lo corta
+   `overflow:hidden` sin avisar. */
+.hoja {
+  width:794px; height:1123px; overflow:hidden;
+  background:#fbfbf8; color:#101010;
+  font-family:'PT Serif', Georgia, serif;
+  display:flex; flex-direction:column;
+  padding:14px 20px 0;
+}
+
+/* ---------- Cabecera ---------- */
+.fecha-linea {
+  display:flex; justify-content:space-between; align-items:baseline;
+  font-family:'Archivo', sans-serif; font-size:8.5px; font-weight:700;
+  letter-spacing:1.6px; text-transform:uppercase; color:#3a3a3a;
+  padding-bottom:5px; border-bottom:1px solid #101010;
+}
+.nameplate { text-align:center; padding:9px 0 4px; }
+.nameplate .lp {
+  font-family:'Playfair Display', serif; font-weight:900; font-size:74px;
+  line-height:0.86; letter-spacing:-2px; display:block;
+}
+.nameplate .today {
+  font-family:'Archivo', sans-serif; font-weight:900; font-size:31px;
+  letter-spacing:7px; display:inline-block; padding:0 2px 3px;
+  border-bottom:3px solid #901010; margin-top:1px;
+}
+.lema {
+  font-family:'PT Serif', serif; font-style:italic; font-size:10px;
+  color:#5a5a5a; margin-top:5px;
+}
+.regla-doble { border-top:3px solid #101010; border-bottom:1px solid #101010; height:4px; margin-top:8px; }
+
+/* Franja de servicio compartida (dólar/UFV/clima). El markup lo pone el
+   partial; acá solo se le da la identidad del medio. */
+.serv {
+  border-bottom:2px solid #101010; padding:0 !important;
+  font-family:'Archivo', sans-serif; font-weight:700;
+  letter-spacing:1px; text-transform:uppercase; color:#2a2a2a;
+}
+.serv b { color:#901010; }
+.serv .serv-fuente { text-transform:none; letter-spacing:0; }
+
+/* ---------- Cuerpo a 3 columnas ---------- */
+.cuerpo {
+  flex:1; display:grid; grid-template-columns:186px 1fr 176px;
+  gap:0; padding-top:9px; min-height:0;
+}
+.col { padding:0 11px; min-height:0; display:flex; flex-direction:column; }
+.col-izq { padding-left:0; border-right:1px solid #c3c3bd; }
+.col-der { padding-right:0; border-left:1px solid #c3c3bd; justify-content:space-between; }
+
+.epigrafe-seccion {
+  font-family:'Archivo', sans-serif; font-size:8.5px; font-weight:900;
+  letter-spacing:2.4px; text-transform:uppercase; color:#901010;
+  border-bottom:2px solid #101010; padding-bottom:3px; margin-bottom:7px;
+}
+
+/* Nota principal */
+h1 {
+  font-family:'Playfair Display', serif; font-weight:900; font-size:41px;
+  line-height:0.97; letter-spacing:-0.6px; text-align:center; margin-bottom:7px;
+}
+.bajada {
+  font-size:12.5px; line-height:1.34; text-align:justify; color:#232323;
+  border-bottom:1px solid #c3c3bd; padding-bottom:8px; margin-bottom:8px;
+}
+.bajada::first-letter {
+  float:left; font-family:'Playfair Display', serif; font-weight:900;
+  font-size:36px; line-height:0.78; padding:3px 6px 0 0;
+}
+
+.foto { border:1px solid #bdb9b1; background:#e6e3dc; object-fit:cover; display:block; width:100%; }
+.epigrafe {
+  font-size:9px; line-height:1.28; color:#4a4a4a; font-style:italic;
+  padding:4px 0 8px; border-bottom:1px solid #c3c3bd; margin-bottom:8px;
+}
+
+h2 {
+  font-family:'Playfair Display', serif; font-weight:800; font-size:19px;
+  line-height:1.03; margin-bottom:4px;
+}
+h3 {
+  font-family:'Playfair Display', serif; font-weight:700; font-size:15px;
+  line-height:1.06; margin-bottom:3px;
+}
+.texto { font-size:10.5px; line-height:1.36; text-align:justify; color:#2c2c2c; }
+.firma {
+  font-family:'Archivo', sans-serif; font-size:7.5px; font-weight:700;
+  letter-spacing:1.4px; text-transform:uppercase; color:#901010; margin-bottom:3px;
+}
+.nota { padding-bottom:8px; margin-bottom:8px; border-bottom:1px solid #c3c3bd; }
+.nota:last-child { border-bottom:none; }
+
+/* Columna derecha con miniatura */
+.mini { display:grid; grid-template-columns:1fr 52px; gap:7px; align-items:start; }
+.mini .foto { height:52px; }
+
+/* Bolos */
+.bolos { list-style:none; margin-top:2px; }
+.bolos li {
+  font-size:10px; line-height:1.24; padding:5px 0 5px 11px; position:relative;
+  border-top:1px dotted #b5b1a9;
+}
+.bolos li::before {
+  content:"■"; position:absolute; left:0; top:5px; font-size:6px; color:#901010;
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  display:flex; justify-content:space-between; align-items:center;
+  border-top:3px solid #101010; margin-top:8px; padding:6px 0 8px;
+  font-family:'Archivo', sans-serif; font-size:8.5px; font-weight:700;
+  letter-spacing:1.4px; text-transform:uppercase; color:#3a3a3a;
+}
+.pie img { height:26px; display:block; }
+.pie .ident { text-transform:none; letter-spacing:0.4px; font-weight:600; }
+</style>
+{{> servicio-css}}
+</head>
+<body>
+<div class="hoja">
+
+  <div class="fecha-linea">
+    <span>{{#if ciudad}}{{ciudad}} · {{/if}}Bolivia</span>
+    <span>{{fecha_larga}}</span>
+    <span>Edición digital diaria</span>
+  </div>
+
+  <div class="nameplate">
+    <span class="lp">LP</span>
+    <span class="today">TODAY</span>
+    <div class="lema">La agenda paceña, todos los días</div>
+  </div>
+  <div class="regla-doble"></div>
+
+  {{> servicio}}
+
+  <div class="cuerpo">
+
+    <!-- Columna izquierda -->
+    <div class="col col-izq">
+      <div class="epigrafe-seccion">{{#if ciudad}}{{ciudad}}{{else}}Bolivia{{/if}}</div>
+
+      <div class="nota">
+        <div class="firma">{{s3.categoria}}</div>
+        <h2>{{s3.titulo}}</h2>
+        {{#if s3.imagen_data_uri}}<img class="foto" style="height:106px; margin:5px 0;" src="{{s3.imagen_data_uri}}">{{/if}}
+        <p class="texto">{{s3.texto}}</p>
+      </div>
+
+      <div class="nota">
+        <div class="firma">{{s4.categoria}}</div>
+        <h3>{{s4.titulo}}</h3>
+        <p class="texto">{{s4.texto}}</p>
+      </div>
+
+      <div class="nota">
+        <div class="firma">{{s5.categoria}}</div>
+        <h3>{{s5.titulo}}</h3>
+        <p class="texto">{{s5.texto}}</p>
+      </div>
+
+      <div class="epigrafe-seccion" style="margin-top:auto;">También hoy</div>
+      <ul class="bolos">
+        <li>{{s6.titulo}}</li>
+        <li>{{s7.titulo}}</li>
+      </ul>
+    </div>
+
+    <!-- Columna central -->
+    <div class="col">
+      <div class="epigrafe-seccion" style="text-align:center;">{{s1.categoria}}</div>
+      <h1>{{s1.titulo}}</h1>
+      <p class="bajada">{{s1.bajada}}</p>
+
+      {{#if s1.imagen_data_uri}}<img class="foto" style="height:322px;" src="{{s1.imagen_data_uri}}">{{/if}}
+      <div class="epigrafe">{{s1.epigrafe}}</div>
+
+      <div class="nota" style="border-bottom:none;">
+        <div class="firma">{{s2.categoria}}</div>
+        <h2>{{s2.titulo}}</h2>
+        <p class="texto">{{s2.texto}}</p>
+      </div>
+    </div>
+
+    <!-- Columna derecha -->
+    <div class="col col-der">
+      <div class="epigrafe-seccion">Mundo</div>
+
+      <div class="nota mini">
+        <div>
+          <h3>{{s8.titulo}}</h3>
+          <p class="texto">{{s8.texto}}</p>
+        </div>
+        {{#if s8.imagen_data_uri}}<img class="foto" src="{{s8.imagen_data_uri}}">{{/if}}
+      </div>
+
+      <div class="nota">
+        <h3>{{s9.titulo}}</h3>
+        <p class="texto">{{s9.texto}}</p>
+      </div>
+
+      <div class="nota mini">
+        <div>
+          <h3>{{s10.titulo}}</h3>
+          <p class="texto">{{s10.texto}}</p>
+        </div>
+        {{#if s10.imagen_data_uri}}<img class="foto" src="{{s10.imagen_data_uri}}">{{/if}}
+      </div>
+
+      <div class="nota">
+        <h3>{{s11.titulo}}</h3>
+        <p class="texto">{{s11.texto}}</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="pie">
+    <img src="{{logo_data_uri}}" alt="{{nombre_pagina}}">
+    {{> identidad}}
+  </div>
+
+</div>
+</body>
+</html>

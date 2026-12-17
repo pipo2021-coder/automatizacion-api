@@ -1,0 +1,283 @@
+{
+  "slug": "pulso-del-beni",
+  "titulo": "Pulso del Beni",
+  "descripcion": "Broadsheet denso de rejilla múltiple sobre la estructura de El Universal (referencia enviada por el usuario el 2026-08-02) con la identidad oficial de Grafica final: azul #0C3E6B, celeste #4A9FE3, chip #1363AB y Barlow Black. Masthead centrado con lema espaciado entre filetes, titular condensado APILADO bicolor (Barlow Condensed, alterna azul y negro), foto con caja de contexto al costado, firma de autores en rojo + cuerpo a 2 columnas justificadas, columna derecha de módulos enmarcados y banda IMAGEN DEL DÍA al pie. Micro-etiquetas de sección en rojo #B4232A en todos los módulos. Aprobado por el usuario el 2026-08-02 (v2, sobre El Universal — reemplaza un primer diseño propio que no llegó a aprobarse).",
+  "fuente_mockup": "docs/mockups/portadas/pulso-del-beni.html",
+  "total_slots": 11,
+  "zonas": {
+    "titular": "titular APILADO en 4 tramos cortos de Barlow Condensed Black en mayúsculas: los 2 primeros en azul de marca, los 2 últimos en negro. El bicolor es POR TRAMO, así que sí es generable (el redactor entrega 4 campos)",
+    "imagen_dia": "banda inferior a lo ancho: rótulo + titular condensado + 3 viñetas (izq) y foto apaisada con pie superpuesto (der)"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "titular",
+      "foto": true,
+      "titulo_l1": [
+        9,
+        14
+      ],
+      "titulo_l2": [
+        6,
+        11
+      ],
+      "titulo_l3": [
+        9,
+        14
+      ],
+      "titulo_l4": [
+        6,
+        11
+      ],
+      "chip": [
+        16,
+        24
+      ],
+      "caja_titulo": [
+        8,
+        13
+      ],
+      "caja_texto": [
+        85,
+        105
+      ],
+      "firma": [
+        32,
+        44
+      ],
+      "cuerpo": {
+        "cantidad": 5,
+        "chars": [
+          180,
+          261
+        ]
+      },
+      "regla": "titulo_l1: tramo 1 del titular apilado, va en AZUL — sujeto/verbo con la cifra si la hay | titulo_l2: tramo 2, AZUL — completa la primera idea | titulo_l3: tramo 3, NEGRO — el contraste o consecuencia | titulo_l4: tramo 4, NEGRO — cierre. Los 4 tramos leídos seguidos deben formar una frase | chip: lugar del hecho en píldora azul sobre la foto | caja_titulo: rótulo de la caja de contexto ('El informe', 'El dato', 'La clave') | caja_texto: el detalle documental que sostiene la nota, en 1 oración — va en la caja al costado de la foto | firma: firma de autores con ciudad, precedida de guión ('— Rosa Chávez y Julio Áñez / Trinidad') | cuerpo: 5 párrafos para las 2 columnas: (1) el hallazgo con sus cifras, (2) la respuesta oficial y qué no aclaró, (3) el impacto en la gente, (4) los antecedentes del contrato, (5) qué sigue en el proceso. Verificado en render: con menos, la columna deja hueco; con más, se corta",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "sub_nota_1",
+      "foto": true,
+      "titulo": [
+        30,
+        40
+      ],
+      "texto": [
+        171,
+        202
+      ],
+      "regla": "titulo: la consecuencia institucional de la nota principal (citación, auditoría, proceso) | texto: 2 oraciones: qué debe explicarse y por qué es relevante que sea la primera vez",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "sub_nota_2",
+      "foto": true,
+      "titulo": [
+        30,
+        40
+      ],
+      "texto": [
+        162,
+        194
+      ],
+      "regla": "titulo: otra obra o expediente pendiente del departamento | texto: 2 oraciones: estado de avance y el plazo que corre",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "tira",
+      "foto": false,
+      "texto": [
+        94,
+        115
+      ],
+      "regla": "texto: tira 'Además': 2 hechos cortos encadenados con punto medio, cierra la columna izquierda",
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "voz",
+      "foto": false,
+      "titulo": [
+        38,
+        45
+      ],
+      "firma": [
+        32,
+        38
+      ],
+      "texto": [
+        92,
+        108
+      ],
+      "regla": "titulo: LA VOZ: la cita textual del día entre comillas angulares — bloque identitario del medio (fiscalización ciudadana) | firma: quién lo dijo y desde qué organización | texto: 1-2 oraciones con lo que pide esa voz, concreto",
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "nota_der_1",
+      "foto": false,
+      "chip": [
+        8,
+        9
+      ],
+      "titulo": [
+        29,
+        34
+      ],
+      "texto": [
+        146,
+        172
+      ],
+      "regla": "chip: sección en rojo | titulo: nota económica del departamento (ganadería, exportación) | texto: 2 oraciones con la cifra y el reclamo del sector",
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "nota_der_2",
+      "foto": false,
+      "chip": [
+        8,
+        9
+      ],
+      "titulo": [
+        32,
+        38
+      ],
+      "texto": [
+        134,
+        158
+      ],
+      "regla": "chip: sección en rojo | titulo: nota de ríos/emergencia — el Beni vive del calendario del agua | texto: 2 oraciones: el daño y la respuesta municipal con su costo",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "seguimiento_1",
+      "foto": false,
+      "titulo": [
+        26,
+        31
+      ],
+      "monto": [
+        3,
+        6
+      ],
+      "regla": "titulo: obra observada del tablero EL SEGUIMIENTO — nombre corto y estado | monto: monto abreviado en millones ('14 m')",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "seguimiento_2",
+      "foto": false,
+      "titulo": [
+        26,
+        31
+      ],
+      "monto": [
+        3,
+        6
+      ],
+      "regla": "titulo: obra observada | monto: monto abreviado",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    },
+    {
+      "posicion": 10,
+      "zona": "despacho_1",
+      "foto": true,
+      "chip": [
+        9,
+        10
+      ],
+      "titulo": [
+        37,
+        43
+      ],
+      "texto": [
+        34,
+        40
+      ],
+      "regla": "chip: sección en rojo | titulo: teaser del módulo DESPACHO BENIANO | texto: una línea con el dato",
+      "categoria_documento": "deportes",
+      "papel_documento": "Deportes."
+    },
+    {
+      "posicion": 11,
+      "zona": "imagen_dia",
+      "foto": true,
+      "titulo": [
+        26,
+        37
+      ],
+      "pie": [
+        98,
+        120
+      ],
+      "regla": "titulo: titular condensado de la banda IMAGEN DEL DÍA — la foto más potente de la jornada | pie: pie de foto superpuesto: qué se ve + '/ FOTO: <fuente>'",
+      "categoria_documento": "cultura",
+      "papel_documento": "Cultura, turismo, identidad, medioambiente o agenda regional."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.pulsodelbeni.com (de prod)",
+    "sin_whatsapp_impreso": "mismo criterio que el resto de la red",
+    "sin_numeros_de_pagina": true,
+    "paleta": {
+      "azul_marca": "#0C3E6B",
+      "navy_base": "#03101B",
+      "celeste": "#4A9FE3",
+      "celeste_claro": "#BCD9F2",
+      "azul_chip": "#1363AB",
+      "rojo_etiqueta": "#B4232A",
+      "nota": "identidad oficial de Grafica final (SPEC RENDER), salvo el rojo de las micro-etiquetas de sección, que viene de la estructura de El Universal y no del kit — es el único color ajeno a la marca y está acotado a etiquetas de 7px"
+    },
+    "tipografia": "Barlow (texto/rótulos 800/900 — fuente oficial del kit, Barlow Black) + Barlow Condensed (titulares apilados) + Inter (cuerpo), vía Google Fonts",
+    "logo": "LOGO.png oficial de Grafica final/BENI/PULSO DEL BENI/ (ECG + 3 arcos + lockup PULSO/DEL BENI en azul de marca, se lee sobre el masthead blanco)",
+    "estructura_referencia": "portada de El Universal (México) enviada por el usuario el 2026-08-02",
+    "ecg_fuera_del_divisor": "la firma 'línea de vida ECG con eco' del kit NO se usa como divisor en este template: el masthead centrado de El Universal no la admite sin ensuciar. Sigue presente dentro del propio logo, que es donde nace",
+    "bicolor_por_tramo": "el bicolor del titular SÍ se reproduce en runtime porque es por TRAMO: el redactor entrega titulo_l1..l4 como campos separados (mismo criterio que La Voz de Charcas, opuesto a Sucre Click donde era por palabra)",
+    "no_generable_de_la_referencia": "el gráfico de barras con porcentajes y fotos de candidatos de El Universal quedó FUERA: exige datos numéricos estructurados que el pipeline no tiene (misma decisión que 'sin infografías' de cocha-trending). Ese espacio lo ocupan módulos de texto",
+    "bloques_identitarios": "EL SEGUIMIENTO (tablero de obras observadas con monto) y LA VOZ (cita atribuida) no vienen de la referencia: son propios del perfil del medio (ciudadano, fiscalización local). Sin ellos la portada pierde identidad y queda como diario genérico",
+    "densidad_calibrada": "este es el template más denso de la red (20 slots). Se ajustó en dos rondas: la primera versión dejaba un hueco de ~240px al centro, la segunda desbordaba y cortaba bloques. Los presupuestos actuales son el punto exacto — subirlos vuelve a cortar por overflow hidden",
+    "footer_contenido": "grid con flex:1 y overflow hidden; imagen_dia y zócalo con flex-shrink 0 — cierra exacta en 1123px (verificado)",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado v2 (2026-08-02) ±7%",
+    "ajustador_ia": "reescribe cada texto al presupuesto [min,max] de su slot; fallback con párrafos del cuerpo"
+  },
+  "asignacion_automatica": "pos 1 = la de control público más fuerte (contraloría, contratos, obras) con sus 5 párrafos; pos 2 = su consecuencia institucional; pos 3 = otra obra/expediente pendiente; pos 4 = tira de cierre; pos 5 = LA VOZ del afectado; pos 6 = economía departamental; pos 7 = ríos/emergencia; pos 8-11 = tablero de obras observadas; pos 12-14 = despacho beniano; pos 15-16 = en corto; pos 17-20 = banda imagen del día",
+  "editor_ia": {
+    "identidad": "El pulso de la fiscalización beniana: contratos, obras y plata pública del departamento, con el río y la ganadería como telón de fondo. Ciudadano, 20-50, fiscalización local.",
+    "tono": "Sobrio, fiscalizador, regional y útil — documental y verificable: cifra contra cifra, siempre con la respuesta oficial incluida; nunca adjetiva la corrupción, la muestra con números",
+    "criterios_slots": {
+      "1": "contraloría, contratos y obra pública primero — es la razón de ser del medio",
+      "5": "LA VOZ debe ser de un afectado o dirigente de base, nunca de una autoridad",
+      "7": "el estado de los ríos es noticia estructural en el Beni, no clima de relleno",
+      "8": "el tablero EL SEGUIMIENTO obliga a hacer control público todos los días, no solo cuando hay escándalo"
+    },
+    "categorias_prioritarias": [
+      "fiscalización",
+      "ganadería",
+      "ríos",
+      "clima",
+      "economía",
+      "política",
+      "policial",
+      "servicios",
+      "sociedad",
+      "cultura",
+      "farándula/viral",
+      "deportes"
+    ],
+    "modulo_propio": "Despacho beniano, seguimiento, ríos y ganadería."
+  }
+}

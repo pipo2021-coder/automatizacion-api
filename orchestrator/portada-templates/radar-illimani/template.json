@@ -1,0 +1,220 @@
+{
+  "slug": "radar-illimani",
+  "titulo": "Radar Illimani",
+  "descripcion": "Broadsheet clásico formal (arquetipo El País) — logo oficial dominante, paleta #083353/#41A1D1, Archivo Narrow. Cerrado con el usuario el 2026-07-30.",
+  "fuente_mockup": "docs/mockups/portadas/radar-illimani.html",
+  "total_slots": 11,
+  "zonas": {
+    "principal": "titular banner a todo el ancho + subtítulo con cuadrado celeste + desglose a 4 columnas justificado (sin foto)",
+    "central": "foto grande + crédito + titular + subtítulo + desglose a 2 columnas que llega hasta el fondo"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "principal",
+      "foto": false,
+      "titulo": [
+        62,
+        73
+      ],
+      "resumen": [
+        128,
+        150
+      ],
+      "desglose": [
+        1297,
+        1526
+      ],
+      "regla": "la de mayor cobertura de la red",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "central",
+      "foto": true,
+      "titulo": [
+        67,
+        79
+      ],
+      "resumen": [
+        108,
+        127
+      ],
+      "desglose": [
+        914,
+        1075
+      ],
+      "regla": "la mejor CON foto; prioridad región propia (La Paz)",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "lateral_izq_1",
+      "foto": true,
+      "titulo": [
+        49,
+        58
+      ],
+      "resumen": null,
+      "desglose": [
+        225,
+        265
+      ],
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "lateral_der_1",
+      "foto": true,
+      "titulo": [
+        55,
+        65
+      ],
+      "resumen": null,
+      "desglose": [
+        173,
+        203
+      ],
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "lateral_izq_2",
+      "foto": false,
+      "titulo": [
+        48,
+        56
+      ],
+      "resumen": null,
+      "desglose": [
+        201,
+        236
+      ],
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "lateral_der_2",
+      "foto": false,
+      "titulo": [
+        46,
+        54
+      ],
+      "resumen": null,
+      "desglose": [
+        205,
+        241
+      ],
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "lateral_izq_3",
+      "foto": false,
+      "titulo": [
+        41,
+        48
+      ],
+      "resumen": null,
+      "desglose": [
+        164,
+        193
+      ],
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "lateral_der_3",
+      "foto": false,
+      "titulo": [
+        44,
+        52
+      ],
+      "resumen": null,
+      "desglose": [
+        141,
+        166
+      ],
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "teaser_1",
+      "foto": true,
+      "titulo": [
+        59,
+        69
+      ],
+      "resumen": null,
+      "desglose": null,
+      "regla": "teasers: notas de categorías blandas/diversas (política de opinión, espectáculos, mundo)",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    },
+    {
+      "posicion": 10,
+      "zona": "teaser_2",
+      "foto": true,
+      "titulo": [
+        48,
+        57
+      ],
+      "resumen": null,
+      "desglose": null,
+      "categoria_documento": "deportes",
+      "papel_documento": "Deportes."
+    },
+    {
+      "posicion": 11,
+      "zona": "teaser_3",
+      "foto": true,
+      "titulo": [
+        55,
+        65
+      ],
+      "resumen": null,
+      "desglose": null,
+      "categoria_documento": "cultura",
+      "papel_documento": "Cultura, turismo, identidad, medioambiente o agenda regional."
+    }
+  ],
+  "reglas_globales": {
+    "sin_numeros_de_pagina": true,
+    "fecha_en_franja_de_datos": "a la derecha, en lugar de 'Circulación Nacional'",
+    "sin_anio_ni_numero_edicion": true,
+    "etiqueta_categoria": "cada nota lleva su categoría en versalitas celestes (#41A1D1)",
+    "indicadores": "dólar oficial + UFV + clima en el bloque inferior de la lateral izquierda",
+    "ajustador_ia": "cada nota se reescribe al presupuesto [min,max] de su slot antes de renderizar; fallback: completar con párrafos del cuerpo; red final: justify + recorte en fin de línea",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado (2026-07-30): chars reales por zona ±7% — método Range.getBoundingClientRect en Chromium 794px",
+    "sin_whatsapp_impreso": "decisión del usuario 2026-07-30: el número de WhatsApp NO va impreso en la portada (el envío por WhatsApp del sistema es aparte)"
+  },
+  "asignacion_automatica": "posición 1 = mayor cobertura; posición 2 = mejor con foto de región propia; 3-13 = ranking descendente (cobertura → recencia, propias antes que relleno), alternando izquierda/derecha; 14-16 = las de categorías blandas (espectáculos/mundo/deportes) aunque tengan menos cobertura, para variedad temática en cabecera",
+  "editor_ia": {
+    "identidad": "El noticiero de siempre, en digital. Formal, con la cadencia de la televisión clásica paceña. Público 30-65, tradicional.",
+    "tono": "Analítico, sobrio y vigilante — sobrio, institucional, tercera persona, sin coloquialismos ni exclamaciones",
+    "criterios_slots": {
+      "1": "la noticia de mayor peso nacional/judicial/político del día",
+      "2": "la mejor noticia CON foto de La Paz o El Alto (prioridad región propia)"
+    },
+    "categorias_prioritarias": [
+      "política",
+      "economía",
+      "ciudad",
+      "seguridad",
+      "medioambiente",
+      "seguimiento",
+      "sociedad",
+      "cultura",
+      "deportes"
+    ],
+    "modulo_propio": "Seguimiento, datos y alertas para La Paz."
+  }
+}

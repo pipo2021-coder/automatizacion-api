@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=Inter:wght@400;500;600;700;800&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:794px; }
+  body { font-family:'Inter', Arial, sans-serif; color:#1a1116; background:#fff; }
+  .hoja { width:794px; height:1123px; display:flex; flex-direction:column; overflow:hidden; }
+  /* Masthead a sangre con teaser recortado (estilo El Día) */
+  header { background:linear-gradient(180deg,#A31136 0%, #6E0B26 100%); color:#fff; padding:10px 16px; display:grid; grid-template-columns:1fr 150px 128px; gap:12px; align-items:center; flex-shrink:0; }
+  header .logo img { height:62px; width:auto; display:block; }
+  header .teaser { background:#fff; border-radius:4px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.35); }
+  header .teaser img { width:100%; height:48px; object-fit:cover; display:block; }
+  header .teaser .t { padding:3px 6px 4px; font-size:8px; line-height:1.15; font-weight:700; color:#3A0514; }
+  header .teaser .t b { display:block; font-family:'Source Sans 3'; font-size:8.5px; font-weight:900; color:#A31136; letter-spacing:0.5px; text-transform:uppercase; }
+  header .datos { font-size:8px; line-height:1.5; color:#f0d8de; text-align:right; }
+  header .datos b { display:block; font-family:'Source Sans 3'; font-size:9.5px; font-weight:700; color:#fff; }
+  header .datos span { color:#F2A0B5; font-weight:700; }
+  /* Franja de datos de edición */
+  .franja-ed { background:#3A0514; color:#f0d8de; font-size:8px; font-weight:600; letter-spacing:0.3px; padding:3px 16px; text-align:center; flex-shrink:0; }
+  .franja-ed b { color:#fff; }
+  /* Cintillo de sección */
+  .cintillo { background:#A31136; color:#fff; padding:4px 16px; font-family:'Source Sans 3'; font-size:15px; font-weight:900; letter-spacing:2px; text-transform:uppercase; flex-shrink:0; }
+  .cintillo b { color:#F2A0B5; }
+  /* Titular gigante bicolor */
+  .titulares { padding:8px 16px 0; flex-shrink:0; }
+  h1 { font-family:'Source Sans 3'; font-size:52px; line-height:0.94; font-weight:900; letter-spacing:-1.5px; text-transform:uppercase; }
+  h1 .rojo { color:#A31136; display:block; }
+  .bajada { padding:7px 16px 8px; font-size:10.5px; line-height:1.36; border-bottom:3px solid #3A0514; flex-shrink:0; }
+  .bajada b { color:#A31136; font-weight:800; }
+  /* Split de dos fotos con viñetas encima */
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:6px; flex:1; min-height:0; overflow:hidden; padding:0 4px; }
+  .panel { position:relative; overflow:hidden; }
+  .panel > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .panel .scrim { position:absolute; inset:0; background:linear-gradient(180deg, rgba(58,5,20,.55) 0%, transparent 26%, transparent 40%, rgba(58,5,20,.94) 100%); }
+  .panel .quien { position:absolute; top:9px; left:11px; right:11px; color:#fff; z-index:2; }
+  .panel .quien .chip { display:inline-block; background:#F2A0B5; color:#3A0514; border-radius:999px; padding:1px 11px; font-family:'Source Sans 3'; font-size:8.5px; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; }
+  .panel .quien h2 { font-family:'Source Sans 3'; font-size:19px; font-weight:900; line-height:1.02; margin-top:3px; text-shadow:0 2px 4px rgba(0,0,0,.5); }
+  .panel .quien .rol { font-size:8px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#F2A0B5; margin-top:1px; }
+  .panel .credito { position:absolute; bottom:6px; right:9px; font-size:7px; color:#e8d4da; z-index:3; }
+  .panel .vinetas { position:absolute; left:11px; right:11px; bottom:16px; z-index:2; display:flex; flex-direction:column; gap:7px; }
+  .panel .vin { color:#fff; font-family:'Source Sans 3'; font-size:12px; font-weight:900; line-height:1.12; padding-left:9px; border-left:4px solid #F2A0B5; text-shadow:0 1px 3px rgba(0,0,0,.6); }
+  .panel.der .vin { border-left:none; border-right:4px solid #F2A0B5; padding-left:0; padding-right:9px; text-align:right; }
+  .panel.der .quien { text-align:right; }
+  .panel .cita { color:#f3e4e8; font-size:9px; line-height:1.3; font-style:italic; font-family:'Inter'; font-weight:500; text-shadow:0 1px 3px rgba(0,0,0,.6); }
+  .panel .cita::before { content:"«"; color:#F2A0B5; font-style:normal; font-weight:800; }
+  .panel .cita::after { content:"»"; color:#F2A0B5; font-style:normal; font-weight:800; }
+  /* Franja inferior de breves */
+  .breves { display:grid; grid-template-columns:repeat(5,1fr); gap:11px; padding:8px 16px 0; border-top:3px solid #A31136; margin-top:6px; flex-shrink:0; }
+  .mini { display:grid; grid-template-columns:56px 1fr; gap:7px; align-items:start; }
+  .mini img { width:56px; height:48px; object-fit:cover; border-radius:4px; }
+  .mini small { color:#A31136; font-size:7.5px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; display:block; }
+  .mini h5 { font-family:'Source Sans 3'; font-size:10.5px; line-height:1.12; font-weight:900; margin-top:1px; }
+  .mini p { font-size:8px; line-height:1.24; color:#5a4a50; margin-top:2px; }
+  .zocalo { background:#3A0514; color:#fff; margin-top:8px; padding:5px 16px; display:flex; justify-content:space-between; align-items:center; font-size:9.5px; font-weight:600; flex-shrink:0; }
+  .zocalo b { font-family:'Source Sans 3'; font-weight:900; letter-spacing:0.5px; }
+  .zocalo i { color:#F2A0B5; font-style:normal; margin:0 7px; font-family:'Source Sans 3'; font-weight:900; }
+</style>
+{{> servicio-css}}
+</head>
+<body>
+<div class="hoja">
+  <header>
+    <div class="logo"><img src="{{logo_data_uri}}" alt="{{nombre_pagina}}"></div>
+    <div class="teaser">
+      <img src="{{s4.imagen_data_uri}}" alt="">
+      <div class="t"><b>{{s4.chip}}</b>{{s4.titulo}}</div>
+    </div>
+    <div class="datos"><b>{{fecha_larga}}</b>Sucre — Bolivia<br><span>{{url}}{{#if redes}} · {{redes}}{{/if}}</span></div>
+  </header>
+  <div class="franja-ed">Año 4 · Edición digital · Circulación nacional · <b>La voz de la capital constitucional</b> · Fundado en Sucre</div>
+
+  <div class="cintillo">{{s1.cintillo}}</div>
+
+  <div class="titulares">
+    <h1>{{s1.titulo_l1}}<span class="rojo">{{s1.titulo_l2}}</span></h1>
+  </div>
+  <div class="bajada">{{s1.bajada}}</div>
+
+  <div class="split">
+    <div class="panel izq">
+      <img src="{{s2.imagen_data_uri}}" alt="">
+      <div class="scrim"></div>
+      <div class="quien">
+        <span class="chip">{{s2.chip}}</span>
+        <h2>{{s2.quien}}</h2>
+        <div class="rol">{{s2.rol}}</div>
+      </div>
+      <div class="vinetas">
+        <div class="cita">{{s2.cita}}</div>
+        <div class="vin">{{s2.vineta1}}</div>
+        <div class="vin">{{s2.vineta2}}</div>
+        <div class="vin">{{s2.vineta3}}</div>
+      </div>
+      <div class="credito">{{s2.credito}}</div>
+    </div>
+
+    <div class="panel der">
+      <img src="{{s3.imagen_data_uri}}" alt="">
+      <div class="scrim"></div>
+      <div class="quien">
+        <span class="chip">{{s3.chip}}</span>
+        <h2>{{s3.quien}}</h2>
+        <div class="rol">{{s3.rol}}</div>
+      </div>
+      <div class="vinetas">
+        <div class="cita">{{s3.cita}}</div>
+        <div class="vin">{{s3.vineta1}}</div>
+        <div class="vin">{{s3.vineta2}}</div>
+        <div class="vin">{{s3.vineta3}}</div>
+      </div>
+      <div class="credito">{{s3.credito}}</div>
+    </div>
+  </div>
+
+  <div class="breves">
+    <div class="mini">
+      <img src="{{s5.imagen_data_uri}}" alt="">
+      <div><small>{{s5.chip}}</small><h5>{{s5.titulo}}</h5><p>{{s5.desc}}</p></div>
+    </div>
+    <div class="mini">
+      <img src="{{s6.imagen_data_uri}}" alt="">
+      <div><small>{{s6.chip}}</small><h5>{{s6.titulo}}</h5><p>{{s6.desc}}</p></div>
+    </div>
+    <div class="mini">
+      <img src="{{s7.imagen_data_uri}}" alt="">
+      <div><small>{{s7.chip}}</small><h5>{{s7.titulo}}</h5><p>{{s7.desc}}</p></div>
+    </div>
+    <div class="mini sin-foto">
+      <div><small>{{s8.chip}}</small><h5>{{s8.titulo}}</h5><p>{{s8.desc}}</p></div>
+    </div>
+    <div class="mini sin-foto">
+      <div><small>{{s9.chip}}</small><h5>{{s9.titulo}}</h5><p>{{s9.desc}}</p></div>
+    </div>
+  </div>
+
+  {{> servicio}}
+
+  <div class="zocalo">
+    <span><b>{{nombre_pagina}}</b><i>“</i>PORTADA DEL DÍA</span>
+    <span>{{url}}</span>
+  </div>
+</div>
+</body>
+</html>

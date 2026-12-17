@@ -1,0 +1,300 @@
+{
+  "slug": "potosi-conecta",
+  "titulo": "Potosí Conecta",
+  "descripcion": "Portal digital monocromo sobre la identidad oficial de Grafica final: negro/blanco/gris #D9D9D9, titulares Bitter Black, masthead negro con el logo blanco (C circular + lockup POTOSÍ/CONECTA) y la firma 'constelación de nodos' como divisor. La portada más densa de la red (18 slots). Aprobado por el usuario el 2026-08-02 (v4).",
+  "fuente_mockup": "docs/mockups/portadas/potosi-conecta.html",
+  "total_slots": 11,
+  "zonas": {
+    "principal": "kicker en píldora negra + titular Bitter Black + 2 decks a 2 columnas",
+    "foto_grande": "foto con scrim fuerte, chip blanco, titular + bajada larga + fila de 3 datos clave",
+    "cifra": "píldora negra: cifra Bitter blanca + texto gris + isotipo en marca de agua"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "principal",
+      "foto": false,
+      "kicker": [
+        12,
+        20
+      ],
+      "titulo": [
+        62,
+        76
+      ],
+      "decks": {
+        "cantidad": 2,
+        "chars": [
+          414,
+          491
+        ]
+      },
+      "regla": "kicker: gancho corto tipo etiqueta de campaña ('El salar se mueve'), va dentro de una píldora negra | titulo: la nota más potosina de impacto del día — litio/minería/economía departamental gana; Bitter Black, 2 líneas | decks: 2 columnas de desarrollo de LA MISMA nota principal: la 1ra con el hecho y sus números, la 2da con el ángulo potosino (qué gana/pelea el departamento); 1-2 datos en negrita cada una",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "foto_grande",
+      "foto": true,
+      "chip": [
+        6,
+        12
+      ],
+      "titulo": [
+        16,
+        24
+      ],
+      "bajada": [
+        469,
+        556
+      ],
+      "credito": [
+        14,
+        22
+      ],
+      "clave1_cifra": [
+        2,
+        10
+      ],
+      "clave1_texto": [
+        38,
+        52
+      ],
+      "clave2_cifra": [
+        2,
+        10
+      ],
+      "clave2_texto": [
+        38,
+        52
+      ],
+      "clave3_cifra": [
+        2,
+        10
+      ],
+      "clave3_texto": [
+        38,
+        52
+      ],
+      "regla": "chip: categoría en píldora blanca (PATRIMONIO, TERRITORIO...) | titulo: titular corto tipo cartel sobre el scrim — la nota más visual/territorial del día | bajada: bajada larga de 2 oraciones con los datos duros y el estado de la negociación/conflicto; llena el tercio inferior de la foto | credito: crédito fotográfico breve (FOTO: <fuente>) | clave1_cifra: dato clave 1 — la cifra sola en Bitter (ej. '14 m') | clave1_texto: qué significa la cifra 1, en una línea | clave2_cifra: dato clave 2 — la cifra sola | clave2_texto: qué significa la cifra 2, en una línea | clave3_cifra: dato clave 3 — cifra o fecha corta | clave3_texto: qué significa la cifra 3, en una línea",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "sidebar_cruce",
+      "foto": false,
+      "titulo": [
+        39,
+        46
+      ],
+      "desc": [
+        257,
+        302
+      ],
+      "regla": "titulo: EL CRUCE del día: pelea de declaraciones entre dos actores, ideal con cita entre comillas angulares | desc: qué exige cada lado y con qué amenaza — los dos actores tienen que hablar",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "sidebar_foto",
+      "foto": true,
+      "chip": [
+        8,
+        9
+      ],
+      "titulo": [
+        35,
+        41
+      ],
+      "desc": [
+        138,
+        162
+      ],
+      "regla": "chip: categoría corta en píldora negra | titulo: nota de innovación/educación/tecnología si hay (perfil del medio) | desc: desarrollo en 1-2 oraciones con el dato más concreto",
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "pildora_1",
+      "foto": false,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        38,
+        50
+      ],
+      "desc": [
+        213,
+        262
+      ],
+      "regla": "chip: categoría en píldora negra | titulo: titular informativo con dato | desc: 2 oraciones: el hecho + la consecuencia concreta",
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "pildora_2",
+      "foto": false,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        38,
+        50
+      ],
+      "desc": [
+        213,
+        262
+      ],
+      "regla": "chip: categoría en píldora negra | titulo: titular informativo con dato | desc: 2 oraciones: el hecho + la consecuencia concreta",
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "pildora_3",
+      "foto": false,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        38,
+        50
+      ],
+      "desc": [
+        213,
+        262
+      ],
+      "regla": "chip: categoría en píldora negra | titulo: titular informativo con dato | desc: 2 oraciones: el hecho + la consecuencia concreta",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "cifra",
+      "foto": false,
+      "cifra": [
+        9,
+        10
+      ],
+      "texto": [
+        190,
+        224
+      ],
+      "regla": "cifra: LA CIFRA del día en formato corto ('Bs 1.480 MM') — la nota con el número más fuerte | texto: qué significa la cifra, con comparación temporal y equivalencia que la haga tangible",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "tambien_1",
+      "foto": true,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        40,
+        56
+      ],
+      "desc": [
+        65,
+        85
+      ],
+      "regla": "chip: categoría corta | titulo: titular corto Bitter | desc: sumario de una línea",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    },
+    {
+      "posicion": 10,
+      "zona": "tambien_2",
+      "foto": true,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        40,
+        56
+      ],
+      "desc": [
+        65,
+        85
+      ],
+      "regla": "chip: categoría corta | titulo: titular corto Bitter | desc: sumario de una línea",
+      "categoria_documento": "deportes",
+      "papel_documento": "Deportes."
+    },
+    {
+      "posicion": 11,
+      "zona": "tambien_3",
+      "foto": true,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        40,
+        56
+      ],
+      "desc": [
+        65,
+        85
+      ],
+      "regla": "chip: categoría corta | titulo: titular corto Bitter | desc: sumario de una línea",
+      "categoria_documento": "cultura",
+      "papel_documento": "Cultura, turismo, identidad, medioambiente o agenda regional."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.potosiconecta.com (de prod)",
+    "sin_whatsapp_impreso": "mismo criterio que el resto de la red",
+    "sin_numeros_de_pagina": true,
+    "paleta": {
+      "negro": "#000000",
+      "tinta": "#111111",
+      "blanco": "#FFFFFF",
+      "gris_trazo": "#D9D9D9",
+      "nota": "marca 100% monocroma según SPEC RENDER de Grafica final — NO usar el verde #00D68F del kit viejo de ARQUETIPOS"
+    },
+    "tipografia": "Bitter (display 600/700/900, la fuente oficial del kit es Bitter Black) + Inter (texto), vía Google Fonts",
+    "logo": "assets/potosi-logo.png (LOGO.png oficial, blanco → masthead negro) + assets/potosi-isotipo-blanco.png (ISOTIPO.png, entra como logo_blanco para las marcas de agua)",
+    "firma_marca": "constelación de nodos — SVG inline del template (divisor + separadores), no es contenido asignable",
+    "marcador_titular": "el subrayado del titular es decoración del mockup; en runtime el titular va plano",
+    "footer_contenido": "cuerpo con overflow hidden y cifra/tambien/zócalo con flex-shrink 0 — la página cierra exacta en 1123px (verificado en v4)",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado v4 (2026-08-02) ±7%",
+    "ajustador_ia": "reescribe cada texto al presupuesto [min,max] de su slot; fallback con párrafos del cuerpo"
+  },
+  "asignacion_automatica": "pos 1 = la más potosina de impacto (litio/minería/economía primero); pos 2 = la más visual/territorial; pos 3 = EL CRUCE; pos 4 = innovación/educación; pos 5-7 = ranking descendente; pos 8 = la CIFRA más fuerte; pos 9-11 = blandas con foto; pos 12-15 = breves; pos 16-18 = ticker",
+  "editor_ia": {
+    "identidad": "Potosí que se conecta con el mundo: litio, minería, universidad y territorio contados con datos concretos. Digital y multimedia, 18-40, innovación.",
+    "tono": "Claro, útil, moderno y ciudadano — ágil y moderno pero sobrio (la marca es monocroma — la energía la ponen los datos, no los adjetivos); cifras siempre que existan; nunca amarillista",
+    "criterios_slots": {
+      "1": "la más potosina de impacto económico del día — litio/minería/regalías gana a política nacional",
+      "2": "la mejor foto territorial (Cerro Rico, salar, ciudad) con datos duros para las 3 claves",
+      "3": "EL CRUCE DEL DÍA: dos actores enfrentados con declaraciones citables",
+      "8": "la nota con la CIFRA más contundente — se muestra gigante en la píldora negra"
+    },
+    "categorias_prioritarias": [
+      "ciudad",
+      "municipios",
+      "minería",
+      "economía",
+      "política",
+      "policial",
+      "sociedad",
+      "farándula/viral",
+      "deportes",
+      "cultura/turismo"
+    ],
+    "modulo_propio": "Agenda, servicios, trámites y dato regional."
+  }
+}

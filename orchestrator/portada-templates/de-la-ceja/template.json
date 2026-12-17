@@ -1,0 +1,213 @@
+{
+  "slug": "de-la-ceja",
+  "titulo": "De la Ceja",
+  "descripcion": "Tabloide popular estilo El Periódico de Catalunya (referencia del usuario) — masthead de bloque rojo #921B1B con logo mono-blanca y día gigante en dorado #E0A32B, Rubik. Cerrado con el usuario el 2026-07-30.",
+  "fuente_mockup": "docs/mockups/portadas/de-la-ceja.html",
+  "total_slots": 9,
+  "zonas": {
+    "principal": "kicker rojo mayúsculas + recuadro 'TEMA DEL DÍA' + titular gigante (59px, llena el ancho) + 3 bajadas en columnas (la del medio en caja rosada)",
+    "foto_grande": "foto de la nota más visual (deportes/evento local) con caja negra de titular superpuesta + banda roja de dato + pie de foto"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "principal",
+      "foto": false,
+      "titulo": [
+        53,
+        61
+      ],
+      "decks": {
+        "cantidad": 3,
+        "chars": [
+          80,
+          108
+        ]
+      },
+      "regla": "la más fuerte para El Alto/La Paz (prioridad regional); las 3 bajadas son sub-datos de ESTA nota, no notas aparte",
+      "kicker": [
+        20,
+        30
+      ],
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "foto_grande",
+      "foto": true,
+      "titulo_caja": [
+        29,
+        35
+      ],
+      "banda": [
+        56,
+        66
+      ],
+      "caption": [
+        99,
+        115
+      ],
+      "regla": "la nota más visual/identitaria del día (deportes alteños, evento local) — la foto manda",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "lateral_1",
+      "foto": true,
+      "titulo": [
+        47,
+        55
+      ],
+      "desc": [
+        157,
+        181
+      ],
+      "caption": [
+        40,
+        70
+      ],
+      "regla": "nota alteña propia (El Alto primero)",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "lateral_2",
+      "foto": false,
+      "titulo": [
+        49,
+        57
+      ],
+      "flechas": {
+        "cantidad": 2,
+        "chars": [
+          80,
+          103
+        ]
+      },
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "lateral_3",
+      "foto": false,
+      "titulo": [
+        44,
+        52
+      ],
+      "desc": [
+        74,
+        86
+      ],
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "banner_cita",
+      "foto": false,
+      "chip_y_protagonista": [
+        78,
+        90
+      ],
+      "cita": [
+        43,
+        51
+      ],
+      "regla": "la declaración/frase política más fuerte del día, entre comillas angulares",
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "foto": false,
+      "titulo": [
+        44,
+        52
+      ],
+      "desc": [
+        74,
+        86
+      ],
+      "posicion": 7,
+      "zona": "breve_1",
+      "regla": "breve de la franja de cierre: una noticia corta, sin foto",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "foto": false,
+      "titulo": [
+        44,
+        52
+      ],
+      "desc": [
+        74,
+        86
+      ],
+      "posicion": 8,
+      "zona": "breve_2",
+      "regla": "breve de la franja de cierre: una noticia corta, sin foto",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "foto": false,
+      "titulo": [
+        44,
+        52
+      ],
+      "desc": [
+        74,
+        86
+      ],
+      "posicion": 9,
+      "zona": "breve_3",
+      "regla": "breve de la franja de cierre: una noticia corta, sin foto",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.delaceja.net (de prod)",
+    "sin_numeros_de_pagina": true,
+    "fecha": "en la tira superior + día gigante en el masthead",
+    "paleta": {
+      "primario": "#921B1B",
+      "tinta_zocalo": "#4B0000",
+      "acento": "#E0A32B",
+      "caja_rosa": "#f7e3e3"
+    },
+    "tipografia": "Rubik (display y texto, según manual ARQUETIPOS)",
+    "foto_grande_contenida": "posicionamiento absoluto + overflow hidden — nunca invade el banner/footer",
+    "ajustador_ia": "mismo mecanismo que radar-illimani: cada texto se reescribe al presupuesto de su slot",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado (2026-07-30): chars reales por zona ±7% — método Range.getBoundingClientRect en Chromium 794px",
+    "sin_whatsapp_impreso": "decisión del usuario 2026-07-30: el número de WhatsApp NO va impreso en la portada (el envío por WhatsApp del sistema es aparte)"
+  },
+  "asignacion_automatica": "pos 1 = la de mayor peso regional (El Alto > La Paz > cobertura); pos 2 = la mejor foto identitaria; pos 3 = nota alteña propia; 4-5 = siguientes del ranking; pos 6 = nota con cita/declaración detectable (comillas en el título o categoría política)",
+  "editor_ia": {
+    "identidad": "Popular, vecinal y sindical de El Alto. El comercio, el sindicato, la junta de vecinos: lo que se habla en la feria, contado sin traducir. Público 25-55.",
+    "tono": "Popular, firme, cercano y alteño — directo y popular sin caricatura; cercano; los datos duros al frente",
+    "criterios_slots": {
+      "1": "la noticia que MÁS golpea al alteño de a pie (tragedia/servicios/economía doméstica); las 3 bajadas son sub-datos de ESA nota",
+      "2": "la nota más visual e identitaria alteña (deportes de El Alto, evento masivo local) — la foto manda",
+      "3": "nota alteña propia de servicios/salud/consumo",
+      "6": "LA CITA DEL DÍA: la declaración política más fuerte, textual entre comillas — buscar notas con citas directas en el cuerpo"
+    },
+    "categorias_prioritarias": [
+      "El Alto",
+      "transporte",
+      "economía popular",
+      "seguridad/policial",
+      "servicios",
+      "política",
+      "sociedad",
+      "farándula/viral",
+      "deportes",
+      "cultura"
+    ],
+    "modulo_propio": "El Alto en foco: ferias, transporte, servicios y agenda."
+  }
+}

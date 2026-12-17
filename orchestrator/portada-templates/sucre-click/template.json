@@ -1,0 +1,294 @@
+{
+  "slug": "sucre-click",
+  "titulo": "Sucre Click",
+  "descripcion": "Estructura de La Razón (referencia del usuario, 2026-08-02) con la identidad oficial de Grafica final: magenta #C4187C, Rubik Black, logo obturador blanco sobre masthead negro, esquineros HUD en la foto. Teaser de cabecera, franja del dato, titular gigante centrado, riel izquierdo de 5 teasers entintados, foto grande con 3 datos clave + franja magenta + subfranja negra, cierre de 3 minis. Aprobado por el usuario el 2026-08-02 (v3).",
+  "fuente_mockup": "docs/mockups/portadas/sucre-click.html",
+  "total_slots": 11,
+  "zonas": {
+    "teaser_top": "caja magenta CLICK + titular viral + foto chica sobre filete negro",
+    "franja_dato": "franja magenta a sangre con el dato duro del día",
+    "principal": "titular gigante centrado MAYÚSCULAS Rubik Black + 2 decks con viñeta cuadrada",
+    "foto_grande": "foto dominante: esquineros HUD, chip caja, banda de 3 claves de la nota principal, franja de titular magenta + subfranja negra (nota propia)"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "principal",
+      "foto": false,
+      "titulo": [
+        62,
+        76
+      ],
+      "decks": {
+        "cantidad": 2,
+        "chars": [
+          260,
+          340
+        ]
+      },
+      "clave1_cifra": [
+        4,
+        14
+      ],
+      "clave1_texto": [
+        38,
+        52
+      ],
+      "clave2_cifra": [
+        4,
+        14
+      ],
+      "clave2_texto": [
+        38,
+        52
+      ],
+      "clave3_cifra": [
+        4,
+        14
+      ],
+      "clave3_texto": [
+        38,
+        56
+      ],
+      "regla": "titulo: la nota más fuerte del día en clave viral/identitaria sucrense — va en MAYÚSCULAS gigantes centradas, 3 líneas máx | decks: 2 columnas de desarrollo de LA MISMA nota: la 1ra el hecho con sus datos, la 2da la consecuencia/qué viene; 1-2 negritas cada una | clave1_cifra: dato clave 1 de la nota principal — cifra corta con unidad ('143 huellas') | clave1_texto: qué significa la cifra 1, en una línea | clave2_cifra: dato clave 2 | clave2_texto: qué significa la cifra 2 | clave3_cifra: dato clave 3 — cifra o fecha corta | clave3_texto: qué significa la cifra 3",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "foto_grande",
+      "foto": true,
+      "chip": [
+        5,
+        12
+      ],
+      "credito": [
+        14,
+        20
+      ],
+      "franja_titulo": [
+        20,
+        28
+      ],
+      "franja_sub": [
+        180,
+        215
+      ],
+      "regla": "chip: etiqueta de urgencia/categoría en caja magenta (URGENTE, EN VIVO...) | credito: crédito fotográfico (FOTO: <fuente>) | franja_titulo: titular corto en MAYÚSCULAS para la franja magenta ('EL CLÁSICO PARALIZA SUCRE') — la nota más visual del día, distinta de la principal | franja_sub: bajada de la subfranja negra con 2-3 datos de servicio (horarios, operativos, accesos)",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "franja_dato",
+      "foto": false,
+      "texto": [
+        105,
+        125
+      ],
+      "regla": "texto: el dato duro del día en una oración con cifras concretas — tercera nota en importancia, tono urgente de servicio",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "teaser_top",
+      "foto": true,
+      "titulo": [
+        64,
+        78
+      ],
+      "regla": "titulo: lo más viral/compartido del día para el teaser de cabecera — clave redes (visitas, vistas, tendencia)",
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "riel_1",
+      "foto": true,
+      "chip": [
+        9,
+        10
+      ],
+      "titulo": [
+        46,
+        54
+      ],
+      "desc": [
+        86,
+        101
+      ],
+      "regla": "chip: tag de sección | titulo: titular con dato | desc: 1 oración de desarrollo (este ítem lleva foto — menos texto)",
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "riel_2",
+      "foto": false,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        40,
+        50
+      ],
+      "desc": [
+        180,
+        215
+      ],
+      "regla": "chip: tag de sección | titulo: titular con dato | desc: 2 oraciones: el hecho + a qué se destina/qué sigue",
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "riel_3",
+      "foto": false,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        40,
+        50
+      ],
+      "desc": [
+        175,
+        210
+      ],
+      "regla": "chip: tag de sección — ideal la nota de conflicto/pelea del día | titulo: titular del conflicto | desc: 2 oraciones: qué pide cada lado",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "riel_4",
+      "foto": true,
+      "chip": [
+        9,
+        10
+      ],
+      "titulo": [
+        40,
+        47
+      ],
+      "desc": [
+        105,
+        124
+      ],
+      "regla": "chip: tag de sección | titulo: titular cultural/comunitario | desc: 1-2 oraciones (lleva foto)",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "cierre_1",
+      "foto": true,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        50,
+        65
+      ],
+      "desc": [
+        50,
+        62
+      ],
+      "regla": "chip: tag corto | titulo: titular blando/tendencia | desc: sumario de una línea",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    },
+    {
+      "posicion": 10,
+      "zona": "cierre_2",
+      "foto": true,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        50,
+        65
+      ],
+      "desc": [
+        50,
+        62
+      ],
+      "regla": "chip: tag corto | titulo: titular blando/tendencia | desc: sumario de una línea",
+      "categoria_documento": "deportes",
+      "papel_documento": "Deportes."
+    },
+    {
+      "posicion": 11,
+      "zona": "cierre_3",
+      "foto": true,
+      "chip": [
+        5,
+        12
+      ],
+      "titulo": [
+        50,
+        65
+      ],
+      "desc": [
+        50,
+        62
+      ],
+      "regla": "chip: tag corto | titulo: titular blando o de servicio | desc: sumario de una línea",
+      "categoria_documento": "cultura",
+      "papel_documento": "Cultura, turismo, identidad, medioambiente o agenda regional."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.sucreclick.net (de prod)",
+    "sin_whatsapp_impreso": "mismo criterio que el resto de la red",
+    "sin_numeros_de_pagina": true,
+    "paleta": {
+      "negro": "#0A0A0A",
+      "blanco": "#FFFFFF",
+      "magenta": "#C4187C",
+      "magenta_claro": "#ED6FB4",
+      "rosa_tinte": "#fbe4f1",
+      "gris_tinte": "#f3f3f3"
+    },
+    "tipografia": "Rubik (display 700/900) + Inter (texto), vía Google Fonts",
+    "logo": "assets/sucre-logo.png (LOGO.png oficial de Grafica final — blanco, exige masthead negro)",
+    "firma_marca": "esquineros HUD blancos con eco magenta en la foto grande; cuadrados magenta como viñetas",
+    "estructura_referencia": "portada de La Razón enviada por el usuario (2026-08-02)",
+    "bicolor_no_generable": "el bicolor del titular, las negritas magenta de los decks y la caja negra de la franja del dato son decoración del mockup — runtime plano",
+    "claves_vs_franja": "las 3 claves sobre la foto son de la nota PRINCIPAL (pos 1); la franja titular+sub son de la nota de la foto (pos 2)",
+    "footer_contenido": "cuerpo con overflow hidden y cierre/zócalo con flex-shrink 0 — página cierra exacta en 1123px (verificado v3)",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado v3 (2026-08-02) ±7%",
+    "ajustador_ia": "reescribe cada texto al presupuesto [min,max] de su slot; fallback con párrafos del cuerpo"
+  },
+  "asignacion_automatica": "pos 1 = la más fuerte/identitaria; pos 2 = la más visual (franja); pos 3 = dato duro de servicio; pos 4 = la más viral; pos 5-9 = ranking al riel (7 = conflicto); pos 10-12 = blandas al cierre",
+  "editor_ia": {
+    "identidad": "Sucre que se comparte: lo viral, lo urgente y lo identitario de la capital contado rápido. Rápido y digital, 16-35, redes sociales.",
+    "tono": "Visual, dinámico, moderno y móvil — directo y compartible; titulares que dan click sin mentir; cifras de redes valen como noticia; nunca solemne",
+    "criterios_slots": {
+      "1": "la nota más fuerte con potencial de compartirse — identidad sucrense gana",
+      "2": "la mejor foto del día aunque la nota sea menor",
+      "3": "el dato de servicio que afecta a todos va en la franja magenta",
+      "4": "lo que está reventando en redes va al teaser de cabecera",
+      "7": "la pelea/conflicto del día va al riel"
+    },
+    "categorias_prioritarias": [
+      "ciudad",
+      "política",
+      "economía",
+      "policial",
+      "sociedad",
+      "educación",
+      "farándula/viral",
+      "deportes",
+      "cultura",
+      "patrimonio",
+      "turismo"
+    ],
+    "modulo_propio": "En 1 minuto, última hora y agenda cultural."
+  }
+}

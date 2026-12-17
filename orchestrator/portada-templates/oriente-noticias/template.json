@@ -1,0 +1,219 @@
+{
+  "slug": "oriente-noticias",
+  "titulo": "Oriente Noticias",
+  "descripcion": "Broadsheet sobrio estilo El Deber (referencia del usuario) — masthead con logo centrado y filetes verdes #115325, chip 'EL NOTICIERO DEL ORIENTE', acento dorado #D9A441, Archivo/Source Sans 3. Cerrado con el usuario el 2026-07-30.",
+  "fuente_mockup": "docs/mockups/portadas/oriente-noticias.html",
+  "total_slots": 9,
+  "zonas": {
+    "principal": "kicker rojo #B0261C estilo El Deber ('CRISIS JUDICIAL.') + subtítulo en mayúsculas + titular gigante Archivo 900 + bajada a 3 columnas (lead ancha + 2 chicas justificadas con filete)"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "principal",
+      "foto": false,
+      "titulo": [
+        55,
+        65
+      ],
+      "kicker": [
+        12,
+        20
+      ],
+      "subtitulo": [
+        51,
+        59
+      ],
+      "bajada_lead": [
+        657,
+        710
+      ],
+      "bajada_col2": [
+        463,
+        500
+      ],
+      "bajada_col3": [
+        463,
+        500
+      ],
+      "regla": "la de mayor cobertura, cruceña si empata. PRESUPUESTOS CALIBRADOS por medición real en Chromium (fila de 159px, lead 2.72 chars/px, chicas 3.0 chars/px)",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "foto_gigante_caja_blanca",
+      "foto": true,
+      "barra": [
+        14,
+        17
+      ],
+      "titulo": [
+        30,
+        35
+      ],
+      "parrafo": [
+        337,
+        396
+      ],
+      "regla": "la 2da más fuerte CON foto potente — la foto ocupa media página, elegir la de mejor calidad visual; evitar imágenes explícitas (línea sobria del medio)",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "foto_gigante_caja_verde",
+      "foto": false,
+      "chip": [
+        11,
+        13
+      ],
+      "titulo": [
+        50,
+        59
+      ],
+      "linea": [
+        95,
+        112
+      ],
+      "regla": "nota relacionada temáticamente con la pos 2 (misma crisis/region)",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "teaser_grande",
+      "foto": true,
+      "titulo": [
+        53,
+        63
+      ],
+      "desc": [
+        242,
+        279
+      ],
+      "regla": "deportes o la más identitaria cruceña",
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "teaser_2",
+      "foto": false,
+      "titulo": [
+        50,
+        58
+      ],
+      "desc": [
+        319,
+        368
+      ],
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "teaser_3",
+      "foto": false,
+      "titulo": [
+        54,
+        64
+      ],
+      "desc": [
+        320,
+        369
+      ],
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "foto": false,
+      "titulo": [
+        50,
+        58
+      ],
+      "desc": [
+        319,
+        368
+      ],
+      "posicion": 7,
+      "zona": "teaser_4",
+      "regla": "noticia de cierre, sin foto: completa las 9 que pide el documento",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "foto": false,
+      "titulo": [
+        50,
+        58
+      ],
+      "desc": [
+        319,
+        368
+      ],
+      "posicion": 8,
+      "zona": "cierre_1",
+      "regla": "noticia de cierre, sin foto: completa las 9 que pide el documento",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "foto": false,
+      "titulo": [
+        50,
+        58
+      ],
+      "desc": [
+        319,
+        368
+      ],
+      "posicion": 9,
+      "zona": "cierre_2",
+      "regla": "noticia de cierre, sin foto: completa las 9 que pide el documento",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.orientenoticias.com (de prod)",
+    "sin_numeros_de_pagina": true,
+    "fecha": "en la franja de datos, izquierda",
+    "dolar_en_teaser_4": "caja fija verde tinta: dólar oficial + UFV + clima Santa Cruz",
+    "paleta": {
+      "primario": "#115325",
+      "tinta": "#0A2E15",
+      "acento": "#D9A441",
+      "kicker_rojo": "#B0261C"
+    },
+    "tipografia": "Archivo (display) + Source Sans 3 (texto), según manual ARQUETIPOS",
+    "calibracion": "los presupuestos de caracteres salen de medir el alto real del texto renderizado (Range.getBoundingClientRect) contra el alto del slot — método aplicado el 2026-07-30, 3 iteraciones hasta ±1 renglón",
+    "ajustador_ia": "reescribe cada texto al presupuesto [min,max] de su slot; fallback con párrafos del cuerpo; justify como red final",
+    "sin_whatsapp_impreso": "decisión del usuario 2026-07-30: el número de WhatsApp NO va impreso en la portada (el envío por WhatsApp del sistema es aparte)"
+  },
+  "asignacion_automatica": "pos 1 = mayor cobertura (cruceña si empata); pos 2 = mejor foto no explícita; pos 3 = relacionada a pos 2; pos 4 = deportes/identitaria con foto; 5-6 = siguientes del ranking (economía/agro primero por el perfil del medio)",
+  "editor_ia": {
+    "identidad": "El noticiero del oriente. Regionalista sin estridencia: lo cruceño primero, contado con oficio y sin pelearse con nadie. Público 25-65.",
+    "tono": "Profesional, directo, equilibrado y comercial — profesional y directo, sin sensacionalismo; evitar imágenes/lenguaje explícito aunque la nota sea policial",
+    "criterios_slots": {
+      "1": "la noticia cruceña de mayor peso institucional/económico",
+      "2": "la 2da más fuerte CON foto potente NO explícita — caja blanca sobre foto gigante",
+      "3": "nota relacionada temáticamente con la 2 (misma crisis o región)",
+      "4": "deportes cruceño o la más identitaria (teaser grande con foto)"
+    },
+    "categorias_prioritarias": [
+      "economía",
+      "agro",
+      "producción",
+      "ciudad",
+      "política",
+      "seguridad/policial",
+      "sociedad",
+      "servicios",
+      "farándula/viral",
+      "deportes",
+      "cultura"
+    ],
+    "modulo_propio": "Indicadores, agenda empresarial y noticias del Oriente."
+  }
+}

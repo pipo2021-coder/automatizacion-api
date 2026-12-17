@@ -1,0 +1,300 @@
+{
+  "slug": "pulso-del-valle",
+  "titulo": "Pulso del Valle",
+  "descripcion": "Portada-monitor con la identidad oficial de Grafica final: azul #0F5BB3 con celeste #4FA8EF, Barlow Black, y la firma 'línea de vida ECG' del kit usada en grande — cruza la página completa sobre la zona del titular, con complejo QRS protagonista, blip con halo en el pico, ondas P y T menores, degradado navy debajo y el chip montado en el arranque de la línea como etiqueta de monitor. El concepto se extiende al contenido: el riel es SIGNOS VITALES DEL VALLE, cuatro constantes con su valor. Aprobado por el usuario el 2026-08-02.",
+  "fuente_mockup": "docs/mockups/portadas/pulso-del-valle.html",
+  "total_slots": 11,
+  "zonas": {
+    "monitor": "panel dominante: foto con velo navy, ECG cruzando a lo ancho, chip montado en el arranque de la línea, titular 40px con cifra en celeste, bajada y fila de 4 signos vitales"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "monitor",
+      "foto": true,
+      "chip": [
+        6,
+        12
+      ],
+      "credito": [
+        18,
+        24
+      ],
+      "titulo": [
+        78,
+        94
+      ],
+      "bajada": [
+        291,
+        341
+      ],
+      "signo1_cifra": [
+        2,
+        6
+      ],
+      "signo1_texto": [
+        38,
+        48
+      ],
+      "signo2_cifra": [
+        1,
+        5
+      ],
+      "signo2_texto": [
+        38,
+        48
+      ],
+      "signo3_cifra": [
+        1,
+        5
+      ],
+      "signo3_texto": [
+        35,
+        45
+      ],
+      "signo4_cifra": [
+        3,
+        7
+      ],
+      "signo4_texto": [
+        35,
+        45
+      ],
+      "regla": "chip: lugar o sistema medido, en la etiqueta montada sobre el arranque del ECG | credito: crédito fotográfico | titulo: la nota de mayor impacto en la vida del valle — agua, transporte y universidad son los ejes de la casa. La cifra clave va destacada en celeste | bajada: 2 oraciones: el dato duro con su comparación histórica y la medida concreta que se aplica | signo1_cifra: signo vital 1 — el indicador principal | signo1_texto: qué mide | signo2_cifra: signo vital 2 — el alcance de la medida | signo2_texto: qué mide | signo3_cifra: signo vital 3 — la mitigación disponible | signo3_texto: qué mide | signo4_cifra: signo vital 4 — la causa de fondo, idealmente en variación porcentual | signo4_texto: qué mide",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "abajo_1",
+      "foto": true,
+      "chip": [
+        10,
+        15
+      ],
+      "titulo": [
+        46,
+        57
+      ],
+      "texto": [
+        341,
+        403
+      ],
+      "regla": "chip: etiqueta del contrapunto ('La otra cara') | titulo: EL CONTRAPUNTO estructural: el dato que corre el foco de la coyuntura a la causa de fondo (de la sequía a la red, del corte a la infraestructura) | texto: 2-3 oraciones: la falla estructural, el plan que existe y por qué no avanza, con el costo real",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "abajo_2",
+      "foto": true,
+      "chip": [
+        8,
+        13
+      ],
+      "titulo": [
+        52,
+        63
+      ],
+      "texto": [
+        297,
+        354
+      ],
+      "regla": "chip: sección | titulo: la segunda nota de infraestructura o servicio del valle | texto: 2 oraciones: qué cambia en tiempos o volumen y qué actor queda en conflicto",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "respuesta",
+      "foto": false,
+      "chip": [
+        10,
+        15
+      ],
+      "titulo": [
+        48,
+        60
+      ],
+      "texto": [
+        258,
+        307
+      ],
+      "regla": "chip: etiqueta del módulo ('La respuesta') | titulo: la respuesta institucional como cita entre comillas angulares | texto: qué descarta, qué asegura y qué pide la autoridad",
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "vital_1",
+      "foto": false,
+      "titulo": [
+        15,
+        22
+      ],
+      "valor": [
+        2,
+        5
+      ],
+      "regla": "titulo: constante del tablero SIGNOS VITALES — nombre corto del indicador | valor: su valor actual",
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "vital_2",
+      "foto": false,
+      "titulo": [
+        14,
+        22
+      ],
+      "valor": [
+        2,
+        5
+      ],
+      "regla": "titulo: constante del tablero | valor: su valor",
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "vital_3",
+      "foto": false,
+      "titulo": [
+        12,
+        20
+      ],
+      "valor": [
+        2,
+        5
+      ],
+      "regla": "titulo: constante del tablero | valor: su valor",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "vital_4",
+      "foto": false,
+      "titulo": [
+        14,
+        22
+      ],
+      "valor": [
+        2,
+        5
+      ],
+      "regla": "titulo: constante del tablero — idealmente la que muestra el avance de la solución | valor: su valor",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "sumario_1",
+      "foto": false,
+      "chip": [
+        6,
+        12
+      ],
+      "titulo": [
+        42,
+        52
+      ],
+      "texto": [
+        53,
+        70
+      ],
+      "regla": "chip: municipio o sección | titulo: titular del sumario de cabecera | texto: una línea con el dato",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    },
+    {
+      "posicion": 10,
+      "zona": "sumario_2",
+      "foto": false,
+      "chip": [
+        3,
+        8
+      ],
+      "titulo": [
+        42,
+        54
+      ],
+      "texto": [
+        40,
+        52
+      ],
+      "regla": "chip: sección | titulo: titular del sumario | texto: una línea",
+      "categoria_documento": "deportes",
+      "papel_documento": "Deportes."
+    },
+    {
+      "posicion": 11,
+      "zona": "sumario_3",
+      "foto": false,
+      "chip": [
+        8,
+        14
+      ],
+      "titulo": [
+        40,
+        52
+      ],
+      "texto": [
+        40,
+        52
+      ],
+      "regla": "chip: sección | titulo: titular del sumario | texto: una línea",
+      "categoria_documento": "cultura",
+      "papel_documento": "Cultura, turismo, identidad, medioambiente o agenda regional."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.pulsodelvalle.com (de prod)",
+    "nombre_del_medio": "la gráfica nueva mantiene PULSO DEL VALLE, pero su bitácora aclara que antes se llamaba 'Pulso Cocha'. La página de producción ya usa Pulso del Valle, así que no hay discrepancia pendiente",
+    "sin_whatsapp_impreso": "mismo criterio que el resto de la red",
+    "sin_numeros_de_pagina": true,
+    "paleta": {
+      "azul_brillante": "#0F5BB3",
+      "azul_logo_mesa": "#1B6DAA",
+      "navy_oscuro": "#051B36",
+      "celeste": "#4FA8EF",
+      "celeste_claro": "#BFE0FA",
+      "nota": "identidad oficial de Grafica final (SPEC RENDER). El celeste es el azul de marca aclarado para que el trazo del ECG contraste sobre la foto y el navy"
+    },
+    "tipografia": "Barlow (display 800/900 — fuente oficial del kit, Barlow Black) + Inter (cuerpo), vía Google Fonts. Comparte fuente con Pulso del Beni; la diferencia está en el color y en el uso del ECG",
+    "logo": "LOGO.png oficial de Grafica final/COCHABAMBA/PULSO DEL VALLE/ (ECG azul + lockup PULSO/DEL VALLE, se lee sobre el masthead blanco)",
+    "firma_compartida_con_pulso_del_beni": "los kits de Pulso del Valle y Pulso del Beni definen la misma familia de firma (línea de vida ECG) — son los dos medios 'Pulso' de la red. No hay colisión porque en Pulso del Beni el ECG quedó FUERA del diseño final: su masthead centrado de El Universal no lo admitía y la firma sobrevive solo dentro del logo. Acá el ECG se usa en grande y a lo ancho. Si alguna vez se rediseña Pulso del Beni, revisar que no vuelva a entrar el ECG como divisor, o los dos se parecerán",
+    "ecg_es_svg_inline": "la línea ECG (QRS + blip con halo + ondas P y T) es SVG inline del template, no contenido asignable. El chip va montado en su arranque, a la izquierda, como etiqueta de monitor — así lo define el spec",
+    "concepto_monitor_en_el_contenido": "el riel SIGNOS VITALES no es decoración: la portada funciona como tablero del estado del valle y la nota principal es una constante que se movió. Las 4 constantes deben incluir al menos una que mida el AVANCE DE LA SOLUCIÓN, no solo el problema",
+    "contrapunto_estructural": "el slot 2 corre el foco de la coyuntura a la causa de fondo (de la sequía a la red que pierde el 42%). Sin él la portada explica el síntoma y no la enfermedad, que es justo lo contrario del concepto de monitor",
+    "cifra_en_celeste": "la cifra destacada dentro del titular es decoración del mockup — en runtime el titular va plano (mismo criterio que Sucre Click, Pando y Tarija)",
+    "footer_contenido": "monitor con flex:1 y overflow hidden; abajo, tira y zócalo con flex-shrink 0 — cierra exacta en 1123px (verificado)",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado (2026-08-02) ±7%",
+    "ajustador_ia": "reescribe cada texto al presupuesto [min,max] de su slot; fallback con párrafos del cuerpo"
+  },
+  "asignacion_automatica": "pos 1 = la de mayor impacto en la vida del valle (agua/transporte/universidad) con sus 4 signos; pos 2 = el contrapunto estructural; pos 3 = la segunda de infraestructura; pos 4 = la respuesta institucional; pos 5-8 = las constantes del tablero; pos 9-11 = sumario de cabecera; pos 12-15 = tira final; pos 16-17 = reserva",
+  "editor_ia": {
+    "identidad": "El pulso del valle cochabambino: agua, transporte, universidad y valle alto medidos como constantes, no como episodios. Analítico, 25-60, centro progresista.",
+    "tono": "Institucional, explicativo y constructivo — analítico y sereno: cada dato con su serie histórica, cada medida con su plazo; explica la causa estructural detrás de la urgencia del día",
+    "criterios_slots": {
+      "1": "agua, transporte metropolitano y universidad primero — es la agenda que define al medio",
+      "2": "el contrapunto estructural es obligatorio: la portada debe explicar la causa, no solo el síntoma",
+      "5": "entre las constantes tiene que haber al menos una que mida el avance de la solución",
+      "9": "el sumario recorre municipios distintos del de la nota principal"
+    },
+    "categorias_prioritarias": [
+      "infraestructura",
+      "agua",
+      "transporte",
+      "producción",
+      "municipios",
+      "economía",
+      "policial",
+      "sociedad",
+      "cultura/turismo",
+      "deportes"
+    ],
+    "modulo_propio": "Signos vitales del valle: agua, precios y servicios."
+  }
+}

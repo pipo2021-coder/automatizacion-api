@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Archivo:wght@600;700;800;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* A4 a 96dpi. Cierra exacto en 1123 o `overflow:hidden` corta en silencio. */
+.hoja {
+  width:794px; height:1123px; overflow:hidden;
+  background:#f7f5f2; color:#141414;
+  font-family:'PT Serif', Georgia, serif;
+  display:flex; flex-direction:column;
+  padding:12px 18px 0;
+}
+
+/* ---------- Cabecera ---------- */
+.fecha-linea {
+  display:flex; justify-content:space-between; align-items:baseline;
+  font-family:'Archivo', sans-serif; font-size:8.5px; font-weight:700;
+  letter-spacing:1.6px; text-transform:uppercase; color:#3a3a3a;
+  padding-bottom:5px; border-bottom:1px solid #141414;
+}
+.nameplate {
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  padding:8px 0 5px;
+}
+.nameplate img { height:60px; display:block; }
+.nombre {
+  font-family:'Playfair Display', serif; font-weight:900; font-size:60px;
+  line-height:0.9; letter-spacing:-1.6px;
+}
+.nombre .diario { color:#b01010; }
+.lema {
+  text-align:center; font-style:italic; font-size:10px; color:#5a5a5a; margin-top:2px;
+}
+.regla-doble { border-top:4px solid #141414; border-bottom:1px solid #141414; height:4px; margin-top:7px; }
+
+/* Franja de servicio compartida. El markup lo pone el partial; acá solo se le
+   da la identidad del medio. */
+.serv {
+  border-bottom:2px solid #141414; padding:0 !important;
+  font-family:'Archivo', sans-serif; font-weight:700;
+  letter-spacing:1px; text-transform:uppercase; color:#2a2a2a;
+}
+.serv b { color:#b01010; }
+.serv .serv-fuente { text-transform:none; letter-spacing:0; }
+
+/* ---------- Apertura a todo el ancho ---------- */
+.apertura { padding-top:9px; }
+.marca-seccion {
+  display:inline-block; background:#b01010; color:#fff;
+  font-family:'Archivo', sans-serif; font-size:8.5px; font-weight:900;
+  letter-spacing:2.4px; text-transform:uppercase; padding:3px 9px; margin-bottom:6px;
+}
+h1 {
+  font-family:'Playfair Display', serif; font-weight:900; font-size:53px;
+  line-height:0.93; letter-spacing:-1.4px; text-transform:uppercase;
+}
+.bajada-doble {
+  columns:2; column-gap:22px; column-rule:1px solid #c6c2ba;
+  font-size:12px; line-height:1.36; text-align:justify; color:#242424;
+  padding:8px 0 9px; margin-top:6px;
+  border-top:1px solid #c6c2ba; border-bottom:2px solid #141414;
+}
+
+.foto { border:1px solid #bdb9b1; background:#e6e3dc; object-fit:cover; display:block; width:100%; }
+/* La foto de apertura crece hasta llenar lo que el resto de la portada no usa,
+   con un piso para que nunca deje de ser la foto dominante. Si absorbiera el
+   sobrante el bloque de columnas —que es lo que hacía antes con `flex:1`— el
+   aire salía como una banda blanca justo encima de la franja de breves. El
+   contenedor existe aunque la nota no traiga imagen, para que el sobrante
+   tenga siempre dónde ir. */
+.foto-apertura { flex:1 1 180px; min-height:120px; overflow:hidden; display:flex; }
+.foto-apertura .foto { height:100%; border:none; }
+.epigrafe {
+  font-size:9px; line-height:1.28; color:#4a4a4a; font-style:italic;
+  padding:4px 0 8px; border-bottom:2px solid #141414;
+}
+
+/* ---------- Cuatro columnas ---------- */
+.cuatro {
+  flex:0 0 auto; display:grid; grid-template-columns:repeat(4, 1fr);
+  padding-top:9px; min-height:0;
+}
+.cuatro > div { padding:0 9px; display:flex; flex-direction:column; border-right:1px solid #c6c2ba; }
+.cuatro > div:first-child { padding-left:0; }
+.cuatro > div:last-child { padding-right:0; border-right:none; }
+
+.firma {
+  font-family:'Archivo', sans-serif; font-size:7.5px; font-weight:900;
+  letter-spacing:1.6px; text-transform:uppercase; color:#b01010; margin-bottom:3px;
+}
+h2 {
+  font-family:'Playfair Display', serif; font-weight:800; font-size:17px;
+  line-height:1.04; margin-bottom:4px;
+}
+.texto { font-size:10px; line-height:1.35; text-align:justify; color:#2c2c2c; }
+.cuatro .foto { height:64px; margin-bottom:5px; }
+
+/* ---------- Franja de breves ---------- */
+.breves-titulo {
+  font-family:'Archivo', sans-serif; font-size:9px; font-weight:900;
+  letter-spacing:3px; text-transform:uppercase; color:#fff; background:#141414;
+  padding:3px 9px; margin-top:8px;
+}
+.breves {
+  display:grid; grid-template-columns:repeat(4, 1fr);
+  border-top:1px solid #141414; padding-top:6px;
+}
+.breves > div { padding:0 9px; border-right:1px solid #c6c2ba; }
+.breves > div:first-child { padding-left:0; }
+.breves > div:last-child { padding-right:0; border-right:none; }
+.breves h3 {
+  font-family:'Playfair Display', serif; font-weight:700; font-size:12.5px;
+  line-height:1.07; margin-bottom:3px;
+}
+.breves p { font-size:9px; line-height:1.3; color:#3a3a3a; }
+
+/* ---------- Pie ---------- */
+.pie {
+  display:flex; justify-content:space-between; align-items:center;
+  background:#141414; color:#e8e4de; margin:8px -18px 0; padding:7px 18px;
+  font-family:'Archivo', sans-serif; font-size:8.5px; font-weight:700;
+  letter-spacing:1.4px; text-transform:uppercase;
+}
+.pie img { height:24px; display:block; }
+.pie .ident { text-transform:none; letter-spacing:0.4px; font-weight:600; }
+</style>
+{{> servicio-css}}
+</head>
+<body>
+<div class="hoja">
+
+  <div class="fecha-linea">
+    <span>{{#if ciudad}}{{ciudad}} · {{/if}}Bolivia</span>
+    <span>{{fecha_larga}}</span>
+    <span>Edición digital diaria</span>
+  </div>
+
+  <div class="nameplate">
+    <img src="{{logo_data_uri}}" alt="">
+    <span class="nombre">EL INCEN<span class="diario">DIARIO</span></span>
+  </div>
+  <div class="lema">Lo que arde en la agenda del día</div>
+  <div class="regla-doble"></div>
+
+  {{> servicio}}
+
+  <div class="apertura">
+    <span class="marca-seccion">{{s1.categoria}}</span>
+    <h1>{{s1.titulo}}</h1>
+    <div class="bajada-doble">{{s1.bajada}}</div>
+  </div>
+
+  <div class="foto-apertura">{{#if s1.imagen_data_uri}}<img class="foto" src="{{s1.imagen_data_uri}}">{{/if}}</div>
+  <div class="epigrafe">{{s1.epigrafe}}</div>
+
+  <div class="cuatro">
+    <div>
+      {{#if s2.imagen_data_uri}}<img class="foto" src="{{s2.imagen_data_uri}}">{{/if}}
+      <div class="firma">{{s2.categoria}}</div>
+      <h2>{{s2.titulo}}</h2>
+      <p class="texto">{{s2.texto}}</p>
+    </div>
+    <div>
+      {{#if s3.imagen_data_uri}}<img class="foto" src="{{s3.imagen_data_uri}}">{{/if}}
+      <div class="firma">{{s3.categoria}}</div>
+      <h2>{{s3.titulo}}</h2>
+      <p class="texto">{{s3.texto}}</p>
+    </div>
+    <div>
+      {{#if s4.imagen_data_uri}}<img class="foto" src="{{s4.imagen_data_uri}}">{{/if}}
+      <div class="firma">{{s4.categoria}}</div>
+      <h2>{{s4.titulo}}</h2>
+      <p class="texto">{{s4.texto}}</p>
+    </div>
+    <div>
+      {{#if s5.imagen_data_uri}}<img class="foto" src="{{s5.imagen_data_uri}}">{{/if}}
+      <div class="firma">{{s5.categoria}}</div>
+      <h2>{{s5.titulo}}</h2>
+      <p class="texto">{{s5.texto}}</p>
+    </div>
+  </div>
+
+  <div class="breves-titulo">En breve</div>
+  <div class="breves">
+    <div>
+      <h3>{{s6.titulo}}</h3>
+      <p>{{s6.texto}}</p>
+    </div>
+    <div>
+      <h3>{{s7.titulo}}</h3>
+      <p>{{s7.texto}}</p>
+    </div>
+    <div>
+      <h3>{{s8.titulo}}</h3>
+      <p>{{s8.texto}}</p>
+    </div>
+    <div>
+      <h3>{{s9.titulo}}</h3>
+      <p>{{s9.texto}}</p>
+    </div>
+  </div>
+
+  <div class="pie">
+    <img src="{{logo_blanco_data_uri}}" alt="{{nombre_pagina}}">
+    {{> identidad}}
+  </div>
+
+</div>
+</body>
+</html>

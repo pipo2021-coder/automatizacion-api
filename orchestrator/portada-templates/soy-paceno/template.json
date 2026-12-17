@@ -1,0 +1,217 @@
+{
+  "slug": "soy-paceno",
+  "titulo": "Soy Paceño",
+  "descripcion": "Brief editorial del usuario (2026-08-06): portada premium, urbana y paceña, en rojo, negro y blanco, con lema \"El medio de la calle paceña\". Barra de secciones, franja de servicio, principal con foto impactante, 4 modulos secundarios con foto y 4 breves, pie con datos y redes.",
+  "fuente_mockup": "brief del usuario, 2026-08-06",
+  "total_slots": 11,
+  "zonas": [
+    "principal",
+    "secundaria_1",
+    "secundaria_2",
+    "secundaria_3",
+    "secundaria_4",
+    "breve_1",
+    "breve_2",
+    "breve_3",
+    "breve_4",
+    "breve_5",
+    "breve_6",
+    "breve_7",
+    "breve_8"
+  ],
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "principal",
+      "foto": true,
+      "titulo": [
+        55,
+        90
+      ],
+      "bajada": [
+        110,
+        170
+      ],
+      "regla": "titulo: EL titular del dia, contundente y en mayusculas | bajada: quienes advierten que y por que importa",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "secundaria_1",
+      "foto": true,
+      "titulo": [
+        38,
+        58
+      ],
+      "texto": [
+        60,
+        95
+      ],
+      "regla": "titulo: una de las cuatro notas fuertes del dia | texto: el hecho en una o dos frases",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "secundaria_2",
+      "foto": true,
+      "titulo": [
+        38,
+        58
+      ],
+      "texto": [
+        60,
+        95
+      ],
+      "regla": "titulo: una de las cuatro notas fuertes del dia | texto: el hecho en una o dos frases",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "secundaria_3",
+      "foto": true,
+      "titulo": [
+        38,
+        58
+      ],
+      "texto": [
+        60,
+        95
+      ],
+      "regla": "titulo: una de las cuatro notas fuertes del dia | texto: el hecho en una o dos frases",
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "secundaria_4",
+      "foto": true,
+      "titulo": [
+        38,
+        58
+      ],
+      "texto": [
+        60,
+        95
+      ],
+      "regla": "titulo: una de las cuatro notas fuertes del dia | texto: el hecho en una o dos frases",
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "breve_1",
+      "foto": false,
+      "titulo": [
+        40,
+        62
+      ],
+      "regla": "titulo: breve de una sola linea, sin bajada",
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "breve_2",
+      "foto": false,
+      "titulo": [
+        40,
+        62
+      ],
+      "regla": "titulo: breve de una sola linea, sin bajada",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "breve_3",
+      "foto": false,
+      "titulo": [
+        40,
+        62
+      ],
+      "regla": "titulo: breve de una sola linea, sin bajada",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "breve_4",
+      "foto": false,
+      "titulo": [
+        40,
+        62
+      ],
+      "regla": "titulo: breve de una sola linea, sin bajada",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    },
+    {
+      "posicion": 10,
+      "zona": "breve_5",
+      "foto": false,
+      "titulo": [
+        40,
+        62
+      ],
+      "regla": "titulo: breve de una sola linea, sin bajada",
+      "categoria_documento": "deportes",
+      "papel_documento": "Deportes."
+    },
+    {
+      "posicion": 11,
+      "zona": "breve_6",
+      "foto": false,
+      "titulo": [
+        40,
+        62
+      ],
+      "regla": "titulo: breve de una sola linea, sin bajada",
+      "categoria_documento": "cultura",
+      "papel_documento": "Cultura, turismo, identidad, medioambiente o agenda regional."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.soypaceno.com (de prod)",
+    "sin_whatsapp_impreso": true,
+    "sin_numeros_de_pagina": true,
+    "sin_infografias": true,
+    "sin_logo": "el logo del medio es 100% tipográfico (sin isotipo) — desde 2026-07-31 el masthead usa el logo oficial (assets/soy-paceno-logo.png, de Grafica final) en vez del wordmark recreado en HTML",
+    "sin_dolar_paralelo": "decisión del usuario",
+    "paleta": {
+      "primario": "#207F36",
+      "tinta": "#931D1D",
+      "negro": "#16150F"
+    },
+    "tipografia": "Poppins (display y texto, según manual ARQUETIPOS)",
+    "simetria_cierre": "grid-auto-rows 1fr — las 4 tarjetas SIEMPRE de igual altura, fotos con height 100% + object-fit cover",
+    "joya_flex": "el recuadro verde se estira estructuralmente al fondo de su sección (flex:1)",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado v3 (2026-07-31) ±7% — Chromium 794px, cierre exacto en 1123px",
+    "orden": "La noticia 1 siempre manda; el resto se acomoda segun el tema dominante del dia. Cada espacio tiene un tema asignado por el equipo.",
+    "franja_servicio": "Tipo de cambio, clima e indice UV van en una franja fija que no ocupa ninguno de los 10 espacios de noticia."
+  },
+  "editor_ia": {
+    "identidad": "El medio de la calle paceña. Te lo cuenta como te lo contaría un vecino que sabe. Público 18-45, popular, casi todo en teléfono.",
+    "tono": "Ciudadano, directo, crítico y paceño — vecinal y amigable; voseo suave ('revisá', 'podés'); consejos prácticos al cierre de las notas de servicio; sin solemnidad",
+    "criterios_slots": {
+      "1": "la noticia que más afecta al paceño común (tragedia/transporte/bolsillo)",
+      "2": "LA JOYA PACEÑA: cultura/patrimonio/historia de La Paz — SIEMPRE en tono de recomendación vecinal",
+      "6": "LA CIUDAD SE MUEVE: fusionar 2-3 notas de transporte/obras/servicios en un titular + bloques por subtema"
+    },
+    "categorias_prioritarias": [
+      "ciudad",
+      "política",
+      "economía",
+      "transporte",
+      "seguridad",
+      "sociedad",
+      "farándula/viral",
+      "deportes",
+      "cultura",
+      "turismo"
+    ],
+    "modulo_propio": "Servicio paceño: tráfico, clima, agenda, teleférico y actividades de La Paz."
+  }
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:794px; }
+  body { font-family:'Source Sans 3', Arial, sans-serif; color:#16150F; background:#fff; }
+  .hoja { width:794px; height:1123px; padding:8px 16px 0; display:flex; flex-direction:column; overflow:hidden; }
+  /* Masthead centrado con filetes */
+  header { text-align:center; border-bottom:2px solid #115325; padding-bottom:0; }
+  header img { height:128px; width:auto; margin:2px 0 4px; }
+  .datos { display:flex; justify-content:space-between; align-items:center; border-top:1px solid #115325; padding:3px 0; font-size:9.5px; color:#333; }
+  .datos .chip { background:#115325; color:#fff; font-family:'Archivo'; font-weight:700; font-size:10px; letter-spacing:2px; padding:2px 14px; }
+  .datos b { color:#115325; }
+  /* Fila de teasers: 4 cajas */
+  .cierre { display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:7px 0; border-top:2px solid #115325; }
+  .cierre small { font-size:8px; font-weight:800; letter-spacing:1.4px; color:#115325; text-transform:uppercase; }
+  .cierre h4 { font-size:13px; line-height:1.1; font-weight:800; margin-top:2px; }
+  .cierre p { font-size:9px; line-height:1.28; color:#3c4a3f; margin-top:2px; }
+  .teasers { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:10px; padding:8px 0; border-bottom:3px solid #115325; }
+  .tz { border-top:3px solid #D9A441; padding-top:4px; }
+  .tz small { font-family:'Archivo'; font-size:8px; font-weight:800; color:#115325; letter-spacing:1.5px; text-transform:uppercase; }
+  .tz h4 { font-family:'Archivo'; font-size:14px; line-height:1.05; font-weight:800; margin:2px 0 3px; }
+  .tz p { font-size:9.5px; line-height:1.25; color:#333; }
+  .tz.grande { display:grid; grid-template-columns:1fr 108px; gap:8px; }
+  .tz.grande img { width:100%; height:100%; object-fit:cover; }
+  .tz.dolar { background:#0A2E15; border-top:3px solid #D9A441; padding:6px 10px; text-align:center; color:#fff; }
+  .tz.dolar small { color:#D9A441; }
+  .tz.dolar .cifra { font-family:'Archivo'; font-size:27px; font-weight:900; color:#fff; line-height:1.15; margin-top:2px; }
+  .tz.dolar .filadolar { display:flex; justify-content:space-around; font-size:9.5px; color:#cfe3d5; border-top:1px solid #1d5a33; margin-top:5px; padding-top:4px; }
+  .tz.dolar .filadolar b { color:#D9A441; }
+  /* Principal */
+  .kickline { padding:7px 0 0; }
+  .kickline .k { font-family:'Archivo'; color:#B0261C; font-size:15px; font-weight:900; letter-spacing:0.5px; text-transform:uppercase; }
+  .kickline .sub { font-size:12px; color:#333; font-weight:600; margin-left:6px; text-transform:uppercase; letter-spacing:0.5px; }
+  h1 { font-family:'Archivo'; font-size:47px; line-height:1.0; font-weight:900; letter-spacing:-1.5px; margin-top:4px; }
+  .decks { display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:0 16px; margin-top:8px; padding-bottom:8px; border-bottom:2px solid #115325; max-height:196px; overflow:hidden; }
+  .decks .lead { font-size:13.5px; line-height:1.3; }
+  .decks .lead b { color:#B0261C; font-weight:700; }
+  .decks .colchica { font-size:10px; line-height:1.28; text-align:justify; border-left:1px solid #ccc; padding-left:10px; }
+  .decks .colchica b { font-family:'Archivo'; font-size:9px; color:#115325; letter-spacing:1px; }
+  /* Foto gigante */
+  .fotogigante { position:relative; flex:1; min-height:250px; margin-top:8px; overflow:hidden; }
+  .fotogigante img.principal { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .fotogigante .credito { position:absolute; top:4px; right:6px; font-size:8px; color:#fff; text-shadow:0 1px 2px #000; }
+  .cajablanca { position:absolute; left:0; top:12px; background:rgba(255,255,255,.96); padding:8px 14px 9px; max-width:46%; max-height:64%; overflow:hidden; }
+  .cajablanca .barra { font-family:'Archivo'; background:#D9A441; color:#16150F; display:inline-block; font-size:15px; font-weight:900; letter-spacing:1px; padding:2px 8px; }
+  .cajablanca h2 { font-family:'Archivo'; font-size:24px; line-height:0.98; font-weight:900; margin-top:3px; color:#115325; }
+  .cajablanca p { font-size:10.5px; line-height:1.3; margin-top:5px; }
+  .cajablanca p b { color:#B0261C; }
+  /* Franja inferior de 2 datos sobre la foto */
+  .datofoto { position:absolute; right:0; bottom:34px; background:rgba(10,46,21,.94); color:#fff; padding:8px 14px; max-width:56%; }
+  .datofoto small { font-family:'Archivo'; color:#D9A441; font-size:9px; font-weight:800; letter-spacing:1.5px; }
+  .datofoto h3 { font-family:'Archivo'; font-size:16px; line-height:1.05; font-weight:800; }
+  /* Zócalo verde de redes */
+  .redes { background:#115325; color:#fff; margin:8px -16px 0; padding:7px 20px; display:flex; justify-content:space-between; align-items:center; font-size:10px; font-weight:600; }
+  .redes b { color:#D9A441; }
+  .redes .item::before { content:"● "; color:#D9A441; font-size:7px; vertical-align:2px; }
+</style>
+{{> servicio-css}}
+</head>
+<body>
+<div class="hoja">
+  <header>
+    <img src="{{logo_data_uri}}" alt="{{nombre_pagina}}">
+    <div class="datos">
+      <span><b>{{fecha_larga}}</b></span>
+      <span class="chip">EL NOTICIERO DEL ORIENTE</span>
+      <span>Santa Cruz — Bolivia · {{url}}{{#if redes}} · {{redes}}{{/if}}</span>
+    </div>
+  </header>
+
+  <div class="teasers">
+    <div class="tz grande">
+      <div>
+        <small>{{s4.categoria}}</small>
+        <h4>{{s4.titulo}}</h4>
+        <p>{{s4.desc}}</p>
+      </div>
+      <img src="{{s4.imagen_data_uri}}" alt="">
+    </div>
+    <div class="tz">
+      <small>{{s5.categoria}}</small>
+      <h4>{{s5.titulo}}</h4>
+      <p>{{s5.desc}}</p>
+    </div>
+    <div class="tz">
+      <small>{{s6.categoria}}</small>
+      <h4>{{s6.titulo}}</h4>
+      <p>{{s6.desc}}</p>
+    </div>
+    <div class="tz">
+      <small>{{s7.categoria}}</small>
+      <h4>{{s7.titulo}}</h4>
+      <p>{{s7.desc}}</p>
+    </div>
+  </div>
+
+  <div class="kickline">
+    <span class="k">{{s1.kicker}}</span>
+    <span class="sub">{{s1.subtitulo}}</span>
+  </div>
+  <h1>{{s1.titulo}}</h1>
+
+  <div class="decks">
+    <div class="lead">{{s1.bajada_lead}}</div>
+    <div class="colchica">{{s1.bajada_col2}}</div>
+    <div class="colchica">{{s1.bajada_col3}}</div>
+  </div>
+
+  <div class="fotogigante">
+    <img class="principal" src="{{s2.imagen_data_uri}}" alt="">
+    <div class="credito">{{s2.credito}}</div>
+    <div class="cajablanca">
+      <span class="barra">{{s2.barra}}</span>
+      <h2>{{s2.titulo}}</h2>
+      <p>{{s2.parrafo}}</p>
+    </div>
+    <div class="datofoto">
+      <small>{{s3.chip}}</small>
+      <h3>{{s3.titulo}}</h3>
+      <p style="font-size:10px; color:#cfe3d5; margin-top:3px;">{{s3.linea}}</p>
+    </div>
+  </div>
+
+  <div class="cierre">
+    <article><small>{{s8.categoria}}</small><h4>{{s8.titulo}}</h4><p>{{s8.desc}}</p></article>
+    <article><small>{{s9.categoria}}</small><h4>{{s9.titulo}}</h4><p>{{s9.desc}}</p></article>
+  </div>
+
+  {{> servicio}}
+  <div class="redes">
+    <span class="item"><b>{{url}}</b></span>
+    <span class="item">Facebook <b>{{nombre_pagina}}</b></span>
+    <span class="item">Instagram <b>@orientenoticias</b></span>
+    <span class="item">TikTok <b>@orientenoticias</b></span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:794px; }
+  body { font-family:'Inter', Arial, sans-serif; color:#0c1826; background:#fff; }
+  .hoja { width:794px; height:1123px; display:flex; flex-direction:column; overflow:hidden; }
+  /* Masthead */
+  header { padding:10px 18px 7px; display:grid; grid-template-columns:154px 1fr 154px; gap:12px; align-items:center; flex-shrink:0; }
+  header .izq, header .der { font-size:8px; line-height:1.45; color:#4a6076; font-weight:600; }
+  header .der { text-align:right; }
+  header .der b { display:block; font-family:'Barlow'; font-size:10px; font-weight:800; color:#0F5BB3; }
+  header .logo { text-align:center; }
+  header .logo img { height:48px; width:auto; }
+  .franja-ed { display:flex; justify-content:space-between; padding:3px 18px; font-size:8px; font-weight:700; color:#4a6076; border-top:1px solid #c6d6e4; border-bottom:3px solid #0F5BB3; flex-shrink:0; }
+  .franja-ed b { color:#0F5BB3; }
+  /* Sumario */
+  .sumario { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; padding:7px 18px 0; flex-shrink:0; }
+  .sum { border-left:3px solid #4FA8EF; padding-left:9px; }
+  .sum small { display:block; font-family:'Barlow'; font-size:7.5px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#0F5BB3; }
+  .sum h4 { font-family:'Barlow'; font-size:12px; line-height:1.1; font-weight:800; margin-top:1px; }
+  .sum p { font-size:8px; line-height:1.25; color:#4a6076; margin-top:2px; }
+  /* Panel monitor: ECG cruzando sobre la zona del titular (firma del kit) */
+  .monitor { position:relative; margin:9px 18px 0; flex:1; min-height:0; overflow:hidden; }
+  .monitor > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .monitor .velo { position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,27,54,.25) 0%, rgba(5,27,54,.15) 34%, rgba(5,27,54,.9) 62%, #051B36 100%); }
+  .monitor .credito { position:absolute; top:9px; right:11px; font-size:8px; color:#fff; text-shadow:0 1px 2px #000; z-index:4; }
+  .monitor .ecg { position:absolute; left:0; right:0; bottom:186px; height:44px; z-index:3; }
+  .monitor .chip { position:absolute; left:12px; bottom:224px; background:#0F5BB3; color:#fff; padding:2px 12px; font-family:'Barlow'; font-size:9px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; z-index:5; }
+  .monitor .cont { position:absolute; left:14px; right:14px; bottom:12px; color:#fff; z-index:4; }
+  .monitor h1 { font-family:'Barlow'; font-size:40px; line-height:0.98; font-weight:900; letter-spacing:-1px; }
+  .monitor h1 em { font-style:normal; color:#4FA8EF; }
+  .monitor .bajada { font-size:10px; line-height:1.36; margin-top:6px; color:#cfe2f4; max-width:88%; }
+  .monitor .bajada b { color:#BFE0FA; }
+  .monitor .signos { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:8px; border-top:1px solid rgba(255,255,255,.4); padding-top:6px; }
+  .monitor .signos div { font-size:7.5px; line-height:1.22; color:#a9c4dc; }
+  .monitor .signos b { display:block; font-family:'Barlow'; font-size:14px; font-weight:900; color:#4FA8EF; }
+  /* Zona baja: 2 notas + riel */
+  .abajo { display:grid; grid-template-columns:1fr 1fr 216px; gap:0 12px; padding:9px 18px 0; margin-top:9px; border-top:3px solid #051B36; flex-shrink:0; }
+  .nota { border-right:1px solid #c6d6e4; padding-right:12px; }
+  .nota small { display:block; font-family:'Barlow'; font-size:7.5px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#0F5BB3; }
+  .nota h3 { font-family:'Barlow'; font-size:19px; line-height:1.02; font-weight:900; margin-top:2px; }
+  .nota img { width:100%; height:58px; object-fit:cover; display:block; margin-top:5px; }
+  .nota p { font-size:8.5px; line-height:1.36; color:#33475c; margin-top:4px; text-align:justify; }
+  .nota p b { color:#0F5BB3; }
+  .riel { min-height:0; overflow:hidden; }
+  .riel h4 { font-family:'Barlow'; font-size:10px; font-weight:900; letter-spacing:1.8px; color:#051B36; border-bottom:3px solid #4FA8EF; padding-bottom:3px; }
+  .riel ul { list-style:none; margin-top:5px; }
+  .riel li { display:grid; grid-template-columns:1fr 40px; gap:7px; font-size:8.5px; line-height:1.22; padding:4.5px 0; border-bottom:1px solid #dbe6f0; font-weight:600; align-items:center; }
+  .riel li:last-child { border-bottom:none; }
+  .riel li b { font-family:'Barlow'; font-size:10px; font-weight:900; color:#0F5BB3; text-align:right; }
+  .riel .nota-riel { border-top:2px solid #051B36; margin-top:7px; padding-top:6px; }
+  .riel .nota-riel small { display:block; font-family:'Barlow'; font-size:7.5px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#0F5BB3; }
+  .riel .nota-riel h3 { font-family:'Barlow'; font-size:13px; line-height:1.08; font-weight:900; margin-top:2px; }
+  .riel .nota-riel p { font-size:8.5px; line-height:1.32; color:#33475c; margin-top:3px; text-align:justify; }
+  /* Tira final */
+  .tira { display:grid; grid-template-columns:repeat(4,1fr); gap:11px; padding:8px 18px 0; margin-top:8px; border-top:2px solid #4FA8EF; flex-shrink:0; }
+  .mini small { display:block; font-family:'Barlow'; font-size:7.5px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:#0F5BB3; }
+  .mini h5 { font-family:'Barlow'; font-size:11px; line-height:1.1; font-weight:800; margin-top:1px; }
+  .mini p { font-size:8px; line-height:1.26; color:#4a6076; margin-top:2px; }
+  .zocalo { background:#051B36; color:#fff; margin-top:8px; padding:5px 18px; display:flex; justify-content:space-between; align-items:center; font-size:9px; font-weight:600; flex-shrink:0; }
+  .zocalo b { font-family:'Barlow'; font-weight:900; letter-spacing:0.5px; }
+  .zocalo i { display:inline-block; width:18px; height:2px; background:#4FA8EF; margin:0 8px; vertical-align:3px; }
+</style>
+{{> servicio-css}}
+</head>
+<body>
+<div class="hoja">
+  <header>
+    <div class="izq">Edición digital · Año 4<br>Circulación nacional</div>
+    <div class="logo"><img src="{{logo_data_uri}}" alt="{{nombre_pagina}}"></div>
+    <div class="der"><b>{{fecha_larga}}</b>Cochabamba — Bolivia<br>{{url}}{{#if redes}} · {{redes}}{{/if}}</div>
+  </header>
+  <div class="franja-ed">
+    <span>Cercado · Quillacollo · Sacaba · Punata · Chapare</span>
+    <span><b>Hoy:</b> Agua · Transporte · Universidad · Valle Alto</span>
+  </div>
+
+  <div class="sumario">
+    <div class="sum"><small>{{s9.chip}}</small><h4>{{s9.titulo}}</h4><p>{{s9.texto}}</p></div>
+    <div class="sum"><small>{{s10.chip}}</small><h4>{{s10.titulo}}</h4><p>{{s10.texto}}</p></div>
+    <div class="sum"><small>{{s11.chip}}</small><h4>{{s11.titulo}}</h4><p>{{s11.texto}}</p></div>
+  </div>
+
+  <div class="monitor">
+    <img src="{{s1.imagen_data_uri}}" alt="">
+    <div class="velo"></div>
+    <div class="credito">{{s1.credito}}</div>
+    <span class="chip">{{s1.chip}}</span>
+    <svg class="ecg" viewBox="0 0 758 44" preserveAspectRatio="none">
+      <path d="M0,28 L96,28 L112,22 L128,28 L206,28 L222,34 L238,28 L300,28 L316,6 L330,42 L344,14 L358,28 L470,28 L486,21 L502,28 L560,28 L576,33 L592,28 L668,28 L684,24 L700,28 L758,28"
+            fill="none" stroke="#4FA8EF" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="330" cy="42" r="9" fill="#4FA8EF" opacity="0.25"/>
+      <circle cx="330" cy="42" r="4" fill="#BFE0FA"/>
+    </svg>
+    <div class="cont">
+      <h1>{{s1.titulo}}</h1>
+      <div class="bajada">{{{s1.bajada}}}</div>
+      <div class="signos">
+        <div><b>{{s1.signo1_cifra}}</b>{{s1.signo1_texto}}</div>
+        <div><b>{{s1.signo2_cifra}}</b>{{s1.signo2_texto}}</div>
+        <div><b>{{s1.signo3_cifra}}</b>{{s1.signo3_texto}}</div>
+        <div><b>{{s1.signo4_cifra}}</b>{{s1.signo4_texto}}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="abajo">
+    <div class="nota">
+      <small>{{s2.chip}}</small>
+      <h3>{{s2.titulo}}</h3>
+      <img src="{{s2.imagen_data_uri}}" alt="">
+      <p>{{{s2.texto}}}</p>
+    </div>
+    <div class="nota">
+      <small>{{s3.chip}}</small>
+      <h3>{{s3.titulo}}</h3>
+      <img src="{{s3.imagen_data_uri}}" alt="">
+      <p>{{{s3.texto}}}</p>
+    </div>
+    <aside class="riel">
+      <h4>SIGNOS VITALES DEL VALLE</h4>
+      <ul>
+        <li><span>{{s5.titulo}}</span><b>{{s5.valor}}</b></li>
+        <li><span>{{s6.titulo}}</span><b>{{s6.valor}}</b></li>
+        <li><span>{{s7.titulo}}</span><b>{{s7.valor}}</b></li>
+        <li><span>{{s8.titulo}}</span><b>{{s8.valor}}</b></li>
+      </ul>
+      <div class="nota-riel">
+        <small>{{s4.chip}}</small>
+        <h3>{{s4.titulo}}</h3>
+        <p>{{s4.texto}}</p>
+      </div>
+    </aside>
+  </div>
+
+
+  {{> servicio}}
+
+
+  <div class="zocalo">
+    <span><b>{{nombre_pagina}}</b><i></i>PORTADA DEL DÍA</span>
+    <span>{{url}}</span>
+  </div>
+</div>
+</body>
+</html>

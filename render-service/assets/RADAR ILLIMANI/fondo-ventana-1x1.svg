@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<title>RADAR ILLIMANI · FONDO VENTANA 1X1</title>
+<path d="M 0 0 H 1080 V 1920 H 0 Z M 0 521 H 1080 V 1601 H 0 Z" fill="#001937" fill-rule="evenodd"/>
+<rect x="-1.75" y="519.25" width="1083.5" height="1083.5" fill="none" stroke="#41A1D1" stroke-width="3.5" opacity="0.55"/>
+<path d="M 960 521 A 120 120 0 0 1 1080 401" fill="none" stroke="#41A1D1" stroke-width="3.5" opacity="0.5"/>
+<path d="M 860 521 A 220 220 0 0 1 1080 301" fill="none" stroke="#41A1D1" stroke-width="3.5" opacity="0.4"/>
+<path d="M 760 521 A 320 320 0 0 1 1080 201" fill="none" stroke="#41A1D1" stroke-width="3.5" opacity="0.3"/>
+<path d="M 660 521 A 420 420 0 0 1 1080 101" fill="none" stroke="#41A1D1" stroke-width="3.5" opacity="0.22"/>
+<circle cx="900" cy="395" r="9" fill="#41A1D1"/><circle cx="900" cy="395" r="16" fill="none" stroke="#41A1D1" stroke-width="2" opacity="0.5"/>
+</svg>

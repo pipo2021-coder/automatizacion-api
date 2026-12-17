@@ -1,0 +1,226 @@
+{
+  "slug": "cocha-trending",
+  "titulo": "Cocha Trending",
+  "descripcion": "Portal juvenil sobre estructura El Periódico moderno (referencia del usuario) — masthead blanco con teaser de cabecera, titular gigante con bajada a 2 columnas (SIN infografía: no es generable automáticamente), foto grande con banda blanca, sidebar de tarjetas entintadas, banner violeta. Aprobado por el usuario el 2026-07-30 (v5).",
+  "fuente_mockup": "docs/mockups/portadas/cocha-trending.html",
+  "total_slots": 9,
+  "zonas": {
+    "principal": "kicker con barra verde + titular Space Grotesk gigante + bajada a 2 columnas anchas (los textos llenan el ancho — sin gráfica)",
+    "foto_grande": "foto de la nota más visual/positiva con banda blanca de título centrada + bajada oscura superpuesta + pie de foto flotante; contenida con overflow hidden (nunca pisa el banner)",
+    "banner": "banner violeta a sangre con chip verde + titular blanco con cifra en verde"
+  },
+  "slots": [
+    {
+      "posicion": 1,
+      "zona": "principal",
+      "foto": false,
+      "titulo": [
+        59,
+        70
+      ],
+      "kicker": [
+        50,
+        65
+      ],
+      "decks": {
+        "cantidad": 2,
+        "chars": [
+          315,
+          362
+        ]
+      },
+      "regla": "la más identitaria cochabambina del día (deportes/tendencia gana a política dura — perfil juvenil del medio)",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Línea del día: noticia principal de impacto, definida manualmente."
+    },
+    {
+      "posicion": 2,
+      "zona": "foto_grande",
+      "foto": true,
+      "titulo_banda": [
+        18,
+        28
+      ],
+      "bajada": [
+        148,
+        171
+      ],
+      "caption": [
+        60,
+        78
+      ],
+      "regla": "la mejor foto de calle/comunidad (tono positivo si hay — 'buena onda' es marca de la casa)",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Segundo ángulo de la línea del día: repercusión, dato, denuncia, respuesta o efecto regional."
+    },
+    {
+      "posicion": 3,
+      "zona": "tarjeta_1",
+      "foto": true,
+      "chip": [
+        8,
+        9
+      ],
+      "titulo": [
+        23,
+        27
+      ],
+      "desc": [
+        67,
+        79
+      ],
+      "regla": "el cruce/declaración del día (chips 'EL CRUCE DEL DÍA')",
+      "categoria_documento": "linea_del_dia",
+      "papel_documento": "Tercer ángulo de la línea del día: contraparte, seguimiento, explicación o caso humano."
+    },
+    {
+      "posicion": 4,
+      "zona": "tarjeta_2",
+      "foto": false,
+      "chip": [
+        8,
+        9
+      ],
+      "titulo": [
+        25,
+        29
+      ],
+      "desc": [
+        221,
+        260
+      ],
+      "categoria_documento": "ciudad",
+      "papel_documento": "Ciudad o región: noticia propia del territorio del medio."
+    },
+    {
+      "posicion": 5,
+      "zona": "tarjeta_3",
+      "foto": false,
+      "chip": [
+        8,
+        9
+      ],
+      "titulo": [
+        26,
+        30
+      ],
+      "desc": [
+        230,
+        271
+      ],
+      "categoria_documento": "politica",
+      "papel_documento": "Política o gestión pública."
+    },
+    {
+      "posicion": 6,
+      "zona": "tarjeta_4",
+      "foto": false,
+      "chip": [
+        4,
+        15
+      ],
+      "titulo": [
+        32,
+        41
+      ],
+      "desc": [
+        191,
+        222
+      ],
+      "categoria_documento": "economia",
+      "papel_documento": "Economía y bolsillo: precios, empleo, producción o servicios. El módulo del dólar va aparte."
+    },
+    {
+      "posicion": 7,
+      "zona": "teaser_cabecera",
+      "foto": true,
+      "titulo": [
+        56,
+        68
+      ],
+      "regla": "categoría blanda (mundo/espectáculos/deporte internacional)",
+      "categoria_documento": "policial",
+      "papel_documento": "Policial o seguridad: delitos, operativos, accidentes, cárceles, denuncias o justicia."
+    },
+    {
+      "posicion": 8,
+      "zona": "banner",
+      "foto": false,
+      "chip": [
+        8,
+        16
+      ],
+      "titulo": [
+        61,
+        72
+      ],
+      "regla": "dato duro con cifra (la cifra se resalta en verde)",
+      "categoria_documento": "sociedad",
+      "papel_documento": "Sociedad y servicio: salud, educación, transporte, trámites o comunidad."
+    },
+    {
+      "posicion": 9,
+      "zona": "tarjeta_5",
+      "foto": false,
+      "chip": [
+        8,
+        9
+      ],
+      "titulo": [
+        26,
+        30
+      ],
+      "desc": [
+        230,
+        271
+      ],
+      "regla": "quinta tarjeta del riel: la nota que cierra la agenda del día",
+      "categoria_documento": "farandula",
+      "papel_documento": "Farándula, chisme, entretenimiento o tema viral, siempre verificado."
+    }
+  ],
+  "reglas_globales": {
+    "url": "www.cochatrending.net (de prod)",
+    "sin_whatsapp_impreso": "decisión del usuario 2026-07-30",
+    "sin_numeros_de_pagina": true,
+    "sin_infografias": "decisión del usuario 2026-07-30: las gráficas no son generables automáticamente — solo texto/foto",
+    "fecha": "en la cabecera, derecha",
+    "paleta": {
+      "primario": "#5C2D95",
+      "tinta": "#2E1651",
+      "acento": "#00D68F",
+      "tinte_violeta": "#efe9f8",
+      "tinte_verde": "#e4f9f0"
+    },
+    "tipografia": "Space Grotesk (display) + Inter (texto), según manual ARQUETIPOS",
+    "logo": "icono del kit + wordmark tipográfico COCHA/TRENDING (el color.svg del kit es solo isotipo)",
+    "footer_contenido": "cuerpo con overflow hidden y banner/zócalo con flex-shrink 0 — verificado: cuerpo 997px, banner 1005px, zócalo cierra en 1123px",
+    "calibracion": "presupuestos medidos sobre el mockup aprobado v5 (2026-07-30) ±7% — Range.getBoundingClientRect en Chromium 794px",
+    "ajustador_ia": "reescribe cada texto al presupuesto [min,max] de su slot; fallback con párrafos del cuerpo; justify como red final"
+  },
+  "asignacion_automatica": "pos 1 = la más cochabambina identitaria (deportes/tendencia primero); pos 2 = mejor foto comunitaria; pos 3 = nota con cita/cruce; 4-6 = ranking descendente; pos 7 = blanda internacional; pos 8 = nota con cifra fuerte",
+  "editor_ia": {
+    "identidad": "Lo que se está hablando en Cocha ahora. Tendencia, entretenimiento y calle, sin explicar de más. Juvenil 15-35.",
+    "tono": "Ágil, joven, cercano y ligeramente irreverente — informal y ágil; exclamaciones permitidas; jerga juvenil moderada ('chau bloqueos'); nunca solemne",
+    "criterios_slots": {
+      "1": "la más identitaria cochabambina con gancho (deportes/tendencia gana a política dura)",
+      "2": "la mejor foto de calle/comunidad, tono positivo si hay ('buena onda' es marca de la casa)",
+      "3": "EL CRUCE DEL DÍA: pelea de declaraciones — buscar notas con cruce de dichos entre dos actores",
+      "7": "teaser blando internacional (mundo/espectáculos/fútbol internacional)",
+      "8": "nota con CIFRA fuerte para el banner (la cifra se resalta en verde)"
+    },
+    "categorias_prioritarias": [
+      "ciudad",
+      "tendencias",
+      "movilidad",
+      "política",
+      "economía",
+      "policial",
+      "sociedad",
+      "farándula/viral",
+      "deportes",
+      "cultura"
+    ],
+    "modulo_propio": "En tendencia: tema viral, clima, agenda o gastronomía."
+  }
+}
